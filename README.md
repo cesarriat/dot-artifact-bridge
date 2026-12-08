@@ -12,7 +12,7 @@
 
 **v0.2.1 · Local proof of concept; multi-project v0.3 design.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. The real Bridge Research Dot retrieved the synthetic public JSON (2026-12-08, verified against the author-shared response). **This proves GitHub readback, not direct Bridge or Artifact connectivity.** Scraping, OAuth, events and real adapters remain unimplemented in the public PoC.
 
-**Shared-data pilot (2026-12-08):** the real Dot read a synthetic challenge and appended a matching JSON receipt in a private Google Doc; the document was independently read back. This verifies persistent read/write through a shared connector, not live REST/MCP access or execution inside an Artifact. Diagram icons are illustrative, not official vendor assets.
+**Live pilot (2026-12-08) · PASSED:** Dot (ChatGPT Plus) wrote two successive synthetic receipts to a private Google Doc; a diagnostic Artifact (Claude Pro) displayed the updated second value via its Google Drive MCP connector. Writes independently checked; Artifact runtime output reported by the author. **This repository's REST/MCP server was not in the path; production integration and unattended execution remain unverified.** [Protocol and evidence](docs/LIVE-PILOT.md). Diagram icons are illustrative.
 
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
 
@@ -237,17 +237,18 @@ The integration test exercises MCP submission, duplicate detection, batch atomic
 
 1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
 2. Bridge: deploy an **authenticated and authorized** version, not v0.2; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
-3. Dot side: verify allowed connector. Full custom MCP on ChatGPT web is offered to Business and Enterprise/Edu; do not promise it on Plus. Pilot fallback: authorized supported connector or manual synthetic JSON transfer, not automatic integration.
+3. Dot side: verify allowed connector. Full custom MCP on ChatGPT web is offered to Business and Enterprise/Edu; do not promise it on Plus. Tested fallback: shared Google Drive connector and live read on Artifact open; not direct access to our server or unattended execution.
 4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
 5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
 
-For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the real Dot test was GitHub readback only, not a service connection.
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the real pilot verified GitHub readback and live write/read via Drive, not a connection to our service.
 
 ## Connecting real clients: roadmap
 
 - [x] Local REST + MCP service, state gate and tests.
 - [x] Bounded agent responses and reproducible synthetic benchmark.
 - [x] Real Dot: public README + fixture readback, checked against original JSON (no writes or scheduled tasks).
+- [x] Real pilot: Dot writes to Drive and diagnostic Artifact reads the new value on refresh ([evidence](docs/LIVE-PILOT.md)).
 - [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
 - [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.
