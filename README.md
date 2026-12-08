@@ -16,12 +16,12 @@
 |---|---|
 | Dot reads GitHub | ✅ Observed |
 | Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
-| Dot → private Google Sheets, original English candidate and synthetic return read | ✅ Independently verified; candidate pending |
+| Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
 | Local v0.3 SQLite + REST/MCP | ✅ 12 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
-| English Artifact import, actual Claude writeback, unattended operation | ⏳ Pending |
+| Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
 
-No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The original Docs pilot was link-editable, synthetic only; the new Sheet is owner-only. [Original pilot](docs/LIVE-PILOT.md). [Try locally](v03/docs/QA.md#local--local).
+No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. Both pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/LIVE-PILOT.md). [Try locally](v03/docs/QA.md#local--local).
 
 
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
@@ -243,7 +243,7 @@ python examples/benchmark_payload.py
 
 The integration test exercises MCP submission, duplicate detection, batch atomicity, pending/published isolation, REST approval and MCP reading. [Benchmark](docs/benchmark-result.json): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% reduction in serialized payload). **Not** measured tokens, money or real-world latency. Reproduce and compare with your own workload.
 
-## Prerequisites and end-to-end acceptance (pending)
+## Prerequisites for direct, authenticated Bridge integration (pending)
 
 1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
 2. Bridge: deploy an **authenticated and authorized** version, not v0.2; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
@@ -251,7 +251,7 @@ The integration test exercises MCP submission, duplicate detection, batch atomic
 4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
 5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
 
-For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the real pilot verified GitHub readback and live write/read via Drive, not a connection to our service.
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the live pilot verified GitHub readback and a bidirectional English Journey flow via Sheets with human review and locally exported data, not a direct connection to our service.
 
 ## Connecting real clients: roadmap
 
@@ -259,6 +259,7 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 - [x] Bounded agent responses and reproducible synthetic benchmark.
 - [x] Real Dot: public README + fixture readback, checked against original JSON (no writes or scheduled tasks).
 - [x] Real pilot: Dot writes to Drive and diagnostic Artifact reads the new value on refresh ([evidence](docs/LIVE-PILOT.md)).
+- [x] English Journey live: approved pack imported in Claude Artifact, receipt returned to Dot and independently checked ([QA](v03/docs/QA.md)).
 - [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
 - [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.

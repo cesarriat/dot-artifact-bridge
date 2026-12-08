@@ -16,12 +16,12 @@
 |---|---|
 | Dot lee GitHub | ✅ Observado |
 | Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
-| Dot → Sheets privado, candidato de inglés y lectura de retorno sintético | ✅ Verificación independiente; candidato pendiente |
+| Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
 | SQLite + REST/MCP v0.3 local | ✅ 12 pruebas; clientes Python, no productos reales |
 | MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
-| Importación del Artifact de inglés, escritura real de Claude, autonomía | ⏳ Pendiente |
+| Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
 
-No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. El primer Doc era editable con enlace, solo sintético; la nueva hoja es exclusiva del propietario. [Piloto original](docs/LIVE-PILOT.es.md). [Prueba local](v03/docs/QA.md#local--local).
+No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Ambos pilotos terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/LIVE-PILOT.es.md). [Prueba local](v03/docs/QA.md#local--local).
 
 
 [Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
@@ -243,7 +243,7 @@ python examples/benchmark_payload.py
 
 La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, aislamiento pendiente/publicado, aprobación REST y lectura MCP. [Benchmark sintético](docs/benchmark-result.json): 20 registros, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes contra 165.731 bytes (96,95% menos bytes serializados). **No son tokens, dinero ni latencia medidos.** Repetir con cargas reales.
 
-## Prerrequisitos y prueba de extremo a extremo (pendiente)
+## Prerrequisitos para integración directa y autenticada con Bridge (pendiente)
 
 1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
 2. Bridge: desplegar **una versión autenticada y autorizada**, no v0.2; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
@@ -251,7 +251,7 @@ La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, a
 4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar solo lectura de aprobados, probar actualización manual/al abrir; no esperar una ejecución en segundo plano.
 5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
 
-Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. La demo pública prueba el contrato con clientes Python; el piloto real comprobó lectura de GitHub y escritura/lectura dinámica por Drive, no conexión a nuestro servicio.
+Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. La demo pública prueba el contrato con clientes Python; el piloto real comprobó lectura de GitHub y circuito bidireccional English Journey vía Sheets con aprobación humana y exportación local, no conexión directa a nuestro servicio.
 
 ## Hoja de ruta
 
@@ -259,6 +259,7 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [x] Respuestas acotadas y benchmark sintético.
 - [x] Dot real: lectura de README + fixture público, verificada contra el JSON original (sin escritura ni tareas programadas).
 - [x] Piloto real: Dot escribe en Drive y Artifact de diagnóstico lee el valor nuevo al refrescar ([evidencia](docs/LIVE-PILOT.es.md)).
+- [x] English Journey en vivo: pack aprobado importado por Claude Artifact, recibo devuelto al Dot y verificado de forma independiente ([QA](v03/docs/QA.md)).
 - [ ] HTTPS autenticado, OAuth, roles, auditoría, límites, pruebas de seguridad y hosting durable.
 - [ ] Política de derechos, recolector, versionado y procesamiento.
 - [ ] Conectar Dot habilitado a MCP remoto y probar herramientas; configurar conector Claude habilitado y probar el acceso desde el Artifact. Depende de cuenta y espacio.
