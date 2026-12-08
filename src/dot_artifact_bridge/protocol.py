@@ -46,10 +46,17 @@ def phrasal_pack(p):
         verbs.add(verb)
 
 def session_summary(p):
-    fields(p, ("pack_id", "correct", "total"))
+    fields(p, ("pack_id", "correct", "total"), ("missed_verbs",))
     string(p["pack_id"], 64)
     if type(p["correct"]) is not int or type(p["total"]) is not int or not 0 <= p["correct"] <= p["total"] <= 10 or p["total"] == 0:
         raise ValueError("invalid score")
+    if "missed_verbs" in p:
+        missed = p["missed_verbs"]
+        if not isinstance(missed, list) or len(missed) != p["total"] - p["correct"]:
+            raise ValueError("missed verbs must match score")
+        normalized = [string(v, 1000).casefold() for v in missed]
+        if len(set(normalized)) != len(normalized):
+            raise ValueError("duplicate missed verb")
 
 def legal_fixture(p):
     fields(p, ("title", "document_ref", "evidence", "synthetic"))
@@ -159,6 +166,9 @@ class SQLiteStore:
             prior = self.row(db, candidate["payload"]["pack_id"])
             if prior["kind"] != "phrasal_pack" or prior["status"] != "approved" or prior["project"] != candidate["project"] or len(prior["payload"]["items"]) != candidate["payload"]["total"]:
                 raise ValueError("feedback must reference an approved pack and match its size")
+            known = {i["verb"].strip().casefold() for i in prior["payload"]["items"]}
+            if any(v.strip().casefold() not in known for v in candidate["payload"].get("missed_verbs", [])):
+                raise ValueError("missed verb not in approved pack")
         db.execute("INSERT INTO records(id,project,data,status,submitted_by,created_at) VALUES(?,?,?,'pending',?,?)",
                    (identity, candidate["project"], data, actor, stamp()))
         return self.row(db, identity)

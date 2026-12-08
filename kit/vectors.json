@@ -1,0 +1,505 @@
+[
+  {
+    "name": "pack",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "phrasal_pack",
+      "origin": "original-example",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "title": "Phrasal verbs at work — original exercises",
+        "items": [
+          {
+            "verb": "follow up",
+            "meaning_es": "hacer seguimiento",
+            "example": "I'll follow up with the supplier tomorrow.",
+            "exercise": "Please ___ with the client after the demo.",
+            "answer": "follow up"
+          },
+          {
+            "verb": "bring up",
+            "meaning_es": "mencionar un tema",
+            "example": "Maya brought up the budget at the meeting.",
+            "exercise": "Could you ___ the deadline in our next meeting?",
+            "answer": "bring up"
+          },
+          {
+            "verb": "work out",
+            "meaning_es": "resolver",
+            "example": "We need to work out a better schedule.",
+            "exercise": "Let's ___ a solution together.",
+            "answer": "work out"
+          },
+          {
+            "verb": "hand over",
+            "meaning_es": "entregar o transferir",
+            "example": "I'll hand over the project to Leo on Friday.",
+            "exercise": "Please ___ the files to the new team.",
+            "answer": "hand over"
+          },
+          {
+            "verb": "look into",
+            "meaning_es": "investigar",
+            "example": "The team will look into the missing invoice.",
+            "exercise": "Can you ___ the delivery delay?",
+            "answer": "look into"
+          },
+          {
+            "verb": "set up",
+            "meaning_es": "organizar o configurar",
+            "example": "They set up a call for Monday.",
+            "exercise": "I'll ___ a meeting for next week.",
+            "answer": "set up"
+          },
+          {
+            "verb": "carry out",
+            "meaning_es": "realizar",
+            "example": "We carry out quality checks every morning.",
+            "exercise": "The engineers will ___ a safety test.",
+            "answer": "carry out"
+          },
+          {
+            "verb": "point out",
+            "meaning_es": "señalar",
+            "example": "She pointed out a mistake in the report.",
+            "exercise": "Please ___ any risks before we start.",
+            "answer": "point out"
+          },
+          {
+            "verb": "put off",
+            "meaning_es": "postergar",
+            "example": "We cannot put off the maintenance again.",
+            "exercise": "Don't ___ this important decision.",
+            "answer": "put off"
+          },
+          {
+            "verb": "wrap up",
+            "meaning_es": "concluir",
+            "example": "Let's wrap up the meeting before lunch.",
+            "exercise": "We should ___ the presentation in five minutes.",
+            "answer": "wrap up"
+          }
+        ]
+      }
+    },
+    "sha256": "5bbefd09049b0e253f67cbb19c9dce9b5e66c7a9aa2d065cf72014db97c5892e"
+  },
+  {
+    "name": "arandu",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "arandu",
+      "kind": "legal_fixture",
+      "origin": "synthetic-example",
+      "rights": {
+        "basis": "synthetic"
+      },
+      "source_url": "https://example.org/arandu-demo",
+      "payload": {
+        "title": "SYNTHETIC DEMO — not a Paraguayan legal norm",
+        "evidence": "Fictional connectivity fixture only: test submission, independent review and readback. No legal effect, real source or legal advice.",
+        "document_ref": "DEMO-ARANDU-001",
+        "synthetic": true
+      }
+    },
+    "sha256": "ca700832afbaef4e115797c664cb0b12ac588003214817a9c14f8d3a425e9403"
+  },
+  {
+    "name": "origin-dupe",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "phrasal_pack",
+      "origin": "different-origin",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "title": "Phrasal verbs at work — original exercises",
+        "items": [
+          {
+            "verb": "follow up",
+            "meaning_es": "hacer seguimiento",
+            "example": "I'll follow up with the supplier tomorrow.",
+            "exercise": "Please ___ with the client after the demo.",
+            "answer": "follow up"
+          },
+          {
+            "verb": "bring up",
+            "meaning_es": "mencionar un tema",
+            "example": "Maya brought up the budget at the meeting.",
+            "exercise": "Could you ___ the deadline in our next meeting?",
+            "answer": "bring up"
+          },
+          {
+            "verb": "work out",
+            "meaning_es": "resolver",
+            "example": "We need to work out a better schedule.",
+            "exercise": "Let's ___ a solution together.",
+            "answer": "work out"
+          },
+          {
+            "verb": "hand over",
+            "meaning_es": "entregar o transferir",
+            "example": "I'll hand over the project to Leo on Friday.",
+            "exercise": "Please ___ the files to the new team.",
+            "answer": "hand over"
+          },
+          {
+            "verb": "look into",
+            "meaning_es": "investigar",
+            "example": "The team will look into the missing invoice.",
+            "exercise": "Can you ___ the delivery delay?",
+            "answer": "look into"
+          },
+          {
+            "verb": "set up",
+            "meaning_es": "organizar o configurar",
+            "example": "They set up a call for Monday.",
+            "exercise": "I'll ___ a meeting for next week.",
+            "answer": "set up"
+          },
+          {
+            "verb": "carry out",
+            "meaning_es": "realizar",
+            "example": "We carry out quality checks every morning.",
+            "exercise": "The engineers will ___ a safety test.",
+            "answer": "carry out"
+          },
+          {
+            "verb": "point out",
+            "meaning_es": "señalar",
+            "example": "She pointed out a mistake in the report.",
+            "exercise": "Please ___ any risks before we start.",
+            "answer": "point out"
+          },
+          {
+            "verb": "put off",
+            "meaning_es": "postergar",
+            "example": "We cannot put off the maintenance again.",
+            "exercise": "Don't ___ this important decision.",
+            "answer": "put off"
+          },
+          {
+            "verb": "wrap up",
+            "meaning_es": "concluir",
+            "example": "Let's wrap up the meeting before lunch.",
+            "exercise": "We should ___ the presentation in five minutes.",
+            "answer": "wrap up"
+          }
+        ]
+      }
+    },
+    "sha256": "5bbefd09049b0e253f67cbb19c9dce9b5e66c7a9aa2d065cf72014db97c5892e"
+  },
+  {
+    "name": "unicode",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "phrasal_pack",
+      "origin": "original-example",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "title": "Español — prueba 🌎",
+        "items": [
+          {
+            "verb": "follow up",
+            "meaning_es": "hacer seguimiento",
+            "example": "I'll follow up with the supplier tomorrow.",
+            "exercise": "Please ___ with the client after the demo.",
+            "answer": "follow up"
+          },
+          {
+            "verb": "bring up",
+            "meaning_es": "mencionar un tema",
+            "example": "Maya brought up the budget at the meeting.",
+            "exercise": "Could you ___ the deadline in our next meeting?",
+            "answer": "bring up"
+          },
+          {
+            "verb": "work out",
+            "meaning_es": "resolver",
+            "example": "We need to work out a better schedule.",
+            "exercise": "Let's ___ a solution together.",
+            "answer": "work out"
+          },
+          {
+            "verb": "hand over",
+            "meaning_es": "entregar o transferir",
+            "example": "I'll hand over the project to Leo on Friday.",
+            "exercise": "Please ___ the files to the new team.",
+            "answer": "hand over"
+          },
+          {
+            "verb": "look into",
+            "meaning_es": "investigar",
+            "example": "The team will look into the missing invoice.",
+            "exercise": "Can you ___ the delivery delay?",
+            "answer": "look into"
+          },
+          {
+            "verb": "set up",
+            "meaning_es": "organizar o configurar",
+            "example": "They set up a call for Monday.",
+            "exercise": "I'll ___ a meeting for next week.",
+            "answer": "set up"
+          },
+          {
+            "verb": "carry out",
+            "meaning_es": "realizar",
+            "example": "We carry out quality checks every morning.",
+            "exercise": "The engineers will ___ a safety test.",
+            "answer": "carry out"
+          },
+          {
+            "verb": "point out",
+            "meaning_es": "señalar",
+            "example": "She pointed out a mistake in the report.",
+            "exercise": "Please ___ any risks before we start.",
+            "answer": "point out"
+          },
+          {
+            "verb": "put off",
+            "meaning_es": "postergar",
+            "example": "We cannot put off the maintenance again.",
+            "exercise": "Don't ___ this important decision.",
+            "answer": "put off"
+          },
+          {
+            "verb": "wrap up",
+            "meaning_es": "concluir",
+            "example": "Let's wrap up the meeting before lunch.",
+            "exercise": "We should ___ the presentation in five minutes.",
+            "answer": "wrap up"
+          }
+        ]
+      }
+    },
+    "sha256": "0b399e23f70984ab163f2fe57b6d0e7e6225586ff1df81e88c685cadbe0c9179"
+  },
+  {
+    "name": "explicit-null",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "phrasal_pack",
+      "origin": "original-example",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "title": "Phrasal verbs at work — original exercises",
+        "items": [
+          {
+            "verb": "follow up",
+            "meaning_es": "hacer seguimiento",
+            "example": "I'll follow up with the supplier tomorrow.",
+            "exercise": "Please ___ with the client after the demo.",
+            "answer": "follow up"
+          },
+          {
+            "verb": "bring up",
+            "meaning_es": "mencionar un tema",
+            "example": "Maya brought up the budget at the meeting.",
+            "exercise": "Could you ___ the deadline in our next meeting?",
+            "answer": "bring up"
+          },
+          {
+            "verb": "work out",
+            "meaning_es": "resolver",
+            "example": "We need to work out a better schedule.",
+            "exercise": "Let's ___ a solution together.",
+            "answer": "work out"
+          },
+          {
+            "verb": "hand over",
+            "meaning_es": "entregar o transferir",
+            "example": "I'll hand over the project to Leo on Friday.",
+            "exercise": "Please ___ the files to the new team.",
+            "answer": "hand over"
+          },
+          {
+            "verb": "look into",
+            "meaning_es": "investigar",
+            "example": "The team will look into the missing invoice.",
+            "exercise": "Can you ___ the delivery delay?",
+            "answer": "look into"
+          },
+          {
+            "verb": "set up",
+            "meaning_es": "organizar o configurar",
+            "example": "They set up a call for Monday.",
+            "exercise": "I'll ___ a meeting for next week.",
+            "answer": "set up"
+          },
+          {
+            "verb": "carry out",
+            "meaning_es": "realizar",
+            "example": "We carry out quality checks every morning.",
+            "exercise": "The engineers will ___ a safety test.",
+            "answer": "carry out"
+          },
+          {
+            "verb": "point out",
+            "meaning_es": "señalar",
+            "example": "She pointed out a mistake in the report.",
+            "exercise": "Please ___ any risks before we start.",
+            "answer": "point out"
+          },
+          {
+            "verb": "put off",
+            "meaning_es": "postergar",
+            "example": "We cannot put off the maintenance again.",
+            "exercise": "Don't ___ this important decision.",
+            "answer": "put off"
+          },
+          {
+            "verb": "wrap up",
+            "meaning_es": "concluir",
+            "example": "Let's wrap up the meeting before lunch.",
+            "exercise": "We should ___ the presentation in five minutes.",
+            "answer": "wrap up"
+          }
+        ]
+      },
+      "source_url": null,
+      "supersedes_id": null
+    },
+    "sha256": "5bbefd09049b0e253f67cbb19c9dce9b5e66c7a9aa2d065cf72014db97c5892e"
+  },
+  {
+    "name": "source-change",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "phrasal_pack",
+      "origin": "original-example",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "title": "Phrasal verbs at work — original exercises",
+        "items": [
+          {
+            "verb": "follow up",
+            "meaning_es": "hacer seguimiento",
+            "example": "I'll follow up with the supplier tomorrow.",
+            "exercise": "Please ___ with the client after the demo.",
+            "answer": "follow up"
+          },
+          {
+            "verb": "bring up",
+            "meaning_es": "mencionar un tema",
+            "example": "Maya brought up the budget at the meeting.",
+            "exercise": "Could you ___ the deadline in our next meeting?",
+            "answer": "bring up"
+          },
+          {
+            "verb": "work out",
+            "meaning_es": "resolver",
+            "example": "We need to work out a better schedule.",
+            "exercise": "Let's ___ a solution together.",
+            "answer": "work out"
+          },
+          {
+            "verb": "hand over",
+            "meaning_es": "entregar o transferir",
+            "example": "I'll hand over the project to Leo on Friday.",
+            "exercise": "Please ___ the files to the new team.",
+            "answer": "hand over"
+          },
+          {
+            "verb": "look into",
+            "meaning_es": "investigar",
+            "example": "The team will look into the missing invoice.",
+            "exercise": "Can you ___ the delivery delay?",
+            "answer": "look into"
+          },
+          {
+            "verb": "set up",
+            "meaning_es": "organizar o configurar",
+            "example": "They set up a call for Monday.",
+            "exercise": "I'll ___ a meeting for next week.",
+            "answer": "set up"
+          },
+          {
+            "verb": "carry out",
+            "meaning_es": "realizar",
+            "example": "We carry out quality checks every morning.",
+            "exercise": "The engineers will ___ a safety test.",
+            "answer": "carry out"
+          },
+          {
+            "verb": "point out",
+            "meaning_es": "señalar",
+            "example": "She pointed out a mistake in the report.",
+            "exercise": "Please ___ any risks before we start.",
+            "answer": "point out"
+          },
+          {
+            "verb": "put off",
+            "meaning_es": "postergar",
+            "example": "We cannot put off the maintenance again.",
+            "exercise": "Don't ___ this important decision.",
+            "answer": "put off"
+          },
+          {
+            "verb": "wrap up",
+            "meaning_es": "concluir",
+            "example": "Let's wrap up the meeting before lunch.",
+            "exercise": "We should ___ the presentation in five minutes.",
+            "answer": "wrap up"
+          }
+        ]
+      },
+      "source_url": "https://example.org/original"
+    },
+    "sha256": "02363bd75c65807b8e8d8e6f45aeae448416b4eb899f7b10c302fa412841fee1"
+  },
+  {
+    "name": "feedback",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "session_summary",
+      "origin": "artifact",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "pack_id": "5bbefd09049b0e253f67cbb19c9dce9b5e66c7a9aa2d065cf72014db97c5892e",
+        "correct": 8,
+        "total": 10,
+        "missed_verbs": [
+          "put off",
+          "wrap up"
+        ]
+      }
+    },
+    "sha256": "a6c51d9752c880c651a2aeb907474806026a3989b60ae7b85fac9500b85490be"
+  },
+  {
+    "name": "legacy-feedback",
+    "candidate": {
+      "schema_version": "0.3",
+      "project": "english-journey",
+      "kind": "session_summary",
+      "origin": "artifact",
+      "rights": {
+        "basis": "original"
+      },
+      "payload": {
+        "pack_id": "5bbefd09049b0e253f67cbb19c9dce9b5e66c7a9aa2d065cf72014db97c5892e",
+        "correct": 8,
+        "total": 10
+      }
+    },
+    "sha256": "62a6d03f2da58e4f89ff23993bbf09a0b5214b654e0e6fa1976f18e80506c1b3"
+  }
+]

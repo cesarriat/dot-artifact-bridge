@@ -12,7 +12,19 @@
 
 El Dot crea un paquete de inglés laboral; una persona lo revisa; Claude Artifact importa diez ejercicios aprobados desde Google Sheets y devuelve un recibo al Dot. Este circuito se verificó el 8/12/2026. No necesitó API keys de inferencia ni un servidor público.
 
-**[Probar con Google Sheets (sin programar)](quickstart-drive/README.es.md)** · **[Ejecutar el servicio local](#inicio-rápido)** · [Evidencia del piloto](docs/EVIDENCE.md)
+**[Kit con Google Sheets](kit/README.md)** · **[Ejecutar el servicio local](#inicio-rápido)** · [Evidencia del piloto](docs/EVIDENCE.md)
+
+## Kit portable — un contrato, múltiples transportes
+
+**Arquitectura independiente del proveedor y del mecanismo de transporte.**
+- Google Sheets para usuarios sin infraestructura.
+- MCP existentes para aprovechar servicios desarrollados por terceros.
+- REST para procesos deterministas y masivos.
+- Bridge propio para necesidades avanzadas de control y gobernanza.
+
+[Empezar con el kit](kit/README.md) · [Bootstrap copiable](BOOTSTRAP.md) · [Skill descargable](kit/dot-artifact-bridge.zip) · [Validador Apps Script](kit/apps-script/Code.gs)
+
+El kit usa permisos restringidos y una aprobación humana explícita; no presume que un link instala conectores. El adaptador y los hashes se probaron localmente; falta la instalación real de Apps Script, el ciclo adaptativo y la reproducción independiente. El piloto histórico probado utilizó otra configuración de permisos.
 
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
@@ -23,7 +35,7 @@ El Dot crea un paquete de inglés laboral; una persona lo revisa; Claude Artifac
 | Dot lee GitHub | ✅ Observado |
 | Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
 | Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
-| SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 14 pruebas; clientes Python, no productos reales |
+| SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
 | MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
 | Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
 

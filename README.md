@@ -12,7 +12,19 @@
 
 Dot proposes a workplace English pack; a human reviews it; a Claude Artifact imports ten approved exercises from Google Sheets and sends a receipt back to Dot. This flow was verified on 2026-12-08. No inference API keys or public server were needed.
 
-**[Try with Google Sheets (no code)](quickstart-drive/README.md)** · **[Run the local service](#quick-start)** · [Pilot evidence](docs/EVIDENCE.md)
+**[Google Sheets kit](kit/README.md)** · **[Run the local service](#quick-start)** · [Pilot evidence](docs/EVIDENCE.md)
+
+## Portable kit — one contract, multiple transports
+
+**Provider- and transport-independent architecture.**
+- Google Sheets for users without infrastructure.
+- Existing MCP servers to reuse third-party services.
+- REST for deterministic bulk operations.
+- A dedicated Bridge for advanced control and governance.
+
+[Start with the kit](kit/README.md) · [Copyable bootstrap](BOOTSTRAP.md) · [Download skill](kit/dot-artifact-bridge.zip) · [Apps Script validator](kit/apps-script/Code.gs)
+
+The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; live Apps Script setup, the adaptive loop and independent reproduction remain unverified. The historical live pilot used a different permission configuration.
 
 ![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
@@ -23,7 +35,7 @@ Dot proposes a workplace English pack; a human reviews it; a Claude Artifact imp
 | Dot reads GitHub | ✅ Observed |
 | Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
 | Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
-| Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 14 tests; separate Python clients, not vendor products |
+| Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
 | Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
 

@@ -55,6 +55,23 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(b["status"],"pending")
         self.store.review(b["id"],True,"human")
         self.assertEqual(len(self.store.published("english-journey")),2)
+    def test_adaptive_summary(self):
+        a = self.submit()
+        self.store.review(a["id"], True, "human")
+        feedback = dict(schema_version="0.3", project="english-journey", kind="session_summary", origin="artifact", rights={"basis":"original"}, payload={"pack_id":a["id"],"correct":8,"total":10,"missed_verbs":["put off","wrap up"]})
+        bad = copy.deepcopy(feedback)
+        bad["payload"]["missed_verbs"] = ["unknown","wrap up"]
+        with self.assertRaises(ValueError): self.store.submit(bad,"artifact")
+        bad["payload"]["missed_verbs"] = ["put off"]
+        with self.assertRaises(ValueError): self.store.submit(bad,"artifact")
+        b = self.store.submit(feedback,"artifact")
+        self.assertEqual(self.store.published("english-journey"),[self.store.published_record(a["id"])])
+        self.store.review(b["id"], True, "human")
+        self.assertEqual(self.store.published_record(b["id"])["payload"]["missed_verbs"],["put off","wrap up"])
+    def test_hash_vectors(self):
+        path = Path(__file__).parents[1]/"kit/vectors.json"
+        for vector in json.loads(path.read_text()):
+            self.assertEqual(validate(vector["candidate"])[0],vector["sha256"],vector["name"])
     def test_transport(self):
         line = canonical(self.candidate)
         a, = import_rows(self.store,[line],"dot")

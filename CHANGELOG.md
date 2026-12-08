@@ -2,7 +2,7 @@
 
 ## v0.4.0 — release candidate
 
-Single installable package; schema v0.3 and REST /v3 retained. Atomic candidate batches, pending reads and approved-record lookup, offline demo, CI, Docker (localhost only), no-code connector quickstart. Retains both long-form READMEs and animation assets. No remote endpoint, new vendor pilot, authenticated roles or background scheduling claimed.
+Portable bootstrap and downloadable skill, private Sheets Apps Script review adapter, optional missed_verbs feedback and cross-language hash vectors. Single installable package; schema v0.3 and REST /v3 retained. Atomic candidate batches, pending reads and approved-record lookup, offline demo, CI, Docker (localhost only), no-code connector quickstart. Retains both long-form READMEs and animation assets. No remote endpoint, new vendor pilot, authenticated roles or background scheduling claimed.
 
 ## v0.3 — 2026-12-08
 

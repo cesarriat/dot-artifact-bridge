@@ -89,3 +89,7 @@ Official [Dot setup](https://help.openai.com/en/articles/20001530-getting-starte
 ## v0.4 release-candidate QA — 2026-12-08
 
 14 tests passed using `PYTHONPATH=src python -m unittest discover -s tests -v` on Python 3.12, including real loopback REST/MCP, atomic rollback on invalid cross-record reference, duplicate batch, pending isolation, and approved lookup. Editable package installation passed using installed dependencies (`pip install --no-build-isolation --no-deps -e .`); the offline demo passed. No new live vendor tests were performed. Docker image and GitHub-hosted CI are not verified by these local results. The manual no-code quickstart is a new reproduction guide, not a separately verified live run.
+
+## Portable kit local tests — 2026-12-08
+
+16 Python tests passed, 8 Python-generated SHA-256 vectors matched in Node (including Unicode and duplicate origins), negative tests for duplicate keys, invalid feedback reference, count and approval injection passed. Node simulates the Apps Script hashing API; no live Google runtime or permission test in this update. The live adaptive feedback loop and external reproduction are still pending. No sensitive data or private sheet URLs in kit.
