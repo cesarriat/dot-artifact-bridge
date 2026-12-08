@@ -8,23 +8,29 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
+## Live demo: a tutor that receives new exercises
+
+Dot proposes a workplace English pack; a human reviews it; a Claude Artifact imports ten approved exercises from Google Sheets and sends a receipt back to Dot. This flow was verified on 2026-12-08. No inference API keys or public server were needed.
+
+**[Try with Google Sheets (no code)](quickstart-drive/README.md)** · **[Run the local service](#quick-start)** · [Pilot evidence](docs/EVIDENCE.md)
+
 ![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
-**v0.3 experimental · REST-first, connector-first for personal use.** Created by César Riat; independent, not affiliated with OpenAI or Anthropic. [Specification](v03/docs/SPEC.md) · [QA and live evidence](v03/docs/QA.md).
+**v0.4 package · v0.3 protocol · REST-first, connector-first for personal use.** Created by César Riat; independent, not affiliated with OpenAI or Anthropic. [Specification](docs/SPEC.md) · [QA and live evidence](docs/EVIDENCE.md).
 
 | Verified capability | Status |
 |---|---|
 | Dot reads GitHub | ✅ Observed |
 | Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
 | Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
-| Local v0.3 SQLite + REST/MCP | ✅ 12 tests; separate Python clients, not vendor products |
+| Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 14 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
 | Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
 
-No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. Both pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/LIVE-PILOT.md). [Try locally](v03/docs/QA.md#local--local).
+No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. Both pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
 
 
-[Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
+[Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](quickstart-drive/README.md) · [Cost comparison](docs/ARCHITECTURE.md#economic-rationale)
 
 ## The problem
 
@@ -65,11 +71,11 @@ A $100 plan may be better when capacity or an exclusive feature is the bottlenec
 | English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
 | Undocumented sales platform (potential) | Authorized schema discovery and mapping validation | Dictionary, contracts and versions | Natural language to controlled SQL |
 
-These are design examples, not a security certification or evidence from real integrations. [Full cost model](docs/ECONOMICS.md) · [Dot and Artifact setup](examples/AGENT-ARTIFACT.md).
+These are design examples, not a security certification or evidence from real integrations. [Full cost model](docs/ARCHITECTURE.md#economic-rationale) · [Dot and Artifact setup](quickstart-drive/README.md).
 
 ## Multi-project architecture: one bridge, many applications
 
-**Architecture decision (v0.3 experimental; both runtimes remain localhost-only).** The bridge is domain-neutral. Arandu Legal is the first synthetic integration pilot, not a dependency; English Journey is the first real-content pilot. An English tutor, an outfit planner, retail intelligence or other application can reuse the same contract.
+**Architecture decision (v0.4 experimental; server remains localhost-only).** The bridge is domain-neutral. Arandu Legal is the first synthetic integration pilot, not a dependency; English Journey is the first real-content pilot. An English tutor, an outfit planner, retail intelligence or other application can reuse the same contract.
 
 ```mermaid
 flowchart TD
@@ -92,7 +98,7 @@ flowchart TD
 | Agent | Research workflow, bounded tools, exception handling | Language, jurisdiction, source credibility, task criteria |
 | Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, outfit simulation, exercises, query interface |
 
-A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The v0.2 code does **not** implement multi-tenant security.
+A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The current code does **not** implement multi-tenant security.
 
 ### Why not just use a scraper or just an LLM?
 
@@ -108,7 +114,7 @@ Changing jurisdiction is not solved just by a prompt: configure official source 
 
 The Artifact does **not** wait for a direct message from a Dot. A durable server stores changes. On open/refresh or a verified runtime-supported scheduled adapter, pull only approved changes after a cursor; fetch cited records on demand; verify schema/project/version; apply atomically; acknowledge after success; retain last-good state on failure. Event notification is optional and contains only project ID/cursor, not raw documents. No claim that Claude Artifacts automatically wake on events.
 
-See [economic case](docs/ECONOMICS.md) · [agent and consumer integration](examples/AGENT-ARTIFACT.md).
+See [economic case](docs/ARCHITECTURE.md#economic-rationale) · [agent and consumer integration](quickstart-drive/README.md).
 
 ## Use cases — existing applications and potential integrations
 
@@ -116,7 +122,7 @@ See [economic case](docs/ECONOMICS.md) · [agent and consumer integration](examp
 
 An official-source monitor detects new or changed records. The Dot investigates exceptions, corroborates sources and proposes candidates with URL, identifier and date. The Bridge stores revisions, review state and provenance; the Artifact retains its legal knowledge and reads only approved evidence. News, drafts and social posts are not treated as effective law. Human legal review is required.
 
-**Example:** an official source changes structure; the Dot proposes an alternative page and candidate, the reviewer verifies it, and the Artifact incorporates the approved change on a later refresh. Synthetic fixture `DEMO-ARANDU-001` tests connectivity, not actual law. [Pilot guide](examples/AGENT-ARTIFACT.md).
+**Example:** an official source changes structure; the Dot proposes an alternative page and candidate, the reviewer verifies it, and the Artifact incorporates the approved change on a later refresh. Synthetic fixture `DEMO-ARANDU-001` tests connectivity, not actual law. [Pilot guide](quickstart-drive/README.md).
 
 ### 2. Outfit IA — recommendations and offers
 
@@ -143,7 +149,7 @@ An English-learning Artifact explains grammar, vocabulary and exam-style skills.
 
 Potential sources to evaluate: [Project Gutenberg copyright guidance](https://www.gutenberg.org/help/copyright.html) and [automation policy](https://www.gutenberg.org/policy/robot_access.html) (use permitted mirrors/routes, not human-facing crawling); [Creative Commons public domain tools](https://creativecommons.org/public-domain/). Check each individual work and target jurisdiction. This repository does not import these datasets.
 
-The collector and tutor are future adapters, not implemented capabilities. See [architecture decisions](docs/ARCHITECTURE.md) and [client prompts](examples/prompts.md).
+The scheduled collector and production tutor adapter remain proposed; a diagnostic English Artifact was tested live via Sheets. See [architecture decisions](docs/ARCHITECTURE.md) and [client prompts](examples/prompts.md).
 
 ### 4. Potential: natural-language queries for an undocumented sales platform
 
@@ -185,68 +191,58 @@ This query is illustrative, not a discovered schema. Validate the actual semanti
 
 ## Quick start
 
-Python 3.12. No model API keys or accounts needed for the local test.
+Python 3.12+, no inference API keys. Clone the repository and run:
 
 ```bash
-git clone https://github.com/cesarriat/dot-artifact-bridge.git
-cd dot-artifact-bridge
 python -m venv .venv
 source .venv/bin/activate
-# PowerShell alternative: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m uvicorn bridge:app --host 127.0.0.1 --port 8000
+# PowerShell: .venv\Scripts\Activate.ps1
+pip install -e '.[test]'
+make demo
 ```
+
+`make demo` runs an isolated temporary-database example (or `python examples/run_local_demo.py`). Start REST/MCP with `make serve` or `python -m uvicorn dot_artifact_bridge.service:app --host 127.0.0.1 --port 8000`. Tests: `make test` or `python -m pytest`. Docker: `docker build -t dot-artifact-bridge .` then `docker run --rm -p 127.0.0.1:8000:8000 dot-artifact-bridge`.
 
 REST docs: http://127.0.0.1:8000/docs · MCP Streamable HTTP: http://127.0.0.1:8000/mcp · Health: http://127.0.0.1:8000/health
 
-**Do not expose this server outside localhost.** No authentication or server-enforced client roles exist yet. Do not tunnel it or enter private data. SQLite uses `bridge.sqlite3` by default; override with `BRIDGE_DB`.
+**Localhost only:** no authentication or server-enforced client roles. Do not expose through tunnels or the Internet or use private data. SQLite: `bridge-v03.sqlite3` or `BRIDGE_V03_DB`. Package v0.4 retains protocol v0.3 and v3 routes.
 
 ### Try a local example
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/v1/candidates \
-  -H 'Content-Type: application/json' -d @examples/candidate.json
-curl -s http://127.0.0.1:8000/v1/published
-# Copy candidate.id from the first response into ID:
-ID=YOUR_CANDIDATE_ID
-curl -s -X POST "http://127.0.0.1:8000/v1/review/$ID" \
-  -H 'Content-Type: application/json' \
-  -d '{"approved":true,"note":"Original synthetic demo only"}'
-curl -s "http://127.0.0.1:8000/v1/published/$ID"
+curl -s -X POST http://127.0.0.1:8000/v3/candidates \
+  -H 'Content-Type: application/json' -d @examples/english-phrasal-pack.json
+curl -s 'http://127.0.0.1:8000/v3/published?project=english-journey'
+# Copy id from submission response:
+ID=YOUR_RECORD_ID
+curl -s -X POST "http://127.0.0.1:8000/v3/review/$ID?approved=true"
+curl -s "http://127.0.0.1:8000/v3/published/$ID"
 ```
 
-Use a fresh database for an empty published list. Exact duplicate submissions are idempotent. The MCP Inspector or official Python client can connect to the local endpoint; see the integration test.
+Use a fresh database for an empty published list. Exact duplicates are idempotent. MCP Inspector or the official Python client can exercise the local endpoint. The local reviewer is simulated, not a production authorization mechanism.
 
 | REST | Purpose |
 |---|---|
-| POST /v1/candidates | Single submission |
-| POST /v1/candidates/batch | Atomic batch of 1–100, exact-payload dedupe |
-| GET /v1/pending | Pending records |
-| POST /v1/review/{id} | Approve/reject |
-| GET /v1/published | Reviewed records |
-| GET /v1/published/{id} | Full published record |
+| POST /v3/candidates | Submit candidate |
+| POST /v3/candidates/batch | Atomic batch of 1–100 |
+| GET /v3/pending?project=... | Pending records |
+| POST /v3/review/{id}?approved=true | Approve/reject |
+| GET /v3/published?project=... | Approved records after cursor |
+| GET /v3/published/{id} | Full approved record |
 
-| MCP tool | Intended role (not enforced in PoC) |
+| MCP | Intended role (not enforced in local demo) |
 |---|---|
-| submit_candidate | Curator submits; compact receipt |
-| list_pending / get_pending | Curator investigates unverified material |
-| list_published / get_published | Tutor accesses reviewed material only |
-
-Lists return at most 20 metadata entries; excerpts at most 2,000 characters with an offset cursor. These are character limits, not token limits.
+| propose | Curator submits candidate; compact receipt |
+| published_metadata | Consumer reads approved metadata (up to 20) |
 
 ## Reproducible tests and measurement
 
-```bash
-python -m unittest discover -s tests -v
-python examples/benchmark_payload.py
-```
-
-The integration test exercises MCP submission, duplicate detection, batch atomicity, pending/published isolation, REST approval and MCP reading. [Benchmark](docs/benchmark-result.json): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% reduction in serialized payload). **Not** measured tokens, money or real-world latency. Reproduce and compare with your own workload.
+`make test` exercises validation, duplicates, batch atomicity, pending isolation and REST/MCP on loopback. [Historical v0.2 benchmark](CHANGELOG.md): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% fewer serialized bytes). Not measured tokens, money or latency. This measurement is not attributed to v0.4.
 
 ## Prerequisites for direct, authenticated Bridge integration (pending)
 
 1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
-2. Bridge: deploy an **authenticated and authorized** version, not v0.2; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
+2. Bridge: deploy an **authenticated and authorized** version, not this local demo; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
 3. Dot side: verify allowed connector. The custom MCP form was visible in the tested account; actual server connection, tool use and write permissions from Dot remain untested. Tested fallback: shared Google Drive connector and live read on Artifact open; not direct access to our server or unattended execution.
 4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
 5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
@@ -258,8 +254,8 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 - [x] Local REST + MCP service, state gate and tests.
 - [x] Bounded agent responses and reproducible synthetic benchmark.
 - [x] Real Dot: public README + fixture readback, checked against original JSON (no writes or scheduled tasks).
-- [x] Real pilot: Dot writes to Drive and diagnostic Artifact reads the new value on refresh ([evidence](docs/LIVE-PILOT.md)).
-- [x] English Journey live: approved pack imported in Claude Artifact, receipt returned to Dot and independently checked ([QA](v03/docs/QA.md)).
+- [x] Real pilot: Dot writes to Drive and diagnostic Artifact reads the new value on refresh ([evidence](docs/EVIDENCE.md)).
+- [x] English Journey live: approved pack imported in Claude Artifact, receipt returned to Dot and independently checked ([QA](docs/EVIDENCE.md)).
 - [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
 - [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.
@@ -269,7 +265,7 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 
 Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.
 
-[QA report v0.2.1](docs/QA-v0.2.1.md)
+[QA report v0.2.1](CHANGELOG.md)
 
 ## Community
 

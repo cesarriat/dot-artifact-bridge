@@ -1,6 +1,16 @@
 {
-  "title": "Original English practice — interrupted past action",
-  "source_url": "https://example.org/english-demo",
-  "evidence": "I was about to leave when the phone rang. Explain the meaning of 'be about to' and ask the learner to write an original sentence.",
-  "document_ref": "DEMO-EN-001"
+  "schema_version":"0.3", "project":"english-journey", "kind":"phrasal_pack",
+  "origin":"original-example", "rights":{"basis":"original"},
+  "payload":{"title":"Phrasal verbs at work — original exercises","items":[
+    {"verb":"follow up","meaning_es":"hacer seguimiento","example":"I'll follow up with the supplier tomorrow.","exercise":"Please ___ with the client after the demo.","answer":"follow up"},
+    {"verb":"bring up","meaning_es":"mencionar un tema","example":"Maya brought up the budget at the meeting.","exercise":"Could you ___ the deadline in our next meeting?","answer":"bring up"},
+    {"verb":"work out","meaning_es":"resolver","example":"We need to work out a better schedule.","exercise":"Let's ___ a solution together.","answer":"work out"},
+    {"verb":"hand over","meaning_es":"entregar o transferir","example":"I'll hand over the project to Leo on Friday.","exercise":"Please ___ the files to the new team.","answer":"hand over"},
+    {"verb":"look into","meaning_es":"investigar","example":"The team will look into the missing invoice.","exercise":"Can you ___ the delivery delay?","answer":"look into"},
+    {"verb":"set up","meaning_es":"organizar o configurar","example":"They set up a call for Monday.","exercise":"I'll ___ a meeting for next week.","answer":"set up"},
+    {"verb":"carry out","meaning_es":"realizar","example":"We carry out quality checks every morning.","exercise":"The engineers will ___ a safety test.","answer":"carry out"},
+    {"verb":"point out","meaning_es":"señalar","example":"She pointed out a mistake in the report.","exercise":"Please ___ any risks before we start.","answer":"point out"},
+    {"verb":"put off","meaning_es":"postergar","example":"We cannot put off the maintenance again.","exercise":"Don't ___ this important decision.","answer":"put off"},
+    {"verb":"wrap up","meaning_es":"concluir","example":"Let's wrap up the meeting before lunch.","exercise":"We should ___ the presentation in five minutes.","answer":"wrap up"}
+  ]}
 }

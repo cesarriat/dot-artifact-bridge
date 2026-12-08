@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from protocol import SQLiteStore, canonical, import_rows, export_rows, validate
+from dot_artifact_bridge.protocol import SQLiteStore, canonical, import_rows, export_rows, validate
 
 FIXTURE = json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text())
 class ContractTests(unittest.TestCase):
@@ -65,6 +65,20 @@ class ContractTests(unittest.TestCase):
     def test_invalid_batch(self):
         with self.assertRaises(ValueError): import_rows(self.store,[canonical(self.candidate),'{"a":1,"a":2}'],"dot")
         self.assertEqual(self.submit()["ingest_seq"],1)
+    def test_atomic_reference_rollback(self):
+        other = copy.deepcopy(self.candidate)
+        other["payload"]["title"] = "new pack"
+        other["supersedes_id"] = "missing"
+        with self.assertRaises(LookupError):
+            self.store.submit_batch([self.candidate, other], "dot")
+        self.assertEqual(self.store.pending("english-journey"), [])
+        a, b = self.store.submit_batch([self.candidate, self.candidate], "dot")
+        self.assertEqual(a, b)
+        self.assertEqual(a["ingest_seq"], 1)
+        with self.assertRaises(LookupError): self.store.published_record(a["id"])
+        approved = self.store.review(a["id"], True, "human")
+        self.assertEqual(self.store.published_record(a["id"]), approved)
+        self.assertEqual(self.store.pending("english-journey"), [])
     def test_arandu_only_synthetic(self):
         a = dict(schema_version="0.3",project="arandu",kind="legal_fixture",origin="demo",rights={"basis":"synthetic"},payload={"title":"fictional","document_ref":"DEMO","evidence":"Not real law","synthetic":False})
         with self.assertRaises(ValueError): self.store.submit(a,"dot")

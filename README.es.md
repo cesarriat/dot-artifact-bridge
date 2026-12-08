@@ -8,23 +8,29 @@
 [![Comunidad](https://img.shields.io/badge/Comunidad-Comentarios-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Web](https://img.shields.io/badge/Autor-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
+## Demo en vivo: un profesor que recibe ejercicios nuevos
+
+El Dot crea un paquete de inglés laboral; una persona lo revisa; Claude Artifact importa diez ejercicios aprobados desde Google Sheets y devuelve un recibo al Dot. Este circuito se verificó el 8/12/2026. No necesitó API keys de inferencia ni un servidor público.
+
+**[Probar con Google Sheets (sin programar)](quickstart-drive/README.es.md)** · **[Ejecutar el servicio local](#inicio-rápido)** · [Evidencia del piloto](docs/EVIDENCE.md)
+
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
-**v0.3 experimental · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](v03/docs/SPEC.md#español) · [QA y evidencia en vivo](v03/docs/QA.md).
+**v0.4 paquete · protocolo v0.3 · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](docs/SPEC.md#español) · [QA y evidencia en vivo](docs/EVIDENCE.md).
 
 | Capacidad | Estado |
 |---|---|
 | Dot lee GitHub | ✅ Observado |
 | Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
 | Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
-| SQLite + REST/MCP v0.3 local | ✅ 12 pruebas; clientes Python, no productos reales |
+| SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 14 pruebas; clientes Python, no productos reales |
 | MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
 | Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
 
-No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Ambos pilotos terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/LIVE-PILOT.es.md). [Prueba local](v03/docs/QA.md#local--local).
+No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Ambos pilotos terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
 
 
-[Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
+[Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](quickstart-drive/README.es.md) · [Comparación de costos](docs/ARCHITECTURE.md#economic-rationale)
 
 ## Problema y decisión de arquitectura
 
@@ -65,11 +71,11 @@ El plan de USD 100 puede resultar mejor si el límite de uso o la función exclu
 | English Journey | Material reutilizable y habilidades | Licencias, candidatos y ejercicios originales revisados | Tutor, práctica y feedback |
 | Plataforma de ventas sin documentación (potencial) | Descubrir esquema autorizado y validar mapeos | Diccionario, contratos y versiones | Consulta natural a SQL controlado |
 
-Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](docs/ECONOMICS.es.md) · [Preparar Dot y Artifact](examples/AGENT-ARTIFACT.es.md).
+Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](docs/ARCHITECTURE.md#economic-rationale) · [Preparar Dot y Artifact](quickstart-drive/README.es.md).
 
 ## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
 
-**Decisión de arquitectura (v0.3 experimental; ambos runtimes siguen siendo locales).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto sintético, no una dependencia; English Journey es el primer piloto de contenido real. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
+**Decisión de arquitectura (v0.4 experimental; servidor solo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto sintético, no una dependencia; English Journey es el primer piloto de contenido real. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
 
 ```mermaid
 flowchart TD
@@ -92,7 +98,7 @@ flowchart TD
 | Agente | Investigación, herramientas acotadas, excepciones | Idioma, jurisdicción, credibilidad, criterios |
 | Consumidor | Leer cambios aprobados, recibos idempotentes, recuperación | RAG legal, combinaciones, ejercicios, consultas |
 
-Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código v0.2 **no** implementa seguridad multi-tenant.
+Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código actual **no** implementa seguridad multi-tenant.
 
 ### ¿Por qué no usar solo scraping o solo un LLM?
 
@@ -108,7 +114,7 @@ Cambiar de país no se resuelve solamente con un prompt: configurar fuentes ofic
 
 No espera un mensaje directo del Dot. El servidor conserva cambios durables. Al abrir o refrescar (o mediante un adaptador programado compatible y probado), consulta cambios aprobados después de su cursor; recupera referencias cuando las necesita; valida proyecto, versión y esquema; aplica atómicamente; confirma solo al finalizar; conserva el último estado válido ante errores. Los eventos opcionales llevan identificador y cursor, no documentos completos. No se afirma que un Artifact de Claude pueda despertarse automáticamente.
 
-Ver [justificación económica](docs/ECONOMICS.es.md) · [integración agente y consumidor](examples/AGENT-ARTIFACT.es.md).
+Ver [justificación económica](docs/ARCHITECTURE.md#economic-rationale) · [integración agente y consumidor](quickstart-drive/README.es.md).
 
 ## Casos de uso — de lo implementado a lo potencial
 
@@ -116,7 +122,7 @@ Ver [justificación económica](docs/ECONOMICS.es.md) · [integración agente y 
 
 Un monitor de fuentes oficiales detecta novedades o modificaciones. El Dot investiga excepciones, contrasta fuentes y propone candidatos con URL, identificador y fecha. El Bridge conserva versiones, estado de revisión y trazabilidad; el Artifact mantiene su conocimiento jurídico y consulta solo evidencia aprobada. Nunca se confunde una noticia, proyecto de ley o publicación social con una norma vigente. Se requiere validación jurídica humana.
 
-**Ejemplo:** una fuente oficial cambia su estructura; el Dot identifica la página alternativa y propone un candidato, el revisor comprueba la fuente y el Artifact incorpora el cambio aprobado en una actualización posterior. El dato ficticio `DEMO-ARANDU-001` sirve para probar el circuito, no es legislación real. [Guía del piloto](examples/AGENT-ARTIFACT.es.md).
+**Ejemplo:** una fuente oficial cambia su estructura; el Dot identifica la página alternativa y propone un candidato, el revisor comprueba la fuente y el Artifact incorpora el cambio aprobado en una actualización posterior. El dato ficticio `DEMO-ARANDU-001` sirve para probar el circuito, no es legislación real. [Guía del piloto](quickstart-drive/README.es.md).
 
 ### 2. Outfit IA — recomendaciones y ofertas
 
@@ -143,7 +149,7 @@ Un Artifact explica gramática, vocabulario y habilidades de examen. Un recolect
 
 Fuentes potenciales para evaluar: [derechos de Project Gutenberg](https://www.gutenberg.org/help/copyright.html), [política de automatización](https://www.gutenberg.org/policy/robot_access.html) (utilizar vías o mirrors autorizados, no rastrear el sitio destinado a personas) y [herramientas de dominio público de Creative Commons](https://creativecommons.org/public-domain/). Verificar cada obra y jurisdicción. No importamos estos conjuntos de datos al repositorio.
 
-El collector y el tutor aún no se implementaron. Ver [arquitectura en español](docs/ARQUITECTURA_ES.md) e [instrucciones propuestas para agentes](examples/prompts.md).
+El recolector programado y el adaptador productivo siguen propuestos; un Artifact diagnóstico de inglés se probó en vivo vía Sheets. Ver [arquitectura en español](docs/ARCHITECTURE.md) e [instrucciones propuestas para agentes](examples/prompts.md).
 
 ### 4. Potencial: consultas en lenguaje natural sobre una plataforma de ventas sin documentación
 
@@ -185,68 +191,58 @@ La consulta es ilustrativa, no un esquema descubierto. Debe validarse contra la 
 
 ## Inicio rápido
 
-Python 3.12. No se necesitan claves de IA ni cuentas para ejecutar el demo.
+Python 3.12+, sin API keys de IA. Cloná el repositorio y ejecutá:
 
 ```bash
-git clone https://github.com/cesarriat/dot-artifact-bridge.git
-cd dot-artifact-bridge
 python -m venv .venv
 source .venv/bin/activate
 # PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m uvicorn bridge:app --host 127.0.0.1 --port 8000
+pip install -e '.[test]'
+make demo
 ```
+
+`make demo` ejecuta un ejemplo aislado con base temporal (o `python examples/run_local_demo.py`). Para iniciar REST y MCP: `make serve` o `python -m uvicorn dot_artifact_bridge.service:app --host 127.0.0.1 --port 8000`. Para pruebas: `make test` o `python -m pytest`. Docker: `docker build -t dot-artifact-bridge .` y `docker run --rm -p 127.0.0.1:8000:8000 dot-artifact-bridge`.
 
 REST y Swagger: http://127.0.0.1:8000/docs · MCP: http://127.0.0.1:8000/mcp · salud: http://127.0.0.1:8000/health
 
-**Solo localhost:** el demo no tiene autenticación ni roles aplicados por el servidor. No exponer por túneles ni internet ni cargar datos privados. SQLite: `bridge.sqlite3` o variable `BRIDGE_DB`.
+**Solo localhost:** sin autenticación ni roles aplicados por el servidor. No exponer por túneles ni internet, ni cargar datos privados. SQLite: `bridge-v03.sqlite3` o `BRIDGE_V03_DB`. La distribución v0.4 conserva el contrato y rutas v3.
 
 ### Ejemplo ejecutable
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/v1/candidates \
-  -H 'Content-Type: application/json' -d @examples/candidate.json
-curl -s http://127.0.0.1:8000/v1/published
-# Copiar candidate.id desde la primera respuesta:
-ID=YOUR_CANDIDATE_ID
-curl -s -X POST "http://127.0.0.1:8000/v1/review/$ID" \
-  -H 'Content-Type: application/json' \
-  -d '{"approved":true,"note":"Demo original ficticio"}'
-curl -s "http://127.0.0.1:8000/v1/published/$ID"
+curl -s -X POST http://127.0.0.1:8000/v3/candidates \
+  -H 'Content-Type: application/json' -d @examples/english-phrasal-pack.json
+curl -s 'http://127.0.0.1:8000/v3/published?project=english-journey'
+# Copiar id de la respuesta de envío:
+ID=YOUR_RECORD_ID
+curl -s -X POST "http://127.0.0.1:8000/v3/review/$ID?approved=true"
+curl -s "http://127.0.0.1:8000/v3/published/$ID"
 ```
 
-Con base nueva, la lista publicada empieza vacía. Los duplicados exactos son idempotentes. Usá MCP Inspector o el cliente Python oficial para probar el servicio.
+Con base nueva la lista publicada empieza vacía. Duplicados exactos idempotentes. MCP Inspector o cliente Python oficial permiten probar el servicio local. El revisor local es simulado en el ejemplo; no es autorización productiva.
 
 | REST | Función |
 |---|---|
-| POST /v1/candidates | Enviar un candidato |
-| POST /v1/candidates/batch | Lote atómico de 1–100, deduplicación exacta |
-| GET /v1/pending | Pendientes |
-| POST /v1/review/{id} | Aprobar o rechazar |
-| GET /v1/published | Publicados |
-| GET /v1/published/{id} | Registro completo |
+| POST /v3/candidates | Enviar candidato |
+| POST /v3/candidates/batch | Lote atómico de 1–100 |
+| GET /v3/pending?project=... | Pendientes |
+| POST /v3/review/{id}?approved=true | Aprobar/rechazar |
+| GET /v3/published?project=... | Registros aprobados después del cursor |
+| GET /v3/published/{id} | Registro aprobado completo |
 
 | MCP | Rol previsto (no aplicado por el demo) |
 |---|---|
-| submit_candidate | Curador envía un hallazgo; recibe ID |
-| list_pending / get_pending | Curador investiga lo no verificado |
-| list_published / get_published | Tutor accede a contenido revisado |
-
-Hasta 20 metadatos por lista, fragmentos de hasta 2.000 caracteres con offset; no son límites en tokens.
+| propose | Curador envía candidato y recibe ID |
+| published_metadata | Consumidor accede a metadatos aprobados (hasta 20) |
 
 ## Pruebas y medición reproducibles
 
-```bash
-python -m unittest discover -s tests -v
-python examples/benchmark_payload.py
-```
-
-La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, aislamiento pendiente/publicado, aprobación REST y lectura MCP. [Benchmark sintético](docs/benchmark-result.json): 20 registros, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes contra 165.731 bytes (96,95% menos bytes serializados). **No son tokens, dinero ni latencia medidos.** Repetir con cargas reales.
+`make test` ejecuta validación, deduplicación, atomicidad, exclusión de pendientes y conexión REST/MCP por loopback. [Benchmark histórico v0.2](CHANGELOG.md): 20 registros sintéticos, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes frente a 165.731 bytes (96,95% menos bytes serializados). No son tokens, dinero ni latencia. No se atribuye esa medición a v0.4.
 
 ## Prerrequisitos para integración directa y autenticada con Bridge (pendiente)
 
 1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
-2. Bridge: desplegar **una versión autenticada y autorizada**, no v0.2; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
+2. Bridge: desplegar **una versión autenticada y autorizada**, no este demo local; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
 3. Extremo Dot: comprobar conector permitido. El formulario de MCP propio apareció en la cuenta probada; la conexión, invocación y escritura real desde Dot siguen sin probar. Alternativa ya probada: conector compartido de Google Drive y lectura dinámica al abrir el Artifact; no equivale a integración directa con nuestro servidor ni ejecución desatendida.
 4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar solo lectura de aprobados, probar actualización manual/al abrir; no esperar una ejecución en segundo plano.
 5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
@@ -258,8 +254,8 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [x] REST y MCP locales, revisión y pruebas.
 - [x] Respuestas acotadas y benchmark sintético.
 - [x] Dot real: lectura de README + fixture público, verificada contra el JSON original (sin escritura ni tareas programadas).
-- [x] Piloto real: Dot escribe en Drive y Artifact de diagnóstico lee el valor nuevo al refrescar ([evidencia](docs/LIVE-PILOT.es.md)).
-- [x] English Journey en vivo: pack aprobado importado por Claude Artifact, recibo devuelto al Dot y verificado de forma independiente ([QA](v03/docs/QA.md)).
+- [x] Piloto real: Dot escribe en Drive y Artifact de diagnóstico lee el valor nuevo al refrescar ([evidencia](docs/EVIDENCE.md)).
+- [x] English Journey en vivo: pack aprobado importado por Claude Artifact, recibo devuelto al Dot y verificado de forma independiente ([QA](docs/EVIDENCE.md)).
 - [ ] HTTPS autenticado, OAuth, roles, auditoría, límites, pruebas de seguridad y hosting durable.
 - [ ] Política de derechos, recolector, versionado y procesamiento.
 - [ ] Conectar Dot habilitado a MCP remoto y probar herramientas; configurar conector Claude habilitado y probar el acceso desde el Artifact. Depende de cuenta y espacio.
@@ -269,7 +265,7 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 
 Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.
 
-[Informe de pruebas v0.2.1](docs/QA-v0.2.1.md)
+[Informe de pruebas v0.2.1](CHANGELOG.md)
 
 ## Comunidad
 
