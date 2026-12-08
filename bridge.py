@@ -3,10 +3,11 @@ import hashlib, json, os, sqlite3
 from contextlib import asynccontextmanager, closing
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
+from typing import Annotated
 from fastapi import FastAPI, HTTPException
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, StringConstraints
 
 DB = os.environ.get('BRIDGE_DB', 'bridge.sqlite3')
 
@@ -22,17 +23,17 @@ def connect():
     return db
 
 class Candidate(BaseModel):
-    title: str = Field(min_length=1, max_length=500)
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
     source_url: HttpUrl
-    evidence: str = Field(min_length=1, max_length=10000)
-    document_ref: str = Field(min_length=1, max_length=200)
+    evidence: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10000)]
+    document_ref: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
 class Batch(BaseModel):
     items: list[Candidate] = Field(min_length=1, max_length=100)
 
 class Review(BaseModel):
     approved: bool
-    note: str = Field(min_length=1, max_length=2000)
+    note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 # This is a demo gate, not proof of factual validity. Real review requires authenticated identity.
 def normalize(candidate: Candidate):

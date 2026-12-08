@@ -43,6 +43,10 @@ class Integration(unittest.TestCase):
                 self.assertEqual((await call(dot,'list_pending',{}))['items'][0]['id'],id)
                 self.assertTrue((await dot.call_tool('get_published',{'id':id})).isError)
                 self.assertEqual(httpx.get(base+'/v1/published').json(),[])
+                for field in ('title','evidence','document_ref'):
+                    self.assertEqual(httpx.post(base+'/v1/candidates',json={**sample,field:'   '}).status_code,422)
+                self.assertEqual(httpx.post(base+'/v1/review/'+id,json={'approved':True,'note':'   '}).status_code,422)
+                self.assertEqual(httpx.get(base+'/v1/published/'+id).status_code,404)
                 self.assertEqual(len(httpx.get(base+'/v1/pending').json()),1)
         # A separate REST consumer represents the human reviewer.
         self.assertEqual(httpx.post(base+'/v1/review/'+id,json={'approved':True,'note':'Synthetic review for demo only'}).status_code,200)
@@ -57,6 +61,13 @@ class Integration(unittest.TestCase):
                 self.assertIn('evidence_excerpt',await call(artifact,'get_published',{'id':id}))
         self.assertEqual(httpx.get(base+'/v1/published').json()[0]['id'],id)
         self.assertEqual(httpx.get(base+'/v1/pending').json(),[])
+        # A project-independent schema also accepts the explicitly fictional Arandu fixture.
+        fixture=json.loads((Path(__file__).resolve().parents[1]/'examples'/'candidate-arandu-demo.json').read_text())
+        result=httpx.post(base+'/v1/candidates',json=fixture).json()
+        fixture_id=result['candidate']['id']
+        self.assertEqual(httpx.get(base+'/v1/published/'+fixture_id).status_code,404)
+        self.assertEqual(httpx.post(base+'/v1/review/'+fixture_id,json={'approved':True,'note':'Fictional connectivity test'}).status_code,200)
+        self.assertEqual(httpx.get(base+'/v1/published/'+fixture_id).json()['document_ref'],'DEMO-ARANDU-001')
         # Deterministic REST ingestion: 3 unique records, one duplicate; no model calls.
         batch=[{**sample,'title':f'Batch {i}','document_ref':f'B-{i}','evidence':'abc '*2000} for i in range(3)]
         response=httpx.post(base+'/v1/candidates/batch',json={'items':batch+[batch[0]]})

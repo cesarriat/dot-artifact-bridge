@@ -10,7 +10,7 @@
 
 ![Arquitectura propuesta animada: fuentes, worker REST, revisión, Dot y tutor](assets/bridge-es.gif)
 
-**v0.2 · Prueba de concepto local.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. Se probó el intercambio REST/MCP con el cliente Python de MCP como sustituto de los productos. Aún no se conectaron Dots ni Artifacts reales, ni se implementaron el scraping, OAuth, eventos o tutor real.
+**v0.2.1 · Prueba de concepto local; diseño multiproyecto v0.3.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. Se probó el intercambio REST/MCP con el cliente Python de MCP como sustituto de los productos. Aún no se conectaron Dots ni Artifacts reales, ni se implementaron el scraping, OAuth, eventos o tutor real.
 
 [Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
 
@@ -28,6 +28,32 @@ Un agente investiga; una aplicación existente enseña o analiza. No conviene tr
 | Eventos opcionales (futuro) | Avisar a agentes habilitados y autorizados mediante IDs |
 
 **REST para operaciones masivas deterministas; MCP para la interacción selectiva del agente.** MCP es un protocolo, no un modelo, y no cobra tokens por sí mismo. Sus resultados pueden consumir contexto al ser procesados por el LLM. Crear un segundo Dot que solo haga de servidor MCP añade otra ejecución sin beneficio claro; un servicio convencional es más simple. REST también puede utilizarse sin inferencia.
+
+## ¿Por qué combinar Dot + Bridge + Artifact?
+
+Comparamos arquitecturas completas, no solamente un scraper contra un agente. Los costos son referencias de suscripción personal; las capacidades de integración dependen de elegibilidad, permisos y desarrollo. **No se afirma que el sistema combinado esté conectado en producción.**
+
+| Alternativa | Costo base mensual | Qué entrega | Qué falta / principal límite |
+|---|---:|---|---|
+| Solo Dot (Plus elegible) | USD 20 | Investigación proactiva, tareas delegadas, razonamiento, notificaciones | No es por sí solo una aplicación especializada ni un servicio de datos multiusuario con contrato estable |
+| Solo Artifact (Claude Pro) | USD 20 | UI especializada, lógica, explicación, acceso a conectores autorizados | Puede consultar datos; un Artifact abierto/cerrado no garantiza monitoreo continuo ni pipeline de ingesta. Claude también ofrece tareas programadas fuera del Artifact |
+| **Dot + Bridge + Artifact** | **USD 40 + infraestructura** | Investigación + interfaz + datos compartidos, revisión, aislamiento y portabilidad diseñados | Requiere implementar/deplegar seguridad, conectores, medición y verificar límites; no suma cuotas ni garantiza acceso a MCP |
+| Una licencia premium | USD 100 de referencia | Mayor capacidad/cuota y funciones del proveedor; algunos planes ofrecen créditos API | No crea automáticamente interoperabilidad con otro proveedor ni backend de datos |
+| API propia (uno o varios proveedores) | Variable | Automatización programática, control de modelo, trazas, escalabilidad y SLA propios según implementación | Facturación por consumo, ingeniería, operación, seguridad, hosting y UI; puede ganar a bajo o alto volumen según tarifas |
+| Script + Artifact, sin Dot | USD 20 + infraestructura | Ingesta determinista y UI especializada | Investigación de excepciones manual o mediante otro agente; puede ser óptimo con fuentes muy estables |
+
+**Recomendación:** para un piloto personal que ya utiliza ambos productos, empezar con los dos planes de USD 20 si están habilitados; sumar Bridge para reutilizar resultados entre proyectos y proveedores. Para cada fuente estable usar REST/recolector, y reservar el Dot a problemas ambiguos. No contratar más capacidad antes de medir. Para producción multiusuario, integrar APIs autorizadas si las suscripciones/entornos no cubren el requisito; la arquitectura sigue siendo válida con otro agente y otra interfaz.
+
+El plan de USD 100 puede resultar mejor si el límite de uso o la función exclusiva es el cuello de botella. Una API puede costar menos de USD 40 si el volumen es pequeño o el modelo es barato. La ventaja reivindicada es **separar el plano de datos del de razonamiento y reutilizar resultados**, no evitar pagar inferencias ni convertir licencias personales en APIs ilimitadas.
+
+| Proyecto | Dot propone | Bridge conserva | Artifact presenta |
+|---|---|---|---|
+| Arandu Legal (piloto) | Fuente primaria, cambios, alertas, excepciones | Versiones revisadas, referencias, estado | RAG y explicaciones jurídicas con citas |
+| English Journey | Material reutilizable y habilidades | Licencias, candidatos y ejercicios originales revisados | Tutor, práctica y feedback |
+| Noticias municipales | Medios candidatos y corroboración | URLs, municipio, evidencia, dedupe | Directorio y cobertura |
+| Cualquier otro proyecto | Investigación según perfil autorizado | Contrato y políticas por proyecto | UI o consumidor elegido |
+
+Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](docs/ECONOMICS.es.md) · [Preparar Dot y Artifact](examples/AGENT-ARTIFACT.es.md).
 
 ## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
 
@@ -147,6 +173,16 @@ python examples/benchmark_payload.py
 
 La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, aislamiento pendiente/publicado, aprobación REST y lectura MCP. [Benchmark sintético](docs/benchmark-result.json): 20 registros, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes contra 165.731 bytes (96,95% menos bytes serializados). **No son tokens, dinero ni latencia medidos.** Repetir con cargas reales.
 
+## Prerrequisitos y prueba de extremo a extremo (pendiente)
+
+1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
+2. Bridge: desplegar **una versión autenticada y autorizada**, no v0.2; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
+3. Extremo Dot: comprobar conector permitido. El MCP personalizado completo en ChatGPT web se ofrece a Business y Enterprise/Edu; no prometerlo en Plus. Alternativa piloto: conector compatible y autorizado o transferencia manual de un JSON sintético; no equivale a una integración automática.
+4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar solo lectura de aprobados, probar actualización manual/al abrir; no esperar una ejecución en segundo plano.
+5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
+
+Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. La demo pública prueba el contrato con clientes Python, **no** prueba acceso a cuentas de proveedores.
+
 ## Hoja de ruta
 
 - [x] REST y MCP locales, revisión y pruebas.
@@ -159,6 +195,8 @@ La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, a
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
 Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.
+
+[Informe de pruebas v0.2.1](docs/QA-v0.2.1.md)
 
 ## Comunidad
 

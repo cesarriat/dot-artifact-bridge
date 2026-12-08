@@ -10,7 +10,7 @@
 
 ![Animated proposed architecture: sources, REST worker, review gateway, MCP curator and tutor](assets/bridge-en.gif)
 
-**v0.2 · Local proof of concept.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. Actual ChatGPT Dot and Claude Artifact accounts, scraping, OAuth, events and a live tutor have **not** been connected or tested.
+**v0.2.1 · Local proof of concept; multi-project v0.3 design.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. Actual ChatGPT Dot and Claude Artifact accounts, scraping, OAuth, events and a live tutor have **not** been connected or tested.
 
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
 
@@ -28,6 +28,32 @@ A persistent research agent can gather information, while an existing AI applica
 | Optional events (planned) | Notify eligible, authorized agents with IDs; no assumption of automatic Artifact execution |
 
 **REST for bulk deterministic operations, MCP for selected agent interactions.** MCP is a protocol, not a model and not inherently a token bill. Large tool responses still consume model context. A second Dot acting solely as an MCP proxy adds another agent execution without clear benefit; use a conventional service as the MCP server. REST can also be invoked without a model.
+
+## Why combine Dot + Bridge + Artifact?
+
+Compare complete solutions, not only a scraper versus an agent. Costs are personal subscription references; integration capabilities depend on eligibility, permissions and implementation. **The combined system is not claimed to be connected in production.**
+
+| Alternative | Monthly base cost | What it provides | Missing capabilities / limitation |
+|---|---:|---|---|
+| Dot only (eligible Plus) | $20 | Proactive research, delegated work, reasoning, notifications | Not by itself a specialized app or multi-user data service with a stable contract |
+| Artifact only (Claude Pro) | $20 | Specialized UI, logic, explanation, authorized connectors | Can query data; an Artifact does not guarantee continuous monitoring or ingestion while closed. Claude also offers scheduled tasks outside Artifacts |
+| **Dot + Bridge + Artifact** | **$40 + infrastructure** | Research + UI + designed shared data, review, isolation and portability | Requires security, hosting, connector validation and measurement; no merged quotas or guaranteed MCP eligibility |
+| One premium subscription | $100 reference | Higher capacity/quotas and provider features; some plans include API credits | Does not automatically provide cross-vendor interoperability or a data backend |
+| Custom API(s) | Metered, variable | Programmatic automation, model control, traces, scaling and operational guarantees as implemented | Usage billing, engineering, operations, security, hosting and UI; may win at low or high volume depending on rates |
+| Script + Artifact, no Dot | $20 + infrastructure | Deterministic ingestion and specialized UI | Manual exception handling or another agent; may be optimal for stable sources |
+
+**Recommendation:** for a personal pilot already using both products, start with the two $20 plans if eligible; add a Bridge for reuse across projects and vendors. Use REST/collectors for stable sources and reserve the Dot for ambiguity. Do not buy extra capacity before measuring. For a production multi-user product, use authorized APIs when subscriptions/environments do not meet requirements; the architecture remains valid with alternative agents and interfaces.
+
+A $100 plan may be better when capacity or an exclusive feature is the bottleneck. A metered API may cost less than $40 for small workloads or inexpensive models. The claimed advantage is **separating the data and reasoning planes and reusing results**, not evading inference charges or turning personal subscriptions into unlimited APIs.
+
+| Project | Dot proposes | Bridge stores | Artifact presents |
+|---|---|---|---|
+| Arandu Legal (pilot) | Primary sources, changes, alerts, exceptions | Reviewed versions, references, state | Legal RAG and cited explanations |
+| English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
+| Municipal news | Media candidates and corroboration | URLs, municipality, evidence, deduplication | Directory and coverage |
+| Any other project | Authorized profile-specific research | Per-project contract and policy | Chosen UI or consumer |
+
+These are design examples, not a security certification or evidence from real integrations. [Full cost model](docs/ECONOMICS.md) · [Dot and Artifact setup](examples/AGENT-ARTIFACT.md).
 
 ## Multi-project architecture: one bridge, many applications
 
@@ -147,6 +173,16 @@ python examples/benchmark_payload.py
 
 The integration test exercises MCP submission, duplicate detection, batch atomicity, pending/published isolation, REST approval and MCP reading. [Benchmark](docs/benchmark-result.json): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% reduction in serialized payload). **Not** measured tokens, money or real-world latency. Reproduce and compare with your own workload.
 
+## Prerequisites and end-to-end acceptance (pending)
+
+1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
+2. Bridge: deploy an **authenticated and authorized** version, not v0.2; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
+3. Dot side: verify allowed connector. Full custom MCP on ChatGPT web is offered to Business and Enterprise/Edu; do not promise it on Plus. Pilot fallback: authorized supported connector or manual synthetic JSON transfer, not automatic integration.
+4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
+5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
+
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients, **not** vendor accounts.
+
 ## Connecting real clients: roadmap
 
 - [x] Local REST + MCP service, state gate and tests.
@@ -159,6 +195,8 @@ The integration test exercises MCP submission, duplicate detection, batch atomic
 - [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
 
 Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.
+
+[QA report v0.2.1](docs/QA-v0.2.1.md)
 
 ## Community
 
