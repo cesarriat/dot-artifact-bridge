@@ -12,6 +12,8 @@
 
 **v0.2.1 · Prueba de concepto local; diseño multiproyecto v0.3.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. Se probó el intercambio REST/MCP con el cliente Python de MCP como sustituto de los productos. El Dot real Bridge Research recuperó correctamente el JSON público ficticio (8/12/2026, verificación mediante respuesta compartida por el autor). **Esto prueba lectura de GitHub, no conexión directa al Bridge ni al Artifact.** Scraping, OAuth, eventos y adaptadores reales todavía no están implementados en el PoC público.
 
+**Piloto de datos compartidos (8/12/2026):** el Dot real leyó un desafío sintético y agregó un recibo JSON coincidente en un Google Doc privado; se comprobó el documento mediante una lectura independiente. Esto verifica lectura y escritura persistente mediante un conector compartido, no acceso REST/MCP real ni ejecución dentro del Artifact. Los iconos del diagrama son ilustrativos, no recursos oficiales de los proveedores.
+
 [Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
 
 ## Problema y decisión de arquitectura

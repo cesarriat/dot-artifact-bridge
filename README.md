@@ -12,6 +12,8 @@
 
 **v0.2.1 · Local proof of concept; multi-project v0.3 design.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. The real Bridge Research Dot retrieved the synthetic public JSON (2026-12-08, verified against the author-shared response). **This proves GitHub readback, not direct Bridge or Artifact connectivity.** Scraping, OAuth, events and real adapters remain unimplemented in the public PoC.
 
+**Shared-data pilot (2026-12-08):** the real Dot read a synthetic challenge and appended a matching JSON receipt in a private Google Doc; the document was independently read back. This verifies persistent read/write through a shared connector, not live REST/MCP access or execution inside an Artifact. Diagram icons are illustrative, not official vendor assets.
+
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
 
 ## The problem
