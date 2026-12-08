@@ -8,9 +8,9 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
-![Animated proposed architecture: sources, REST worker, review gateway, MCP curator and tutor](assets/bridge-en.gif)
+![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
-**v0.2.1 · Local proof of concept; multi-project v0.3 design.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. Actual ChatGPT Dot and Claude Artifact accounts, scraping, OAuth, events and a live tutor have **not** been connected or tested.
+**v0.2.1 · Local proof of concept; multi-project v0.3 design.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. The real Bridge Research Dot retrieved the synthetic public JSON (2026-12-08, verified against the author-shared response). **This proves GitHub readback, not direct Bridge or Artifact connectivity.** Scraping, OAuth, events and real adapters remain unimplemented in the public PoC.
 
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
 
@@ -49,9 +49,9 @@ A $100 plan may be better when capacity or an exclusive feature is the bottlenec
 | Project | Dot proposes | Bridge stores | Artifact presents |
 |---|---|---|---|
 | Arandu Legal (pilot) | Primary sources, changes, alerts, exceptions | Reviewed versions, references, state | Legal RAG and cited explanations |
-| English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
 | Outfit IA | Discover clothing offers; verify price and availability | Reviewed offers, URLs, currency, timestamp, deduplication | Simulate outfits and matching gaps |
-| Any other project | Authorized profile-specific research | Per-project contract and policy | Chosen UI or consumer |
+| English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
+| Undocumented sales platform (potential) | Authorized schema discovery and mapping validation | Dictionary, contracts and versions | Natural language to controlled SQL |
 
 These are design examples, not a security certification or evidence from real integrations. [Full cost model](docs/ECONOMICS.md) · [Dot and Artifact setup](examples/AGENT-ARTIFACT.md).
 
@@ -67,8 +67,9 @@ flowchart TD
     B --> R["Independent review"]
     R -->|Approved deltas| I["Project-specific consumers"]
     I --> A["Legal Artifact"]
-    I --> E["English tutor"]
     I --> M["Outfit IA"]
+    I --> E["English tutor"]
+    I --> Q["Sales queries (potential)"]
     I -->|Feedback| B
 ```
 
@@ -77,20 +78,9 @@ flowchart TD
 | Collector | Scheduling, HTTP caching, retries, dedupe | Source allowlist, locale, crawl permissions, parsing |
 | Bridge | Jobs, tenant/project isolation, schemas, review state, version cursor, audit | Project registry, schema version and policy |
 | Agent | Research workflow, bounded tools, exception handling | Language, jurisdiction, source credibility, task criteria |
-| Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, grammar exercises, news directory, UI |
+| Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, outfit simulation, exercises, query interface |
 
 A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The v0.2 code does **not** implement multi-tenant security.
-
-### Integration example: Outfit IA
-
-[Outfit IA (public repository)](https://github.com/All-Aideas/outfit) is a wardrobe assistant that classifies garments with AI and builds outfits using explainable style rules, occasion and availability. Its wardrobe lives in the browser (IndexedDB). It is a Bridge consumer, not a core dependency.
-
-1. **Artifact → Bridge:** with user consent, share only a structured shopping need (category, color, size if needed, budget, currency and market). Do not export the entire wardrobe, photos or personal history.
-2. **Bridge → Dot:** queue an offer-discovery job. The Dot finds options at permitted retailers, verifies price, currency, availability, URL and observation time; separates shipping and flags uncertainty. No purchases, retailer sign-in or circumvention.
-3. **Dot → Bridge:** submit deduplicated candidates for review, including source and verification time. Prices may change; availability is not guaranteed.
-4. **Bridge → Artifact:** the user accepts the options; the Artifact refreshes approved items and uses its existing style engine to simulate how they match owned garments. Hypothetical items never become real wardrobe entries until explicit confirmation of acquisition.
-
-This is a **proposed integration**, not an implemented feature or verified real-account test. The Outfit repository is public; access to the published Artifact depends on its sharing settings and has not been independently verified.
 
 ### Why not just use a scraper or just an LLM?
 
@@ -108,7 +98,26 @@ The Artifact does **not** wait for a direct message from a Dot. A durable server
 
 See [economic case](docs/ECONOMICS.md) · [agent and consumer integration](examples/AGENT-ARTIFACT.md).
 
-## Proposed use case: English exam practice
+## Use cases — existing applications and potential integrations
+
+### 1. Arandu Legal — Paraguayan legislation (primary pilot)
+
+An official-source monitor detects new or changed records. The Dot investigates exceptions, corroborates sources and proposes candidates with URL, identifier and date. The Bridge stores revisions, review state and provenance; the Artifact retains its legal knowledge and reads only approved evidence. News, drafts and social posts are not treated as effective law. Human legal review is required.
+
+**Example:** an official source changes structure; the Dot proposes an alternative page and candidate, the reviewer verifies it, and the Artifact incorporates the approved change on a later refresh. Synthetic fixture `DEMO-ARANDU-001` tests connectivity, not actual law. [Pilot guide](examples/AGENT-ARTIFACT.md).
+
+### 2. Outfit IA — recommendations and offers
+
+[Outfit IA (public repository)](https://github.com/All-Aideas/outfit) is a wardrobe assistant that classifies garments with AI and builds outfits using explainable style rules, occasion and availability. Its wardrobe lives in the browser (IndexedDB). It is a Bridge consumer, not a core dependency.
+
+1. **Artifact → Bridge:** with user consent, share only a structured shopping need (category, color, size if needed, budget, currency and market). Do not export the entire wardrobe, photos or personal history.
+2. **Bridge → Dot:** queue an offer-discovery job. The Dot finds options at permitted retailers, verifies price, currency, availability, URL and observation time; separates shipping and flags uncertainty. No purchases, retailer sign-in or circumvention.
+3. **Dot → Bridge:** submit deduplicated candidates for review, including source and verification time. Prices may change; availability is not guaranteed.
+4. **Bridge → Artifact:** the user accepts the options; the Artifact refreshes approved items and uses its existing style engine to simulate how they match owned garments. Hypothetical items never become real wardrobe entries until explicit confirmation of acquisition.
+
+This is a **proposed integration**, not an implemented feature or verified real-account test. The Outfit repository is public; access to the published Artifact depends on its sharing settings and has not been independently verified.
+
+### 3. English Journey — English tutor
 
 An English-learning Artifact explains grammar, vocabulary and exam-style skills. A scheduled collector monitors rights-cleared English guides, public-domain books and explicitly reusable learning materials. The Dot classifies changes, identifies promising examples and proposes short learning items; the Artifact generates **original** exercises from reviewed material.
 
@@ -123,6 +132,44 @@ An English-learning Artifact explains grammar, vocabulary and exam-style skills.
 Potential sources to evaluate: [Project Gutenberg copyright guidance](https://www.gutenberg.org/help/copyright.html) and [automation policy](https://www.gutenberg.org/policy/robot_access.html) (use permitted mirrors/routes, not human-facing crawling); [Creative Commons public domain tools](https://creativecommons.org/public-domain/). Check each individual work and target jurisdiction. This repository does not import these datasets.
 
 The collector and tutor are future adapters, not implemented capabilities. See [architecture decisions](docs/ARCHITECTURE.md) and [client prompts](examples/prompts.md).
+
+### 4. Potential: natural-language queries for an undocumented sales platform
+
+A business owns a sales platform with poorly documented interfaces and data models. With explicit owner authorization and a read-only sandbox, the Dot explores observable behavior, interviews, permitted exports and metadata; proposes a data dictionary and verifiable mappings. This is **authorized** discovery or reverse engineering, not vulnerability hunting, control bypass, secret extraction or accessing a third-party system.
+
+The Bridge versions contracts, evidence, relationships, tests and schema changes. An Artifact provides a natural-language interface that transforms a verbose question into a parameterized read-only query proposal and explains assumptions. Example with **fictional tables and columns**:
+
+> “Show how much each branch sold last month, excluding returns, ranked from highest to lowest.”
+
+```sql
+SELECT branch_id, SUM(net_amount) AS net_sales
+FROM sales_demo
+WHERE sold_at >= :start_date AND sold_at < :end_date
+  AND is_return = FALSE
+GROUP BY branch_id
+ORDER BY net_sales DESC
+LIMIT 100;
+```
+
+This query is illustrative, not a discovered schema. Validate the actual semantics of returns, dates, currency and permissions; if a field is missing, ask rather than invent. A trusted backend enforces allowlisted tables/columns, parameters, limits, timeout, read-only identity and AST validation; **never execute arbitrary model-generated SQL directly**. No personal or real transaction data in this demo.
+
+**Why combine them:** an Artifact alone can translate text into SQL but does not automatically maintain a verified, current contract; a Dot alone can discover mappings but lacks a stable governed UI for users. The Bridge preserves the research so each query need not rediscover the platform. One subscription may suffice when documentation is stable or the provider offers both capabilities. Without authorization or legitimate metadata access, this case is not viable. This is a potential use case, not implemented functionality.
+
+## When to use it — and when not to
+
+| Situation | Reasonable choice |
+|---|---|
+| Frequently changing data, heterogeneous sources, exceptions, multiple apps reusing evidence | Bridge + agent + consumer with incremental refresh and review |
+| One-off task, PDF summary, simple question or occasional lookup | Chat/Dot/Artifact alone; a bridge adds friction |
+| Stable documented API and predictable transformation | Script/API + app; no agent needed |
+| Static tutorial or utility | Artifact or conventional app alone |
+| Very low volume and inexpensive API, or a single provider covers the workflow | One plan or direct API may cost less |
+| Mission-critical service, high concurrency, strict real time or contractual SLA | Authorized APIs and a proper backend; do not rely on personal quotas |
+| Sensitive data, unverifiable permissions or prohibited transfer | Do not integrate until governance is resolved; consider local processing |
+| Unauthorized sources, unverifiable evidence or substantial legal uncertainty | Do not automate publication; specialized review or discard |
+| No capacity to maintain data contracts, review or authentication | Simplify. Two connected models do not solve governance |
+
+**Decision rule:** if sharing and refreshing data across domains costs more than working independently, do not use this architecture. $40 is a personal subscription baseline before infrastructure/tax/API/review, not guaranteed capabilities or throughput. Measure cost per approved result, latency, quality, maintenance and coverage.
 
 ## Quick start
 
@@ -192,12 +239,13 @@ The integration test exercises MCP submission, duplicate detection, batch atomic
 4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
 5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
 
-For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients, **not** vendor accounts.
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the real Dot test was GitHub readback only, not a service connection.
 
 ## Connecting real clients: roadmap
 
 - [x] Local REST + MCP service, state gate and tests.
 - [x] Bounded agent responses and reproducible synthetic benchmark.
+- [x] Real Dot: public README + fixture readback, checked against original JSON (no writes or scheduled tasks).
 - [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
 - [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.
