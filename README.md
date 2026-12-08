@@ -1,0 +1,125 @@
+# Dot Artifact Bridge
+
+**REST-first interoperability for research agents and AI-powered applications.**
+
+[![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-blue)](README.es.md)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Contribute](https://img.shields.io/badge/Contribute-Pull%20requests-purple)](CONTRIBUTING.md)
+[![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
+[![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
+
+![Animated proposed architecture: sources, REST worker, review gateway, MCP curator and tutor](assets/bridge-en.gif)
+
+**v0.2 · Local proof of concept.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. Actual ChatGPT Dot and Claude Artifact accounts, scraping, OAuth, events and a live tutor have **not** been connected or tested.
+
+## The problem
+
+A persistent research agent can gather information, while an existing AI application can teach, analyze or answer questions. They should not exchange every raw page through an LLM. This bridge gives them a common, review-gated data layer without assuming direct vendor-to-vendor APIs.
+
+| Layer | Responsibility |
+|---|---|
+| Scheduled worker (planned) | Source allowlist, API/RSS first, permitted scraping, change detection, deduplication, REST batches |
+| Bridge (implemented locally) | Shared SQLite store, deterministic validation, pending/rejected/published states, bounded MCP results |
+| Dot (planned client) | Research exceptions, semantic curation, propose concise evidence through MCP |
+| Independent reviewer | Verify provenance, rights and suitability; approve or reject via REST |
+| Artifact (planned client) | Read approved evidence through MCP if supported; preserve existing LLM, UI and retrieval |
+| Optional events (planned) | Notify eligible, authorized agents with IDs; no assumption of automatic Artifact execution |
+
+**REST for bulk deterministic operations, MCP for selected agent interactions.** MCP is a protocol, not a model and not inherently a token bill. Large tool responses still consume model context. A second Dot acting solely as an MCP proxy adds another agent execution without clear benefit; use a conventional service as the MCP server. REST can also be invoked without a model.
+
+## First proposed use case: English exam practice
+
+An English-learning Artifact explains grammar, vocabulary and exam-style skills. A scheduled collector monitors rights-cleared English guides, public-domain books and explicitly reusable learning materials. The Dot classifies changes, identifies promising examples and proposes short learning items; the Artifact generates **original** exercises from reviewed material.
+
+1. Prefer official feeds, APIs and permitted bulk downloads. Crawl only allowlisted sources whose terms permit automation; respect rate limits and robots rules. Do not bypass logins, paywalls or access restrictions.
+2. Deduplicate and retain source URL, title, edition, author, license, jurisdiction, timestamp, rights evidence and source hash in the future production schema.
+3. Treat unknown rights as a block, not approval. Publicly accessible is not public domain. A public-domain edition in one country may not be public domain elsewhere; translations, notes, audio and newer editions may have separate rights. Follow the specific reuse terms and required attribution.
+4. Do not copy protected commercial exam questions, past papers, answer keys or prep books; link learners to official pages and generate original questions targeting the general skill. Do not imitate a specific protected item. No external exam corpus is shipped here.
+5. Human review checks rights, provenance and English quality before publication. The learner sees the source and an original exercise. An approved record is not a legal guarantee.
+
+**Example (original demonstration):** “I was about to leave when the phone rang.” The tutor can explain *be about to + verb*, ask the learner to write a new sentence, and give feedback. This is not a real exam question. The fixture uses a placeholder source, not a scraped URL.
+
+Potential sources to evaluate: [Project Gutenberg copyright guidance](https://www.gutenberg.org/help/copyright.html) and [automation policy](https://www.gutenberg.org/policy/robot_access.html) (use permitted mirrors/routes, not human-facing crawling); [Creative Commons public domain tools](https://creativecommons.org/public-domain/). Check each individual work and target jurisdiction. This repository does not import these datasets.
+
+The collector and tutor are future adapters, not implemented capabilities. See [architecture decisions](docs/ARCHITECTURE.md) and [client prompts](examples/prompts.md).
+
+## Quick start
+
+Python 3.12. No model API keys or accounts needed for the local test.
+
+```bash
+git clone https://github.com/cesarriat/dot-artifact-bridge.git
+cd dot-artifact-bridge
+python -m venv .venv
+source .venv/bin/activate
+# PowerShell alternative: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn bridge:app --host 127.0.0.1 --port 8000
+```
+
+REST docs: http://127.0.0.1:8000/docs · MCP Streamable HTTP: http://127.0.0.1:8000/mcp · Health: http://127.0.0.1:8000/health
+
+**Do not expose this server outside localhost.** No authentication or server-enforced client roles exist yet. Do not tunnel it or enter private data. SQLite uses `bridge.sqlite3` by default; override with `BRIDGE_DB`.
+
+### Try a local example
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/v1/candidates \
+  -H 'Content-Type: application/json' -d @examples/candidate.json
+curl -s http://127.0.0.1:8000/v1/published
+# Copy candidate.id from the first response into ID:
+ID=YOUR_CANDIDATE_ID
+curl -s -X POST "http://127.0.0.1:8000/v1/review/$ID" \
+  -H 'Content-Type: application/json' \
+  -d '{"approved":true,"note":"Original synthetic demo only"}'
+curl -s "http://127.0.0.1:8000/v1/published/$ID"
+```
+
+Use a fresh database for an empty published list. Exact duplicate submissions are idempotent. The MCP Inspector or official Python client can connect to the local endpoint; see the integration test.
+
+| REST | Purpose |
+|---|---|
+| POST /v1/candidates | Single submission |
+| POST /v1/candidates/batch | Atomic batch of 1–100, exact-payload dedupe |
+| GET /v1/pending | Pending records |
+| POST /v1/review/{id} | Approve/reject |
+| GET /v1/published | Reviewed records |
+| GET /v1/published/{id} | Full published record |
+
+| MCP tool | Intended role (not enforced in PoC) |
+|---|---|
+| submit_candidate | Curator submits; compact receipt |
+| list_pending / get_pending | Curator investigates unverified material |
+| list_published / get_published | Tutor accesses reviewed material only |
+
+Lists return at most 20 metadata entries; excerpts at most 2,000 characters with an offset cursor. These are character limits, not token limits.
+
+## Reproducible tests and measurement
+
+```bash
+python -m unittest discover -s tests -v
+python examples/benchmark_payload.py
+```
+
+The integration test exercises MCP submission, duplicate detection, batch atomicity, pending/published isolation, REST approval and MCP reading. [Benchmark](docs/benchmark-result.json): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% reduction in serialized payload). **Not** measured tokens, money or real-world latency. Reproduce and compare with your own workload.
+
+## Connecting real clients: roadmap
+
+- [x] Local REST + MCP service, state gate and tests.
+- [x] Bounded agent responses and reproducible synthetic benchmark.
+- [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
+- [ ] Rights-aware source policy, collector, document versioning and ingestion.
+- [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.
+- [ ] Demonstrate same approved ID in both actual clients; preserve logs and measure cost and learning quality.
+- [ ] Optional MCP Events subscription for authorized Dots; job IDs, outbox, idempotent delivery. No live events claimed.
+- [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
+
+Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.
+
+## Community
+
+[Open an issue](https://github.com/cesarriat/dot-artifact-bridge/issues/new/choose) · [Suggest a pull request](https://github.com/cesarriat/dot-artifact-bridge/pulls) · [Contributing guide](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Technical critique, alternative architectures, reproducible experiments and translations are welcome, in English or Spanish. Please do not include protected books, exam questions or secrets in issues or pull requests.
+
+**Author and contact:** [César Riat — cesarriat.com](https://cesarriat.com). MIT applies to original project code and documentation, not third-party sources or vendor trademarks.
