@@ -50,14 +50,14 @@ A $100 plan may be better when capacity or an exclusive feature is the bottlenec
 |---|---|---|---|
 | Arandu Legal (pilot) | Primary sources, changes, alerts, exceptions | Reviewed versions, references, state | Legal RAG and cited explanations |
 | English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
-| Municipal news | Media candidates and corroboration | URLs, municipality, evidence, deduplication | Directory and coverage |
+| Outfit IA | Discover clothing offers; verify price and availability | Reviewed offers, URLs, currency, timestamp, deduplication | Simulate outfits and matching gaps |
 | Any other project | Authorized profile-specific research | Per-project contract and policy | Chosen UI or consumer |
 
 These are design examples, not a security certification or evidence from real integrations. [Full cost model](docs/ECONOMICS.md) · [Dot and Artifact setup](examples/AGENT-ARTIFACT.md).
 
 ## Multi-project architecture: one bridge, many applications
 
-**Architecture decision (v0.3 design; existing public v0.2 runtime remains localhost-only).** The bridge is domain-neutral. Arandu Legal is the first integration pilot, not a dependency. An English tutor, municipal media discovery, retail intelligence or other application can reuse the same contract.
+**Architecture decision (v0.3 design; existing public v0.2 runtime remains localhost-only).** The bridge is domain-neutral. Arandu Legal is the first integration pilot, not a dependency. An English tutor, an outfit planner, retail intelligence or other application can reuse the same contract.
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ flowchart TD
     R -->|Approved deltas| I["Project-specific consumers"]
     I --> A["Legal Artifact"]
     I --> E["English tutor"]
-    I --> M["Municipal news app"]
+    I --> M["Outfit IA"]
     I -->|Feedback| B
 ```
 
@@ -80,6 +80,17 @@ flowchart TD
 | Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, grammar exercises, news directory, UI |
 
 A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The v0.2 code does **not** implement multi-tenant security.
+
+### Integration example: Outfit IA
+
+[Outfit IA (public repository)](https://github.com/All-Aideas/outfit) is a wardrobe assistant that classifies garments with AI and builds outfits using explainable style rules, occasion and availability. Its wardrobe lives in the browser (IndexedDB). It is a Bridge consumer, not a core dependency.
+
+1. **Artifact → Bridge:** with user consent, share only a structured shopping need (category, color, size if needed, budget, currency and market). Do not export the entire wardrobe, photos or personal history.
+2. **Bridge → Dot:** queue an offer-discovery job. The Dot finds options at permitted retailers, verifies price, currency, availability, URL and observation time; separates shipping and flags uncertainty. No purchases, retailer sign-in or circumvention.
+3. **Dot → Bridge:** submit deduplicated candidates for review, including source and verification time. Prices may change; availability is not guaranteed.
+4. **Bridge → Artifact:** the user accepts the options; the Artifact refreshes approved items and uses its existing style engine to simulate how they match owned garments. Hypothetical items never become real wardrobe entries until explicit confirmation of acquisition.
+
+This is a **proposed integration**, not an implemented feature or verified real-account test. The Outfit repository is public; access to the published Artifact depends on its sharing settings and has not been independently verified.
 
 ### Why not just use a scraper or just an LLM?
 

@@ -50,14 +50,14 @@ El plan de USD 100 puede resultar mejor si el límite de uso o la función exclu
 |---|---|---|---|
 | Arandu Legal (piloto) | Fuente primaria, cambios, alertas, excepciones | Versiones revisadas, referencias, estado | RAG y explicaciones jurídicas con citas |
 | English Journey | Material reutilizable y habilidades | Licencias, candidatos y ejercicios originales revisados | Tutor, práctica y feedback |
-| Noticias municipales | Medios candidatos y corroboración | URLs, municipio, evidencia, dedupe | Directorio y cobertura |
+| Outfit IA | Buscar ofertas de ropa; verificar precios y disponibilidad | Ofertas revisadas, URLs, moneda, fecha, deduplicación | Simular conjuntos y cubrir faltantes |
 | Cualquier otro proyecto | Investigación según perfil autorizado | Contrato y políticas por proyecto | UI o consumidor elegido |
 
 Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](docs/ECONOMICS.es.md) · [Preparar Dot y Artifact](examples/AGENT-ARTIFACT.es.md).
 
 ## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
 
-**Decisión de arquitectura (diseño v0.3; el runtime público v0.2 sigue siendo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto de integración, no una dependencia. Un tutor de inglés, un directorio de medios municipales o una aplicación comercial pueden reutilizar el mismo contrato.
+**Decisión de arquitectura (diseño v0.3; el runtime público v0.2 sigue siendo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto de integración, no una dependencia. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ flowchart TD
     R -->|Cambios aprobados| I["Consumidores por proyecto"]
     I --> A["Artifact jurídico"]
     I --> E["Tutor de inglés"]
-    I --> M["Medios municipales"]
+    I --> M["Outfit IA"]
     I -->|Feedback| B
 ```
 
@@ -80,6 +80,17 @@ flowchart TD
 | Consumidor | Leer cambios aprobados, recibos idempotentes, recuperación | RAG legal, ejercicios, directorio de medios, UI |
 
 Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código v0.2 **no** implementa seguridad multi-tenant.
+
+### Ejemplo de integración: Outfit IA
+
+[Outfit IA (repositorio público)](https://github.com/All-Aideas/outfit) es un asistente de vestuario que clasifica prendas con IA y combina conjuntos mediante reglas de estilo explicables, considerando la ocasión y las prendas disponibles. Su placard vive en el navegador (IndexedDB). Es un consumidor del Bridge, no una dependencia del núcleo.
+
+1. **Artifact → Bridge:** el usuario autoriza compartir solo una necesidad de compra estructurada (categoría, color, talle si es necesario, presupuesto, moneda y mercado). No exportar el placard completo, fotos ni historial personal.
+2. **Bridge → Dot:** crea una tarea de descubrimiento de ofertas. El Dot busca opciones en comercios permitidos, verifica precio, moneda, disponibilidad, URL y fecha de observación; diferencia el costo de envío y marca dudas. Sin comprar, iniciar sesión en comercios ni eludir restricciones.
+3. **Dot → Bridge:** registra candidatos deduplicados para revisión, con fuente y fecha de verificación. El precio puede cambiar; no prometer disponibilidad.
+4. **Bridge → Artifact:** el usuario acepta las opciones; el Artifact refresca las aprobadas y reutiliza su motor de estilo para simular cómo combinarían con la ropa existente. Las prendas hipotéticas no pasan al placard real hasta confirmación explícita de compra/adquisición.
+
+Esta es una **integración propuesta**, no una funcionalidad implementada ni probada en cuentas reales. El repositorio de Outfit es público; el acceso al Artifact publicado depende de su configuración y no se da por verificado.
 
 ### ¿Por qué no usar solo scraping o solo un LLM?
 
