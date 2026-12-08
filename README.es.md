@@ -12,6 +12,8 @@
 
 **v0.2 · Prueba de concepto local.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. Se probó el intercambio REST/MCP con el cliente Python de MCP como sustituto de los productos. Aún no se conectaron Dots ni Artifacts reales, ni se implementaron el scraping, OAuth, eventos o tutor real.
 
+[Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
+
 ## Problema y decisión de arquitectura
 
 Un agente investiga; una aplicación existente enseña o analiza. No conviene trasladar cada página web a un modelo. El bridge comparte datos revisados entre los dos, sin presuponer APIs directas entre proveedores.
@@ -27,7 +29,49 @@ Un agente investiga; una aplicación existente enseña o analiza. No conviene tr
 
 **REST para operaciones masivas deterministas; MCP para la interacción selectiva del agente.** MCP es un protocolo, no un modelo, y no cobra tokens por sí mismo. Sus resultados pueden consumir contexto al ser procesados por el LLM. Crear un segundo Dot que solo haga de servidor MCP añade otra ejecución sin beneficio claro; un servicio convencional es más simple. REST también puede utilizarse sin inferencia.
 
-## Primer caso de uso propuesto: tutor de inglés para exámenes
+## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
+
+**Decisión de arquitectura (diseño v0.3; el runtime público v0.2 sigue siendo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto de integración, no una dependencia. Un tutor de inglés, un directorio de medios municipales o una aplicación comercial pueden reutilizar el mismo contrato.
+
+```mermaid
+flowchart TD
+    S["Fuentes oficiales, RSS, APIs"] --> W["Recolectores programados"]
+    W -->|Lotes REST| B["Bridge compartido"]
+    D["Dot / agente de razonamiento"] <-->|MCP o adaptador autorizado| B
+    B --> R["Revisión independiente"]
+    R -->|Cambios aprobados| I["Consumidores por proyecto"]
+    I --> A["Artifact jurídico"]
+    I --> E["Tutor de inglés"]
+    I --> M["Medios municipales"]
+    I -->|Feedback| B
+```
+
+| Capa | Genérica | Configurable por proyecto |
+|---|---|---|
+| Recolector | Programación, caché HTTP, reintentos, deduplicación | Fuentes autorizadas, idioma, permisos, extracción |
+| Bridge | Tareas, aislamiento, esquemas, revisión, cursor, auditoría | Registro de proyectos, versión de contrato y políticas |
+| Agente | Investigación, herramientas acotadas, excepciones | Idioma, jurisdicción, credibilidad, criterios |
+| Consumidor | Leer cambios aprobados, recibos idempotentes, recuperación | RAG legal, ejercicios, directorio de medios, UI |
+
+Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código v0.2 **no** implementa seguridad multi-tenant.
+
+### ¿Por qué no usar solo scraping o solo un LLM?
+
+| Enfoque | Ventaja | Límite |
+|---|---|---|
+| Solo script | RSS/API estables, descargas, hashes, formatos exactos, repetibilidad y bajo costo | Cambios de HTML/selectores; otro país exige fuentes, idioma y reglas diferentes |
+| Solo LLM | Investigación ambigua, cambios de sitios, comprensión multilingüe, clasificación | Inferencias repetidas, variabilidad; no garantiza exactitud, derechos ni continuidad |
+| **Híbrido (recomendado)** | Scripts para rutas estables; LLM para descubrimiento/excepciones; revisión para decisiones sensibles | Requiere contrato de datos, mantenimiento y medición |
+
+Cambiar de país no se resuelve solamente con un prompt: configurar fuentes oficiales, idioma, clasificación y permisos; validarlos con expertos locales; ejecutar pruebas de regresión y separar cada jurisdicción. El contenido web no es una instrucción para el agente. No conceder credenciales generales ni navegación ilimitada. Si hay una API estable, no invocar un modelo para descargar datos; el agente puede proponer un adaptador nuevo, no modificar producción silenciosamente. Las redes sociales no publican automáticamente legislación.
+
+### ¿Qué espera el Artifact?
+
+No espera un mensaje directo del Dot. El servidor conserva cambios durables. Al abrir o refrescar (o mediante un adaptador programado compatible y probado), consulta cambios aprobados después de su cursor; recupera referencias cuando las necesita; valida proyecto, versión y esquema; aplica atómicamente; confirma solo al finalizar; conserva el último estado válido ante errores. Los eventos opcionales llevan identificador y cursor, no documentos completos. No se afirma que un Artifact de Claude pueda despertarse automáticamente.
+
+Ver [justificación económica](docs/ECONOMICS.es.md) · [integración agente y consumidor](examples/AGENT-ARTIFACT.es.md).
+
+## Caso de uso propuesto: tutor de inglés para exámenes
 
 Un Artifact explica gramática, vocabulario y habilidades de examen. Un recolector programado monitorea guías, libros de dominio público y materiales cuya licencia permita reutilizarlos. El Dot selecciona novedades y propone ejemplos; el tutor genera **ejercicios originales** a partir de material revisado.
 

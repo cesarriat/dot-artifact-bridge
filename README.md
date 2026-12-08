@@ -12,6 +12,8 @@
 
 **v0.2 · Local proof of concept.** Created by César Riat. Independent open-source project; not affiliated with OpenAI or Anthropic. The REST/MCP round trip works locally using the Python MCP client as a stand-in. Actual ChatGPT Dot and Claude Artifact accounts, scraping, OAuth, events and a live tutor have **not** been connected or tested.
 
+[Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](examples/AGENT-ARTIFACT.md) · [Cost comparison](docs/ECONOMICS.md)
+
 ## The problem
 
 A persistent research agent can gather information, while an existing AI application can teach, analyze or answer questions. They should not exchange every raw page through an LLM. This bridge gives them a common, review-gated data layer without assuming direct vendor-to-vendor APIs.
@@ -27,7 +29,49 @@ A persistent research agent can gather information, while an existing AI applica
 
 **REST for bulk deterministic operations, MCP for selected agent interactions.** MCP is a protocol, not a model and not inherently a token bill. Large tool responses still consume model context. A second Dot acting solely as an MCP proxy adds another agent execution without clear benefit; use a conventional service as the MCP server. REST can also be invoked without a model.
 
-## First proposed use case: English exam practice
+## Multi-project architecture: one bridge, many applications
+
+**Architecture decision (v0.3 design; existing public v0.2 runtime remains localhost-only).** The bridge is domain-neutral. Arandu Legal is the first integration pilot, not a dependency. An English tutor, municipal media discovery, retail intelligence or other application can reuse the same contract.
+
+```mermaid
+flowchart TD
+    S["Official sources, RSS, APIs"] --> W["Scheduled collectors"]
+    W -->|REST batches| B["Shared Bridge"]
+    D["Dot / reasoning agent"] <-->|MCP or authorized adapter| B
+    B --> R["Independent review"]
+    R -->|Approved deltas| I["Project-specific consumers"]
+    I --> A["Legal Artifact"]
+    I --> E["English tutor"]
+    I --> M["Municipal news app"]
+    I -->|Feedback| B
+```
+
+| Layer | Domain neutral | Project specific |
+|---|---|---|
+| Collector | Scheduling, HTTP caching, retries, dedupe | Source allowlist, locale, crawl permissions, parsing |
+| Bridge | Jobs, tenant/project isolation, schemas, review state, version cursor, audit | Project registry, schema version and policy |
+| Agent | Research workflow, bounded tools, exception handling | Language, jurisdiction, source credibility, task criteria |
+| Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, grammar exercises, news directory, UI |
+
+A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The v0.2 code does **not** implement multi-tenant security.
+
+### Why not just use a scraper or just an LLM?
+
+| Approach | Best at | Main limitation |
+|---|---|---|
+| Script only | Stable RSS/API, downloading, checksums, exact formats, repeatable cheap operations | Breaks on changed HTML/selectors; a new country may require new sources, laws, language and mapping |
+| LLM only | Ambiguous research, changed websites, cross-language understanding, classification | Repeated inference, variable results; cannot guarantee correctness, rights, availability or uninterrupted operation |
+| **Hybrid (preferred)** | Scripts for stable paths, LLM for exceptions/discovery, review for sensitive decisions | Requires a maintained data contract and measured failure/review workflow |
+
+Changing jurisdiction is not solved just by a prompt: configure official source lists and language, validate classifications and rights with local expertise, run regression tests and keep sources and retrieval isolated. Treat web content as untrusted data, never agent instructions; no credential use or unrestricted browsing. If a stable API exists, do not call the model merely to fetch it. An LLM should propose a new adapter, not silently modify production. The legal pilot never publishes automatically from social media.
+
+### What the Artifact waits for
+
+The Artifact does **not** wait for a direct message from a Dot. A durable server stores changes. On open/refresh or a verified runtime-supported scheduled adapter, pull only approved changes after a cursor; fetch cited records on demand; verify schema/project/version; apply atomically; acknowledge after success; retain last-good state on failure. Event notification is optional and contains only project ID/cursor, not raw documents. No claim that Claude Artifacts automatically wake on events.
+
+See [economic case](docs/ECONOMICS.md) · [agent and consumer integration](examples/AGENT-ARTIFACT.md).
+
+## Proposed use case: English exam practice
 
 An English-learning Artifact explains grammar, vocabulary and exam-style skills. A scheduled collector monitors rights-cleared English guides, public-domain books and explicitly reusable learning materials. The Dot classifies changes, identifies promising examples and proposes short learning items; the Artifact generates **original** exercises from reviewed material.
 
