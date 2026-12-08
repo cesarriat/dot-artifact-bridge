@@ -6,14 +6,14 @@
 ## Circuito probado
 ```mermaid
 flowchart LR
-  D["Dot de ChatGPT Plus"] -->|Agrega JSON| G["Google Doc privado"]
+  D["Dot de ChatGPT Plus"] -->|Agrega JSON| G["Google Doc sintético editable por enlace"]
   G -->|Lectura MCP al abrir o refrescar| A["Artifact de diagnóstico Claude Pro"]
 ```
 
 El servidor REST/MCP local de este repositorio NO intervino. Drive brindó persistencia y conectores admitidos por los proveedores. No se usó una API key adicional de inferencia en el experimento reportado. No se midieron cuotas, rendimiento, latencia ni costo por tokens.
 
 ## Evidencia observada
-- Se colocó un desafío ficticio con ID `ARANDU-SYNTH-20261208-7C42` en un Google Doc privado.
+- Se colocó un desafío ficticio con ID `ARANDU-SYNTH-20261208-7C42` en un Google Doc sintético editable por enlace.
 - Dot agregó un recibo con resultado `read_and_append_ok`; una lectura independiente del documento confirmó su persistencia.
 - Claude creó un Artifact separado de diagnóstico, con conector de Drive de solo lectura; según el autor no modificó el Artifact jurídico original.
 - Luego de creado, Dot agregó un segundo recibo:
@@ -35,3 +35,6 @@ Demostrado: intercambio iniciado por el usuario con persistencia vía conector c
 Para uso personal de bajo volumen, esta vía puede ser suficiente. Para ingestión controlada reutilizable en varios proyectos, desplegar el Bridge HTTPS autenticado, con validación, revisión, cursores y auditoría; limitar resultados MCP y usar REST para lotes deterministas. Conectar solo clientes admitidos y medir costos.
 
 Documentación oficial de [Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) y [conectores de Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them).
+
+
+**Corrección y seguimiento:** los permisos confirmaron que cualquiera con enlace podía editar el Doc sintético original. No era un canal seguro. La nueva hoja exclusiva del propietario, formulario MCP y candidato de inglés se documentan en [QA v0.3](../v03/docs/QA.md).

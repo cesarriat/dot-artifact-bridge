@@ -1,0 +1,31 @@
+# v0.3 contract (experimental) / Contrato v0.3 (experimental)
+
+[English](#english) · [Español](#español)
+
+## English
+
+The envelope accepted by the collector has schema_version, project, kind, origin, payload, rights, optional source_url and supersedes_id. The store adds id/content_hash, ingest_seq, publication_seq (only on approval), status, submitted_by, reviewed_by, created_at, reviewed_at. IDs are SHA-256 of canonical JSON of the content, project, kind, rights, source and supersedes reference; origin/actor excluded. First provenance wins on duplicate; this is exact dedupe, not semantic dedupe, signature or proof of truth. No unknown fields. No non-finite JSON values. Project/kind registry is extensible, but currently supports English phrasal_pack, session_summary and synthetic-only Arandu legal_fixture. Rights basis is a claim, not a legal determination. No model calls in validation.
+
+Pending → approved or rejected; no self-review (local actor-label check only), no second decision. Approval assigns a new publication sequence in the same transaction. An older submission approved later is still visible after the last cursor. Supersession references an approved same-project same-kind record; consumers must decide how to apply replacements. Feedback references an approved English pack, score matches pack size. No personally identifiable data is needed.
+
+Store protocol: submit, review, published(project, after, limit). SQLite implementation has local transactions; REST and MCP share it. Sheets is a transport, not a database with enforceable application roles. JSON Lines or one RAW JSON cell per candidate, repeatable import, export rows [publication_seq, record_json]. Import prevalidates all JSON, but multi-record store writes are not atomic if a later cross-record dependency fails. Consumers must validate and apply idempotently, move cursor only after success, and retain last valid state. Keep malformed/untrusted inputs out of prompts. A hash is not authentication.
+
+### Personal Sheets pilot
+
+Tabs: Control (challenge), Inbox (challenge, actor, receipt, payload_json), Review (human preview and decision), Published (publication_seq, record_json), Feedback (challenge, actor, receipt, payload_json). Receipts are diagnostics, not candidate envelopes. Export only approved rows. Use RAW cell values, not formulas. The experimental workbook was private, same-account access; tabs and protected ranges are not isolation or authorization. A real reviewer must approve manually; no AI self-approval. No live DriveStore or scheduler has been implemented: the row adapter is local; connector actions were manually orchestrated. No remote MCP endpoint deployed. Production needs authenticated separate identities, per-project authorization, audit, locking, rate/size limits, schema migrations, recovery/revocation and vetted source policies. Start with SQLite; implement Postgres only when production requirements justify it.
+
+Pilot: validate 10 original verbs, human approves, import only approved record into a separate English Artifact, do exercises, optionally return a nonpersonal session_summary referencing pack ID. Readback verify using fresh challenge. Failure means missing permission, stale/invalid payload, pending import or wrong ID. Do not modify the existing Artifact until authorized and tested.
+
+## Español
+
+El sobre contiene schema_version, project, kind, origin, payload, rights y opcionales source_url y supersedes_id. El almacenamiento agrega id/content_hash, ingest_seq, publication_seq (solo al aprobar), status, submitted_by, reviewed_by, created_at y reviewed_at. Identidad SHA-256 del JSON canónico del contenido, proyecto, tipo, derechos, fuente y reemplazo; excluye actor/origen. Se conserva la primera procedencia en duplicados. No es deduplicación semántica, firma ni garantía de verdad. Se rechazan campos desconocidos y JSON no finito. El registro admite phrasal_pack y session_summary de English Journey y legal_fixture exclusivamente sintético de Arandu; se puede extender a otros proyectos. La declaración de derechos no sustituye revisión. El validador no usa LLM.
+
+Pendiente → aprobado o rechazado; no autoaprobación (solo control local de etiquetas), ni segunda decisión. La publicación asigna otro contador en la misma transacción; una aprobación tardía sigue visible después del cursor. Reemplazos referencian un aprobado del mismo proyecto/tipo; el consumidor decide cómo aplicarlos. Feedback referencia un pack aprobado y el total coincide con su tamaño.
+
+Interfaz Store: submit, review, published(project, after, limit). SQLite transaccional; REST y MCP comparten servicio. Sheets es transporte, no una base de datos con roles robustos. JSON Lines o una celda RAW JSON por candidato; importación deduplicada y exportación [publication_seq, record_json]. Se valida el lote JSON antes de escribir, pero si falla una dependencia posterior, las escrituras del lote no son atómicas. El consumidor valida, aplica idempotentemente y avanza el cursor tras éxito; conserva estado anterior si falla. No enviar datos crudos no confiables al modelo. El hash no autentica.
+
+### Piloto personal en Sheets
+
+Control (desafío), Inbox (challenge, actor, receipt, payload_json), Review (vista humana y decisión), Published (publication_seq, record_json), Feedback (challenge, actor, receipt, payload_json). Recibos son diagnósticos, no sobres. Solo publicar aprobados. Celdas RAW, no fórmulas. La hoja experimental es privada, pero misma cuenta: las pestañas no aíslan permisos. Revisión humana obligatoria; la IA no aprueba sus propuestas. Adaptador local de filas, no DriveStore remoto ni scheduler; las acciones de conectores se orquestaron manualmente. No hay MCP remoto desplegado. Producción exige identidades autenticadas separadas, autorización por proyecto, auditoría, bloqueo, límites, migraciones, recuperación/revocación y política de fuentes. Postgres solo si se justifica.
+
+Piloto: validar 10 verbos originales, aprobación humana, importar solo aprobado en Artifact de inglés separado, practicar y opcionalmente devolver session_summary sin información personal. Verificar desafío nuevo. Falla si permiso ausente, datos inválidos/desactualizados, pendiente importado o ID incorrecto. No modificar el Artifact existente sin autorización y prueba.

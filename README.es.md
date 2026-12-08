@@ -10,9 +10,19 @@
 
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
-**v0.2.1 · Prueba de concepto local; diseño multiproyecto v0.3.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. Se probó el intercambio REST/MCP con el cliente Python de MCP como sustituto de los productos. El Dot real Bridge Research recuperó correctamente el JSON público ficticio (8/12/2026, verificación mediante respuesta compartida por el autor). **Esto prueba lectura de GitHub, no conexión directa al Bridge ni al Artifact.** Scraping, OAuth, eventos y adaptadores reales todavía no están implementados en el PoC público.
+**v0.3 experimental · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](v03/docs/SPEC.md#español) · [QA y evidencia en vivo](v03/docs/QA.md).
 
-**Piloto en vivo (8/12/2026) · EXITOSO:** Dot (ChatGPT Plus) escribió dos recibos sintéticos sucesivos en un Google Doc privado y un Artifact de diagnóstico (Claude Pro) mostró el segundo valor actualizado mediante su conector MCP de Google Drive. Escritura verificada por lectura independiente; ejecución del Artifact reportada por el autor. **No intervino el servidor REST/MCP de este repositorio; no se verificó integración productiva ni ejecución automática en segundo plano.** [Protocolo y evidencia](docs/LIVE-PILOT.es.md). Los iconos son ilustrativos.
+| Capacidad | Estado |
+|---|---|
+| Dot lee GitHub | ✅ Observado |
+| Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
+| Dot → Sheets privado, candidato de inglés y lectura de retorno sintético | ✅ Verificación independiente; candidato pendiente |
+| SQLite + REST/MCP v0.3 local | ✅ 12 pruebas; clientes Python, no productos reales |
+| MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
+| Importación del Artifact de inglés, escritura real de Claude, autonomía | ⏳ Pendiente |
+
+No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. El primer Doc era editable con enlace, solo sintético; la nueva hoja es exclusiva del propietario. [Piloto original](docs/LIVE-PILOT.es.md). [Prueba local](v03/docs/QA.md#local--local).
+
 
 [Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](examples/AGENT-ARTIFACT.es.md) · [Comparación de costos](docs/ECONOMICS.es.md)
 
@@ -59,7 +69,7 @@ Los ejemplos son casos de diseño, no certificación de seguridad o evidencia re
 
 ## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
 
-**Decisión de arquitectura (diseño v0.3; el runtime público v0.2 sigue siendo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto de integración, no una dependencia. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
+**Decisión de arquitectura (v0.3 experimental; ambos runtimes siguen siendo locales).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto sintético, no una dependencia; English Journey es el primer piloto de contenido real. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
 
 ```mermaid
 flowchart TD
@@ -237,7 +247,7 @@ La prueba de integración verifica envío MCP, duplicados, atomicidad de lote, a
 
 1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
 2. Bridge: desplegar **una versión autenticada y autorizada**, no v0.2; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
-3. Extremo Dot: comprobar conector permitido. El MCP personalizado completo en ChatGPT web se ofrece a Business y Enterprise/Edu; no prometerlo en Plus. Alternativa ya probada: conector compartido de Google Drive y lectura dinámica al abrir el Artifact; no equivale a integración directa con nuestro servidor ni ejecución desatendida.
+3. Extremo Dot: comprobar conector permitido. El formulario de MCP propio apareció en la cuenta probada; la conexión, invocación y escritura real desde Dot siguen sin probar. Alternativa ya probada: conector compartido de Google Drive y lectura dinámica al abrir el Artifact; no equivale a integración directa con nuestro servidor ni ejecución desatendida.
 4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar solo lectura de aprobados, probar actualización manual/al abrir; no esperar una ejecución en segundo plano.
 5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
 

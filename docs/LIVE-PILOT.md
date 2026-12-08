@@ -6,14 +6,14 @@
 ## Path tested
 ```mermaid
 flowchart LR
-  D["ChatGPT Plus Dot"] -->|Append JSON| G["Private Google Doc"]
+  D["ChatGPT Plus Dot"] -->|Append JSON| G["Synthetic Google Doc"]
   G -->|MCP read on open or refresh| A["Claude Pro diagnostic Artifact"]
 ```
 
 The local REST/MCP implementation in this repository was NOT involved. Google Drive supplied persistence and vendor-supported connectors. No extra model API key was used in the reported experiment. No quota, throughput, latency or token-cost measurements were collected.
 
 ## Observed evidence
-- A synthetic challenge with ID `ARANDU-SYNTH-20261208-7C42` was placed in a private Google Doc.
+- A synthetic challenge with ID `ARANDU-SYNTH-20261208-7C42` was placed in a link-editable synthetic Google Doc.
 - Dot appended a receipt with result `read_and_append_ok`; an independent document read confirmed its persistence.
 - Claude created a separate diagnostic Artifact with a Google Drive read-only connector; the original legal Artifact was not changed, per author report.
 - After the diagnostic Artifact was created, Dot appended a second receipt:
@@ -35,3 +35,6 @@ Proven: user-triggered data exchange with persistence via a shared connector; re
 For a personal low-volume project, this route may be sufficient. For reusable controlled ingestion across projects, deploy our own authenticated HTTPS Bridge with validation, review, cursors and audit; keep MCP calls bounded and use REST for deterministic batches. Connect only supported clients and measure costs.
 
 Official [Dot setup](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and [Artifact connectors](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them).
+
+
+**Correction / follow-up:** permission metadata confirmed that the original synthetic Doc had anyone-with-link write access. It was not a secure channel. The new owner-only Sheets pilot, partial MCP UI check and English candidate are documented in [v0.3 QA](../v03/docs/QA.md).
