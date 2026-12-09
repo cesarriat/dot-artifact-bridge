@@ -93,3 +93,10 @@ Official [Dot setup](https://help.openai.com/en/articles/20001530-getting-starte
 ## Portable kit local tests — 2026-12-08
 
 16 Python tests passed, 8 Python-generated SHA-256 vectors matched in Node (including Unicode and duplicate origins), negative tests for duplicate keys, invalid feedback reference, count and approval injection passed. Node simulates the Apps Script hashing API; no live Google runtime or permission test in this update. The live adaptive feedback loop and external reproduction are still pending. No sensitive data or private sheet URLs in kit.
+
+## Restricted Sheets kit — 2026-12-08 Argentina / 2026-12-09 UTC
+- Apps Script installed in a new test copy; Bridge menu appeared and staging an empty inbox returned zero added, zero invalid. An editor-side setup retry returned an unspecified error; the menu then executed successfully.
+- The copy was temporarily link-editable during setup; access was restored to restricted before the Dot trial. Drive permission metadata independently showed only the owner, both before and after the submission/approval checks. No change to the historical pilot file.
+- User-reported Dot submission was independently confirmed in Inbox: exact challenge matched Control B5, actor producer, receipt candidate_pending, ten distinct original-claimed B2 items and empty Published/Review before human approval.
+- After the owner reported approving via Bridge, independent readback confirmed Review approved and Published sequence 1, matching ID/content_hash fields, ten items and reviewer label sheet-ui-operator. The label is not an authenticated principal. This is evidence of the interactive restricted producer path and Apps Script publication, not a production security audit.
+- Artifact read/write on the restricted file, session_summary and targeted second pack are pending. Private links, challenge and live content omitted.

@@ -32,7 +32,7 @@ Este transporte personal no requiere un MCP propio ni una API key de inferencia.
 
 [Empezar con el kit](kit/README.md) · [Bootstrap copiable](BOOTSTRAP.md) · [Skill descargable](kit/dot-artifact-bridge.zip) · [Validador Apps Script](kit/apps-script/Code.gs)
 
-El kit usa permisos restringidos y una aprobación humana explícita; no presume que un link instala conectores. El adaptador y los hashes se probaron localmente; falta la instalación real de Apps Script, el ciclo adaptativo y la reproducción independiente. El piloto histórico probado utilizó otra configuración de permisos.
+El kit usa permisos restringidos y una aprobación humana explícita; no presume que un link instala conectores. El adaptador y los hashes se probaron localmente; ya se verificaron el menú Apps Script, la escritura del Dot en hoja restringida y la aprobación humana. Falta el Artifact en la hoja restringida, el ciclo adaptativo y la reproducción independiente. El piloto histórico probado utilizó otra configuración de permisos.
 
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
@@ -43,11 +43,12 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Dot lee GitHub | ✅ Observado |
 | Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
 | Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
+| Dot → hoja restringida → aprobación humana Apps Script | ✅ 10 ejercicios, desafío coincidente, permisos de propietario y publicación aprobada verificados (8/12/2026 Argentina) |
 | SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
 | MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
 | Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
 
-No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Ambos pilotos terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
+No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
 
 
 [Arquitectura y economía](#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](quickstart-drive/README.es.md) · [Comparación de costos](docs/ARCHITECTURE.md#economic-rationale)

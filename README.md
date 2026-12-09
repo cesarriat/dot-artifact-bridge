@@ -32,7 +32,7 @@ No custom MCP server or inference API key is required for this personal transpor
 
 [Start with the kit](kit/README.md) · [Copyable bootstrap](BOOTSTRAP.md) · [Download skill](kit/dot-artifact-bridge.zip) · [Apps Script validator](kit/apps-script/Code.gs)
 
-The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; live Apps Script setup, the adaptive loop and independent reproduction remain unverified. The historical live pilot used a different permission configuration.
+The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; the Apps Script menu and restricted-Sheet Dot submission/human approval now work in a real account; the restricted Artifact runtime, adaptive loop and independent reproduction remain pending. The historical live pilot used a different permission configuration.
 
 ![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
@@ -43,11 +43,12 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Dot reads GitHub | ✅ Observed |
 | Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
 | Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
+| Dot → restricted Sheet → Apps Script human approval | ✅ 10-item pack, matching challenge, owner-only permissions, approved publication verified (2026-12-08 Argentina) |
 | Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
 | Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
 
-No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. Both pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
+No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
 
 
 [Architecture and economics](#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](quickstart-drive/README.md) · [Cost comparison](docs/ARCHITECTURE.md#economic-rationale)
