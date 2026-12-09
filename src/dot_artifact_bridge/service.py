@@ -2,6 +2,8 @@
 import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+from dot_artifact_bridge.dashboard import render_dashboard
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from dot_artifact_bridge.protocol import SQLiteStore
@@ -67,6 +69,10 @@ def create_app():
     @app.get("/v3/published/{record_id}")
     def published_record(record_id: str):
         return checked(store().published_record, record_id)
+
+    @app.get("/dashboard", response_class=HTMLResponse)
+    def dashboard():
+        return render_dashboard(store())
 
     app.mount("/", mcp_app)
     return app
