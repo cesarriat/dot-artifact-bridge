@@ -14,6 +14,14 @@ El Dot crea un paquete de inglés laboral; una persona lo revisa; Claude Artifac
 
 **[Kit con Google Sheets](kit/README.md)** · **[Ejecutar el servicio local](#inicio-rápido)** · [Evidencia del piloto](docs/EVIDENCE.md)
 
+### Requisitos para Google Sheets (antes del bootstrap)
+
+1. En ChatGPT, abrí **Plugins / Apps → Google Drive → Conectar**; iniciá sesión con la cuenta de Google propietaria o editora de la hoja de prueba. [Guía oficial](https://help.openai.com/es-419/articles/10929079-google-drive-app-and-setup-in-chatgpt).
+2. En Claude, habilitá **+ → Connectors → Google Sheets** y autorizá la cuenta que accede al mismo archivo. [Guía oficial](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Permití el conector en el Artifact cuando lo solicite.
+3. Usá una hoja de prueba **restringida** y verificá que cada entorno pueda leer el desafío y agregar filas a su pestaña de entrada. Conectar el chat no demuestra que el Dot o el Artifact tengan las mismas herramientas. Si falla la escritura, revisá la cuenta, los permisos y la disponibilidad del entorno; informá el error. No hagas pública la hoja para sortear controles.
+
+Este transporte personal no requiere un MCP propio ni una API key de inferencia.
+
 ## Kit portable — un contrato, múltiples transportes
 
 **Arquitectura independiente del proveedor y del mecanismo de transporte.**

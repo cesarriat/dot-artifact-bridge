@@ -1,6 +1,12 @@
 # Portable Bridge kit / Kit portable
 [Bootstrap](../BOOTSTRAP.md) · [Download skill ZIP](dot-artifact-bridge.zip) · [Skill source](../skills/dot-artifact-bridge/SKILL.md) · [Apps Script](apps-script/Code.gs) · [Contract](../docs/SPEC.md)
 
+## Connect Google Drive / Conectar Google Drive (required)
+- ChatGPT: Plugins / Apps → Google Drive → Connect; [official instructions](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt).
+- Claude: + → Connectors → Google Sheets; [official instructions](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Allow runtime connector access when asked.
+- Both connected Google identities must have authorized access to the same restricted test Sheet. Test read and append separately in Dot and Artifact. A connected chat is not proof of runtime capabilities. If denied, check account/scopes; never broaden link permissions to fix it.
+- Español: conectá Drive en ChatGPT y Sheets en Claude antes del bootstrap. Verificá lectura y escritura de cada entorno con la misma hoja privada. No necesitás MCP propio.
+
 ## Install / Instalar
 1. Create a fresh restricted Google Sheet (no sensitive data). Extensions → Apps Script → replace blank Code.gs with [this script](apps-script/Code.gs). Save, run setup, authorize only the displayed scopes you accept, then reopen the sheet. It builds five tabs; it refuses conflicting headers. It does not modify sharing or install background triggers. No deploy is required. **A hosted copy-template with embedded script is not yet available.**
 2. In Dot, paste: “Read and apply BOOTSTRAP.md from the supplied GitHub revision. You are Producer for english-journey, use this private test spreadsheet [URL]. Propose 10 original workplace phrasal verbs. Verify the append. Do not approve.” Supply the reviewed bootstrap text if link retrieval fails.

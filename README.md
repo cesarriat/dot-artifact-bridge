@@ -14,6 +14,14 @@ Dot proposes a workplace English pack; a human reviews it; a Claude Artifact imp
 
 **[Google Sheets kit](kit/README.md)** · **[Run the local service](#quick-start)** · [Pilot evidence](docs/EVIDENCE.md)
 
+### Prerequisites for Google Sheets (before the bootstrap)
+
+1. In ChatGPT, open **Plugins / Apps → Google Drive → Connect**; sign in with the Google account that owns or can edit the test Sheet. [Official setup](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt).
+2. In Claude, enable **+ → Connectors → Google Sheets** and authorize the account that can access the same file. [Official setup](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Allow the connector in the Artifact runtime when requested.
+3. Use a **restricted** test spreadsheet; verify each runtime can read the challenge and append to its own input tab. A connected chat does not prove the Dot or Artifact has the same tools. If write access fails, check account, scopes and runtime availability, and report the error. Do not make the sheet public to bypass access controls.
+
+No custom MCP server or inference API key is required for this personal transport.
+
 ## Portable kit — one contract, multiple transports
 
 **Provider- and transport-independent architecture.**
