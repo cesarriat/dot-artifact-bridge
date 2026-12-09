@@ -16,7 +16,7 @@ class WireTest(unittest.TestCase):
             with unittest.mock.patch.dict(os.environ,{"NO_PROXY":"127.0.0.1,localhost","no_proxy":"127.0.0.1,localhost"}):
                 for key in list(os.environ):
                     if key.lower() in {"http_proxy","https_proxy","all_proxy"}: os.environ.pop(key)
-                p=subprocess.Popen([sys.executable,"-m","uvicorn","service:app","--host","127.0.0.1","--port",str(port)],cwd=Path(__file__).parents[1],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                p=subprocess.Popen([sys.executable,"-m","uvicorn","dot_artifact_bridge.service:app","--host","127.0.0.1","--port",str(port)],cwd=Path(__file__).parents[1],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 try:
                     for _ in range(100):
                         try:

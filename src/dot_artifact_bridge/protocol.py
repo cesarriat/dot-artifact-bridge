@@ -46,10 +46,17 @@ def phrasal_pack(p):
         verbs.add(verb)
 
 def session_summary(p):
-    fields(p, ("pack_id", "correct", "total"))
+    fields(p, ("pack_id", "correct", "total"), ("missed_verbs",))
     string(p["pack_id"], 64)
     if type(p["correct"]) is not int or type(p["total"]) is not int or not 0 <= p["correct"] <= p["total"] <= 10 or p["total"] == 0:
         raise ValueError("invalid score")
+    if "missed_verbs" in p:
+        missed = p["missed_verbs"]
+        if not isinstance(missed, list) or len(missed) != p["total"] - p["correct"]:
+            raise ValueError("missed verbs must match score")
+        normalized = [string(v, 1000).casefold() for v in missed]
+        if len(set(normalized)) != len(normalized):
+            raise ValueError("duplicate missed verb")
 
 def legal_fixture(p):
     fields(p, ("title", "document_ref", "evidence", "synthetic"))
@@ -112,6 +119,7 @@ def parse_jsonl(lines):
 
 class Store(Protocol):
     def submit(self, candidate: dict, actor: str) -> dict: ...
+    def submit_batch(self, candidates: list, actor: str) -> list: ...
     def review(self, record_id: str, approved: bool, reviewer: str) -> dict: ...
     def published(self, project: str, after: int = 0, limit: int = 20) -> list: ...
 
@@ -145,26 +153,59 @@ class SQLiteStore:
         data = json.loads(out.pop("data"))
         return {**data, **out, "content_hash": out["id"]}
 
+    def _submit_validated(self, db, candidate, actor, identity, data):
+        existing = db.execute("SELECT id FROM records WHERE id=?", (identity,)).fetchone()
+        if existing:
+            return self.row(db, identity)
+        previous = candidate.get("supersedes_id")
+        if previous:
+            prior = self.row(db, previous)
+            if prior["project"] != candidate["project"] or prior["kind"] != candidate["kind"] or prior["status"] != "approved":
+                raise ValueError("invalid supersedes reference")
+        if candidate["kind"] == "session_summary":
+            prior = self.row(db, candidate["payload"]["pack_id"])
+            if prior["kind"] != "phrasal_pack" or prior["status"] != "approved" or prior["project"] != candidate["project"] or len(prior["payload"]["items"]) != candidate["payload"]["total"]:
+                raise ValueError("feedback must reference an approved pack and match its size")
+            known = {i["verb"].strip().casefold() for i in prior["payload"]["items"]}
+            if any(v.strip().casefold() not in known for v in candidate["payload"].get("missed_verbs", [])):
+                raise ValueError("missed verb not in approved pack")
+        db.execute("INSERT INTO records(id,project,data,status,submitted_by,created_at) VALUES(?,?,?,'pending',?,?)",
+                   (identity, candidate["project"], data, actor, stamp()))
+        return self.row(db, identity)
+
     def submit(self, candidate, actor):
         actor = string(actor, 100)
         identity, data = validate(candidate)
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            existing = db.execute("SELECT id FROM records WHERE id=?", (identity,)).fetchone()
-            if existing:
-                return self.row(db, identity)
-            previous = candidate.get("supersedes_id")
-            if previous:
-                prior = self.row(db, previous)
-                if prior["project"] != candidate["project"] or prior["kind"] != candidate["kind"] or prior["status"] != "approved":
-                    raise ValueError("invalid supersedes reference")
-            if candidate["kind"] == "session_summary":
-                prior = self.row(db, candidate["payload"]["pack_id"])
-                if prior["kind"] != "phrasal_pack" or prior["status"] != "approved" or prior["project"] != candidate["project"] or len(prior["payload"]["items"]) != candidate["payload"]["total"]:
-                    raise ValueError("feedback must reference an approved pack and match its size")
-            db.execute("INSERT INTO records(id,project,data,status,submitted_by,created_at) VALUES(?,?,?,'pending',?,?)",
-                       (identity, candidate["project"], data, actor, stamp()))
-            return self.row(db, identity)
+            return self._submit_validated(db, candidate, actor, identity, data)
+
+    def submit_batch(self, candidates, actor):
+        """Atomically insert at most 100 candidates, including reference checks."""
+        actor = string(actor, 100)
+        if not isinstance(candidates, list) or not 1 <= len(candidates) <= 100:
+            raise ValueError("batch requires 1–100 candidates")
+        validated = [(candidate, *validate(candidate)) for candidate in candidates]
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            return [self._submit_validated(db, candidate, actor, identity, data)
+                    for candidate, identity, data in validated]
+
+    def pending(self, project, after=0, limit=20):
+        string(project, 100)
+        if type(after) is not int or after < 0 or type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("invalid cursor or limit")
+        with closing(self.connect()) as db:
+            ids = db.execute("SELECT id FROM records WHERE project=? AND status='pending' AND ingest_seq>? ORDER BY ingest_seq LIMIT ?",
+                             (project, after, limit)).fetchall()
+            return [self.row(db, r["id"]) for r in ids]
+
+    def published_record(self, record_id):
+        with closing(self.connect()) as db:
+            record = self.row(db, record_id)
+            if record["status"] != "approved":
+                raise LookupError("approved record not found")
+            return record
 
     def review(self, record_id, approved, reviewer):
         reviewer = string(reviewer, 100)
@@ -194,7 +235,7 @@ class SQLiteStore:
 def import_rows(store, rows, actor):
     """One JSON candidate per sheet cell. Validate entire batch before writing."""
     candidates = list(parse_jsonl(rows))
-    return [store.submit(candidate, actor) for candidate in candidates]
+    return store.submit_batch(candidates, actor) if candidates else []
 
 def export_rows(store, project, after=0, limit=20):
     """RAW values: caller supplies Google transport; no credentials or LLM calls."""

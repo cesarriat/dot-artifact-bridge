@@ -1,6 +1,6 @@
 # Architecture decision record — REST-first, MCP at the edge
 
-Author: César Riat (proposed project). Date: 2026-12-08. Status: proposed reference architecture; local v0.2 implementation tested, vendor integration and production controls unverified.
+Author: César Riat (proposed project). Date: 2026-12-08. Status: proposed reference architecture; local v0.4 package with v0.3 protocol; verified connector pilot via Sheets, direct vendor-to-server integration and production controls unverified.
 
 ## Decision
 
@@ -44,7 +44,7 @@ A second LLM introduces a new model boundary, additional context/round trips, no
 
 ## Agent tool contract
 
-Local v0.2 tools: `submit_candidate`, `list_pending`, `get_pending`, `list_published`, `get_published`. Lists cap at 20 metadata entries and signal truncation; detailed excerpt is at most 2,000 characters; submit returns receipt without echoing evidence. REST batch ingestion is atomic up to 100 candidates and returns IDs and duplicate counts. Exact normalized payload dedupe is a demo, not a complete source/version dedupe. Local tool visibility is not scoped; production needs per-principal enforcement. Bulk reads in REST use a bounded limit; production needs cursor pagination, versioning and a real evidence retrieval interface. Character limits are not token limits.
+Historical v0.2 tools (not current API): `submit_candidate`, `list_pending`, `get_pending`, `list_published`, `get_published`. Lists cap at 20 metadata entries and signal truncation; detailed excerpt is at most 2,000 characters; submit returns receipt without echoing evidence. REST batch ingestion is atomic up to 100 candidates and returns IDs and duplicate counts. Exact normalized payload dedupe is a demo, not a complete source/version dedupe. Local tool visibility is not scoped; production needs per-principal enforcement. Bulk reads in REST use a bounded limit; production needs cursor pagination, versioning and a real evidence retrieval interface. Character limits are not token limits.
 
 Proposed production tool set by principal (do not expose all tools to everyone):
 - Dot researcher: `claim_research_jobs(max_jobs)`, `fetch_evidence_excerpt(id)`, `submit_findings(job_id, findings)`, `report_blocker(job_id, reason)`.
@@ -76,7 +76,7 @@ MCP Events is a draft extension documented in ChatGPT Work and Dots subject to e
 
 Example scenario (not a forecast): 1,000 source checks/day; 950 unchanged; 50 changed; 10 ambiguous. A naive architecture might send 1,000 records into a model; the proposed architecture sends only selected evidence for 10 ambiguous cases, while the deterministic path handles all 1,000 checks. That is 99% fewer *records routed to the exception agent* under this assumption, not 99% lower total token cost. Other LLM calls (question answering, embeddings, semantic classifier) still need measurement. Batch 10 anomalies per task where appropriate. Rate-limit jobs per day, cap context, use structured schemas, avoid raw HTML, dedupe, cache and reuse results. If using a programmable API, evaluate deferred tool loading/allowed_tools, programmatic tool calls and prompt caching as supported. Do not assume those flags are user-configurable in a managed Dot/Artifact.
 
-Benchmark locally: `python examples/benchmark_payload.py`. Uses 20 synthetic records, compares compact JSON output against full evidence output. Bytes are a transport/context-volume proxy only; not real model tokens, latency or cost. Real experiment: use trace IDs, sample a labeled dataset, compare accuracy, coverage, false positives, freshness, p50/p95 latency, token usage if observable, actual invoices/quotas and retries; compare same model and task. Report confidence and failures. Do not claim the architecture is universally optimal or claim proprietary-plan savings without measurement.
+Historical v0.2 benchmark (see [changelog](../CHANGELOG.md)). Uses 20 synthetic records, compares compact JSON output against full evidence output. Bytes are a transport/context-volume proxy only; not real model tokens, latency or cost. Real experiment: use trace IDs, sample a labeled dataset, compare accuracy, coverage, false positives, freshness, p50/p95 latency, token usage if observable, actual invoices/quotas and retries; compare same model and task. Report confidence and failures. Do not claim the architecture is universally optimal or claim proprietary-plan savings without measurement.
 
 ## Safety and operational controls
 
@@ -103,3 +103,31 @@ Start modular monolith with Cloud Run, Cloud SQL PostgreSQL (durable multi-insta
 - OpenAI deferred tool search: https://developers.openai.com/api/docs/guides/tools-tool-search
 - Claude manage tool context: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context
 - Artifacts: https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
+
+## Economic rationale
+
+
+Reference date: 2026-12-08. USD, monthly billing, before tax. These are **subscription comparisons**, not measured total cost or equivalent model quotas.
+
+| Setup | USD/month | USD/year | Saving vs $100/month |
+|---|---:|---:|---:|
+| One $20 plan (ChatGPT Plus or Claude Pro) | 20 | 240 | 80% |
+| Two $20 plans + bridge, excluding hosting | 40 | 480 | 60% |
+| Two plans + illustrative $10 hosting | 50 | 600 | 50% |
+| One $100 subscription | 100 | 1,200 | 0% |
+| $100 plan + $20 plan | 120 | 1,440 | -20% |
+| One $200 subscription | 200 | 2,400 | -100% |
+
+At $40/month, subscription savings are $720/year vs $100/month and $1,920/year vs $200/month. A single $20 plan is cheaper if adequate. Higher tiers have different limits/features and may include eligible API credits. No shared token pool. Personal subscriptions are not unlimited back-end APIs; API billing is separate. The hybrid architecture does not circumvent quotas or usage terms. A Plus Dot is included only in eligible regions/accounts; custom full MCP in ChatGPT web has separate Business/Enterprise/Edu eligibility. Real production may need paid API, infrastructure and review.
+
+## Compare with API-only operation
+Monthly hybrid TCO = subscriptions + hosting/storage + metered API/tool charges (if any) + monitoring/review labor + network/maintenance. API-only TCO = model input/output/tool charges + infrastructure + review/maintenance. Neither is always cheaper. A low-volume API-only pipeline may cost less than subscriptions; high-volume full-page inference may be more expensive. REST and MCP themselves charge no LLM tokens; model context/inference does. An API-only system can also use exactly the same selective reasoning pattern.
+
+Illustration, **not measured**: 100 records/day × 30 days = 3,000 records. Suppose full-page LLM processing needs 4,000 input + 500 output tokens per record. LLM-on-every-record: 12M input, 1.5M output. If 10% require analysis after deterministic filtering, 1.2M input, 0.15M output, excluding prompt overhead and other inference. That's 90% fewer tokens in this hypothetical ingestion stage, not necessarily 90% lower total cost. With rates P_in/P_out in USD per million tokens, compare 12×P_in+1.5×P_out vs 1.2×P_in+0.15×P_out, plus tools, infrastructure and review. Do not confuse payload bytes with tokens.
+
+Break-even vs $100 subscription: two $20 plans leave $60/month for extra costs before reaching $100 (assuming identical other expenses); $10 illustrative hosting leaves $50. Compare equivalent work quality and throughput, not prices alone. Record actual model calls, input/output/cache tokens, tool charges, latency, records reviewed, acceptance and false negatives, maintenance hours, uptime and cost per approved record across both architectures; monitor legal correctness and source recall, not just cost.
+
+Sources: [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus), [ChatGPT pricing](https://chatgpt.com/pricing), [Claude pricing](https://claude.com/pricing), [OpenAI API billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform), [Claude Pro/API](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan), [Dots availability](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [custom MCP eligibility](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). Plans vary; verify before purchase.
+
+## Complete-solution comparison
+The [main README](../README.md#why-combine-dot--bridge--artifact) compares Dot alone, Artifact alone, both with a Bridge, one premium plan, custom APIs and Script + Artifact. At the same unit inference rate, selective filtering also benefits an API-only system; $40 does not buy an API or guarantee sufficient quotas. Use actual measured consumption and applicable rates rather than extrapolating subscription prices. Include human maintenance and review time, especially for legal applications.
