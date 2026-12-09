@@ -32,7 +32,7 @@ No custom MCP server or inference API key is required for this personal transpor
 
 [Start with the kit](kit/README.md) · [Copyable bootstrap](BOOTSTRAP.md) · [Download skill](kit/dot-artifact-bridge.zip) · [Apps Script validator](kit/apps-script/Code.gs)
 
-The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; the Apps Script menu and restricted-Sheet Dot submission/human approval now work in a real account; the restricted Artifact runtime, adaptive loop and independent reproduction remain pending. The historical live pilot used a different permission configuration.
+The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; the Apps Script menu and restricted-Sheet Dot submission/human approval now work in a real account; restricted Artifact import and summary writeback have also been observed (persistent rows independently checked); the adaptive second pack and independent reproduction remain pending. The historical live pilot used a different permission configuration.
 
 ![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
@@ -44,6 +44,7 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
 | Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
 | Dot → restricted Sheet → Apps Script human approval | ✅ 10-item pack, matching challenge, owner-only permissions, approved publication verified (2026-12-08 Argentina) |
+| Restricted Sheet → Claude Artifact → Feedback | ✅ Import receipt and pending 10-item session summary matched the approved pack and challenge; no public link permission (runtime reported by owner) |
 | Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
 | Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
