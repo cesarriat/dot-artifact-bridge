@@ -8,9 +8,9 @@
 [![Comunidad](https://img.shields.io/badge/Comunidad-Comentarios-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Web](https://img.shields.io/badge/Autor-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
-## Demo en vivo: un profesor que recibe ejercicios nuevos
+## Demo en vivo: un profesor que se adapta a los resultados
 
-El Dot crea un paquete de inglés laboral; una persona lo revisa; Claude Artifact importa diez ejercicios aprobados desde Google Sheets y devuelve un recibo al Dot. Este circuito se verificó el 8/12/2026. No necesitó API keys de inferencia ni un servidor público.
+El Dot propone diez ejercicios de inglés laboral; una persona los aprueba; Claude Artifact los importa, registra los resultados y devuelve un resumen. Tras la aprobación humana del resumen, el Dot genera ocho ejercicios de refuerzo y dos nuevos; Claude importa el segundo paquete aprobado. Este circuito interactivo se verificó el 8/12/2026 en Argentina (9/12 UTC), con Google Sheets restringido. No necesitó una API key adicional de inferencia ni un servidor público.
 
 **[Kit con Google Sheets](kit/README.md)** · **[Ejecutar el servicio local](#inicio-rápido)** · [Evidencia del piloto](docs/EVIDENCE.md)
 
@@ -32,7 +32,7 @@ Este transporte personal no requiere un MCP propio ni una API key de inferencia.
 
 [Empezar con el kit](kit/README.md) · [Bootstrap copiable](BOOTSTRAP.md) · [Skill descargable](kit/dot-artifact-bridge.zip) · [Validador Apps Script](kit/apps-script/Code.gs)
 
-El kit usa permisos restringidos y una aprobación humana explícita; no presume que un link instala conectores. El adaptador y los hashes se probaron localmente; ya se verificaron el menú Apps Script, la escritura del Dot en hoja restringida y la aprobación humana. También se verificaron las filas de recibo y resumen pendiente del Artifact en hoja restringida (ejecución reportada por el autor). Falta el segundo paquete adaptativo y la reproducción independiente. El piloto histórico probado utilizó otra configuración de permisos.
+El kit usa permisos restringidos y una aprobación humana explícita; no presume que un link instala conectores. El adaptador y los hashes se probaron localmente; ya se verificaron el menú Apps Script, la escritura del Dot en hoja restringida y la aprobación humana. También se verificaron las filas de recibo y resumen pendiente del Artifact en hoja restringida (ejecución reportada por el autor). El segundo paquete adaptativo ya fue generado e importado correctamente; falta la reproducción independiente. El piloto histórico probado utilizó otra configuración de permisos.
 
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
@@ -45,6 +45,7 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
 | Dot → hoja restringida → aprobación humana Apps Script | ✅ 10 ejercicios, desafío coincidente, permisos de propietario y publicación aprobada verificados (8/12/2026 Argentina) |
 | Hoja restringida → Claude Artifact → Feedback | ✅ Recibo y resumen pendiente de 10 ejercicios coinciden con el paquete y desafío; sin permisos públicos (ejecución reportada por autor) |
+| Circuito adaptativo restringido: Artifact → Dot → Artifact | ✅ Resumen aprobado → 8/8 refuerzos + 2/2 nuevos, sin frases de ejercicio repetidas, segundo recibo coincidente |
 | SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
 | MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
 | Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
