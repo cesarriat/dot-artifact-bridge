@@ -8,9 +8,9 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
-## Live demo: a tutor that receives new exercises
+## Live demo: a tutor that adapts to practice results
 
-Dot proposes a workplace English pack; a human reviews it; a Claude Artifact imports ten approved exercises from Google Sheets and sends a receipt back to Dot. This flow was verified on 2026-12-08. No inference API keys or public server were needed.
+Dot proposes ten workplace English exercises; a human approves them; a Claude Artifact imports them, records practice results and returns a summary. After human approval of that summary, Dot generates eight targeted exercises and two new ones; Claude imports the approved follow-up pack. This interactive loop was verified on 2026-12-08 in Argentina (2026-12-09 UTC), using restricted Google Sheets. No additional inference API key or public server was needed.
 
 **[Google Sheets kit](kit/README.md)** · **[Run the local service](#quick-start)** · [Pilot evidence](docs/EVIDENCE.md)
 
@@ -32,7 +32,7 @@ No custom MCP server or inference API key is required for this personal transpor
 
 [Start with the kit](kit/README.md) · [Copyable bootstrap](BOOTSTRAP.md) · [Download skill](kit/dot-artifact-bridge.zip) · [Apps Script validator](kit/apps-script/Code.gs)
 
-The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; the Apps Script menu and restricted-Sheet Dot submission/human approval now work in a real account; restricted Artifact import and summary writeback have also been observed (persistent rows independently checked); the adaptive second pack and independent reproduction remain pending. The historical live pilot used a different permission configuration.
+The kit defaults to restricted access and explicit human approval; a link does not install connectors. Local adapter and hash tests passed; the Apps Script menu and restricted-Sheet Dot submission/human approval now work in a real account; restricted Artifact import and summary writeback have also been observed (persistent rows independently checked); the adaptive second pack was generated and imported successfully; independent reproduction remains pending. The historical live pilot used a different permission configuration.
 
 ![Animated data flow: Dot, Bridge and Artifact](assets/bridge-flow-en.gif)
 
@@ -45,6 +45,7 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
 | Dot → restricted Sheet → Apps Script human approval | ✅ 10-item pack, matching challenge, owner-only permissions, approved publication verified (2026-12-08 Argentina) |
 | Restricted Sheet → Claude Artifact → Feedback | ✅ Import receipt and pending 10-item session summary matched the approved pack and challenge; no public link permission (runtime reported by owner) |
+| Restricted adaptive loop: Artifact → Dot → Artifact | ✅ Approved summary → 8/8 targeted + 2/2 new, no repeated exercise sentences, matching second import receipt |
 | Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
 | Custom MCP on this account | 🧪 Configuration form observed; connection untested |
 | Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
