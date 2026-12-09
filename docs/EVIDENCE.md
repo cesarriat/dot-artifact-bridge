@@ -105,3 +105,21 @@ Official [Dot setup](https://help.openai.com/en/articles/20001530-getting-starte
 - Owner reported live Claude diagnostic Artifact import of the approved ten-item pack, browser-side SHA-256 verification and connector append/readback. Independent Google Sheets read confirmed exactly one import receipt and one pending session summary in Feedback, matching the same challenge and approved pack ID; publication sequence and count matched.
 - At verification, permission metadata showed an owner and one explicitly authorized user writer, no anyone/domain permission. Restricted access, not owner-only at this stage. Actor labels are self-reported, not authenticated identity.
 - Summary reported 0/10 with all ten distinct missed verbs matching the approved pack. It remains pending; no inference about actual learner proficiency, and no adaptive second pack demonstrated yet. The test record is not approval or proof of unattended execution. No private identifiers, live content or learner answers published.
+
+### Closed adaptive loop on restricted Sheets — 2026-12-08 Argentina / 2026-12-09 UTC
+
+**PASS — interactive, human-reviewed adaptive feedback.** A second practice session was used as a controlled test (not a measure of language proficiency). Independent connector reads verified the following persisted records and comparisons:
+
+| Step | Evidence |
+|---|---|
+| Initial approved pack | Publication sequence 1; ten distinct original-claimed workplace English items. |
+| Negative approval test | Dot reported stopping when Published lacked an approved session summary; readback corroborated its absence. No new candidate was observed at that point. |
+| Human-approved feedback | Publication sequence 2; session_summary references pack 1, with two correct and eight missed verbs. The earlier zero-score test was not published. |
+| Adaptive producer | One new pending candidate; the eight missed verbs all appeared, plus two verbs absent from pack 1. All ten exercise sentences and example sentences differed from pack 1. |
+| Human approval | Apps Script Stage reported one valid candidate, zero invalid; human approved and Published sequence 3 contained the follow-up pack. |
+| Adaptive consumer | Owner reported the Artifact displayed sequence 3, ten exercises and browser SHA-256 verification. Independent Sheets read matched the persisted artifact_import_ok receipt to the exact challenge, sequence 3, full approved pack ID and count ten. |
+| Access | Final Drive metadata: one user owner and one explicitly authorized user writer; no anyone or domain permission. |
+
+Español: se verificó la ida y vuelta adaptativa con hoja restringida, aprobación humana, ocho refuerzos, dos verbos nuevos y cero frases repetidas frente al primer paquete. El segundo recibo del Artifact coincidió con la publicación. No se publican identificadores privados ni respuestas del alumno.
+
+No extra model inference API key or public server was used. Runtime actions are reported by the owner and corroborated by direct persistent-data reads; actor labels and SHA-256 are not identity authentication. User-triggered operations only; no claim of autonomous scheduling, educational efficacy, production security, cost savings or independent third-party reproduction. The repository's local REST/MCP server did not participate in this Sheets run. No private sheet URL, challenge, record ID or live exercise content is included here.
