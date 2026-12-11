@@ -1,0 +1,44 @@
+# Engineering log / Bitácora de ingeniería
+
+Updated: 2026-12-11 (Argentina). Maintainer: César Riat — https://cesarriat.com.
+
+This is a decision and evidence log, not a transcript or production-readiness claim. "Observed" means independently checked through a tool, database, or CI; "reported" means the owner supplied a runtime result from Dot or Claude/Claude Code. Live results refer to a controlled personal pilot. No credentials, private URLs, identities of learners, or real legal documents are included.
+
+## Evolution / Evolución
+
+| Stage | Problem and decision | Result and next boundary |
+|---|---|---|
+| v0.1–v0.2 | Separate research from specialized UI. Use a shared REST/MCP service, stable records and human review; do not send full scraped pages through a model. | Local prototype, then validation of nonempty fields. No vendor-to-vendor connection assumed. |
+| v0.3 | Custom MCP availability was uncertain. Use a shared Google Doc as a diagnostic transport and then a structured Sheet. Separate portable data contract from storage. | Dot wrote a synthetic challenge and Artifact read it on refresh (owner-reported runtime, independent storage read). Initial link-editable tests used synthetic data only. |
+| v0.4 | Link-editable storage was not suitable for production. Add restricted sharing, deterministic Apps Script validation, canonical SHA-256, publication sequence and human review. Package the reusable setup instructions and tests. | Restricted English Journey pilot: approved pack → Artifact summary → human approval → targeted follow-up pack (8 missed verbs, 2 new) → Artifact import. The runtime was reported by the owner; persistent data and challenge/hash/sequence checks verified the interchange. Retain this as a low-infrastructure alternative. |
+| v0.5 local | Sheets requires too much manual work at scale. Add local REST batching, review policies, dashboard, SQLite and event-envelope primitives. | Local tests and synthetic bulk benchmark; not a distributed or autonomous production service. |
+| v0.5 private tunnel, Dec 10–11 | Avoid paid hosting while validating custom MCP access. Create the OpenAI Secure MCP Tunnel, scope it to the authorized workspace, use a local diagnostic echo, then replace diagnostic tools with a synthetic SQLite MCP adapter. | Dot reported matching echo; ChatGPT independently tested it. Cached metadata initially produced JSON-RPC -32602; refreshing the complement fixed discovery. Server returned version 0.5-pilot, synthetic_only, human_review_required, events disabled. |
+| v0.5 review + readback | Permit agents to propose and read only approved records. Keep approval local and separate. | Dot proposed fixture with challenge BRIDGE-7c41e9a0d35f2b86. Owner/Claude Code verified pending record, hash and DB integrity; ChatGPT pending read was denied. Owner approved explicitly, then Dot read back. Independent ChatGPT MCP read confirmed publication_seq=1 and matching full hash/ID. |
+| v0.5 cross-vendor HTTP | The OpenAI private tunnel cannot be reused as Claude's remote MCP URL. Add a separate consumer-only Streamable HTTP adapter using the same synthetic SQLite store, authenticated by a temporary bearer secret, via temporary outbound HTTPS forwarding. | HTTP QA passed; CI run [48895570106](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48895570106) succeeded for [696ad77](https://github.com/cesarriat/dot-artifact-bridge/commit/696ad77acf78db6566f3f34be7d7c8b4e567acfa). Owner reported Claude chat read seq=1 with matching challenge/ID, 401 for absent/false credentials, 404 for review route, four tools, one shared DB and no changes. ChatGPT independently re-read seq=1 on Dec 11. Actual Artifact runtime with this custom MCP and feedback return remain to be tested. |
+
+## Dec 11 cross-vendor checkpoint
+
+Synthetic record: `a676eb3d81c3893f6402a8538254c4bb6a33b683b503b2efe469d9727aa4d4b0`. This is a generated test record, not personal data.
+
+- Dot → OpenAI tunnel → SQLite → human local approval → Dot readback: observed/reported evidence as above.
+- Claude chat → authenticated HTTPS adapter → same approved record: owner-reported, including local verification. This is **not** proof of an Artifact calling that connector.
+- No Google Sheet participated in this MCP test. No separate metered inference API was required; subscription limits, tunnel access requirements and future hosting costs still apply.
+- Tool access and authentication are separate from data review. There is no remote approval tool. Stop the temporary consumer tunnel and revoke the test secret after testing.
+- Next acceptance test: private Artifact reads seq 1 live with its MCP capability, submits fixed synthetic feedback only after a user action; local operator verifies/approves; Dot independently reads approved feedback. Then evaluate subscription/trigger delivery.
+
+## Why these changes matter (ES)
+
+1. **Doc → Sheets:** primero demostramos que dos productos podían intercambiar información sin integración nativa; luego pasamos de un recibo a un contrato estructurado.
+2. **Sheets restringido + validador:** evitamos que un agente apruebe sus propuestas, hicimos reproducibles los hashes y cerramos el ciclo adaptativo de inglés. Conservamos esta opción económica, no la presentamos como backend masivo.
+3. **MCP/REST + SQLite:** retiramos la hoja del camino crítico. El servicio determinista valida y publica; el modelo investiga o enseña. La aprobación humana sigue separada.
+4. **Túnel privado:** probamos el complemento de OpenAI con acceso acotado y sin levantar un servidor productivo. El error de descubrimiento se resolvió actualizando las herramientas del complemento, no desactivando controles.
+5. **HTTP para Claude:** reutilizamos el almacenamiento y el contrato, no el túnel específico de OpenAI. La prueba con Claude chat se reportó exitosa; todavía falta el runtime de Artifact y su feedback por MCP.
+6. **Distribución:** no convertir la notebook ni el túnel temporal en un servicio público. Un endpoint estable con OAuth por usuario, aislamiento y dos paquetes instalables es el próximo objetivo. [Roadmap de distribución](DISTRIBUTION.md).
+
+## Reproducibility and change control
+
+- [v0.4 refactor PR](https://github.com/cesarriat/dot-artifact-bridge/pull/2): preserve verified Sheets path.
+- [v0.5 pilot MCP implementation](https://github.com/cesarriat/dot-artifact-bridge/commit/8662f489fbb71f3e49493287989e9b3e2cad144f).
+- [Cross-vendor setup and acceptance](CROSS-VENDOR-PILOT.md); [earlier evidence](EVIDENCE.md).
+- Every subsequent update should record date, hypothesis, change, affected commit, verification path, failures and unresolved limitations. Never publish secrets, private endpoints or raw user data.
+- Git pushes update version-controlled source; CI tests it. Deployment changes a running service. The local pilot was deployed to the owner's machine by Claude Code. Public hosting and marketplace listings are not deployed by these Git commits.
