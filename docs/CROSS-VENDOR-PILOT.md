@@ -14,8 +14,19 @@ correctly failed while pending. The owner approved it locally; the Dot reported
 successful readback. Direct ChatGPT readback confirmed the matching synthetic
 challenge, full record ID/hash, and publication sequence 1.
 
-No event subscription, Claude Artifact read, or automatic trigger has been
-verified for this backend yet. The earlier Sheets pilot is preserved.
+## Dec 11 — Claude chat checkpoint
+
+The owner reported successful Claude chat calls through the authenticated HTTP
+consumer adapter and a temporary outbound HTTPS tunnel to the same SQLite
+store. Local checks reported 401 for no/wrong credential, 404 on the review
+route, exactly four consumer tools, matching seq 1, record ID/hash and challenge,
+and no writes. The OpenAI tunnel continued operating. An independent ChatGPT
+MCP list call still showed the matching record as seq 1.
+CI for the HTTP implementation succeeded ([run 48895570106](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48895570106)).
+
+No event subscription, custom-MCP Claude **Artifact runtime** call, or automatic
+trigger has been verified for this backend yet. The earlier Sheets pilot is
+preserved. See [engineering log](ENGINEERING-LOG.md) and [distribution roadmap](DISTRIBUTION.md).
 
 ## Consumer-only MCP over HTTPS
 
@@ -68,8 +79,9 @@ It is scoped to this short-lived synthetic demo and is NOT production OAuth.
    test, revoke/delete its temporary token and disconnect the test connector.
    The private OpenAI tunnel can remain running.
 
-The actual Artifact capability, external tunnel and cross-vendor run remain
-unverified. If Claude cannot use the custom connector inside an Artifact,
+The external tunnel and Claude chat readback have now been reported successful;
+the actual Artifact runtime capability and feedback round trip remain unverified.
+If Claude cannot use the custom connector inside an Artifact,
 record the boundary explicitly and retain the verified Sheets alternative.
 
 ## Local QA
