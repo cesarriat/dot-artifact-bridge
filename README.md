@@ -8,6 +8,12 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
+## Latest development checkpoint — v0.5 (Dec 11, 2026)
+
+**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). Direct Artifact use of this new connector and event-triggered operation remain pending. The previously verified adaptive Sheets loop remains supported.
+
+[Engineering log](docs/ENGINEERING-LOG.md) · [Cross-vendor pilot](docs/CROSS-VENDOR-PILOT.md) · [Public distribution roadmap](docs/DISTRIBUTION.md) · [Onboarding skill draft](distribution/skills/bridge-onboarding/SKILL.md)
+
 ## Live demo: a tutor that adapts to practice results
 
 Dot proposes ten workplace English exercises; a human approves them; a Claude Artifact imports them, records practice results and returns a summary. After human approval of that summary, Dot generates eight targeted exercises and two new ones; Claude imports the approved follow-up pack. This interactive loop was verified on 2026-12-08 in Argentina (2026-12-09 UTC), using restricted Google Sheets. No additional inference API key or public server was needed.
@@ -47,8 +53,10 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Restricted Sheet → Claude Artifact → Feedback | ✅ Import receipt and pending 10-item session summary matched the approved pack and challenge; no public link permission (runtime reported by owner) |
 | Restricted adaptive loop: Artifact → Dot → Artifact | ✅ Approved summary → 8/8 targeted + 2/2 new, no repeated exercise sentences, matching second import receipt |
 | Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
-| Custom MCP on this account | 🧪 Configuration form observed; connection untested |
-| Unattended operation, authenticated remote Bridge MCP, production isolation | ⏳ Pending |
+| Dot → custom MCP → SQLite → human review → Dot | ✅ Private synthetic pilot, direct readback and matching ID/seq 1 |
+| Claude chat → authenticated HTTP MCP → same SQLite | ✅ Owner-reported live readback, matching record; access tests 401/404 |
+| Claude Artifact → custom MCP → feedback → Dot | 🧪 Pending runtime and return test |
+| MCP Events, unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
 
 No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
 
