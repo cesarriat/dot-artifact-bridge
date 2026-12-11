@@ -8,6 +8,12 @@
 [![Comunidad](https://img.shields.io/badge/Comunidad-Comentarios-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Web](https://img.shields.io/badge/Autor-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
+## Último avance — v0.5 (11/12/2026)
+
+**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). Falta probar ese conector dentro de un Artifact y la activación por eventos. Conservamos el circuito adaptativo ya probado con Sheets.
+
+[Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
+
 ## Demo en vivo: un profesor que se adapta a los resultados
 
 El Dot propone diez ejercicios de inglés laboral; una persona los aprueba; Claude Artifact los importa, registra los resultados y devuelve un resumen. Tras la aprobación humana del resumen, el Dot genera ocho ejercicios de refuerzo y dos nuevos; Claude importa el segundo paquete aprobado. Este circuito interactivo se verificó el 8/12/2026 en Argentina (9/12 UTC), con Google Sheets restringido. No necesitó una API key adicional de inferencia ni un servidor público.
@@ -47,8 +53,10 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Hoja restringida → Claude Artifact → Feedback | ✅ Recibo y resumen pendiente de 10 ejercicios coinciden con el paquete y desafío; sin permisos públicos (ejecución reportada por autor) |
 | Circuito adaptativo restringido: Artifact → Dot → Artifact | ✅ Resumen aprobado → 8/8 refuerzos + 2/2 nuevos, sin frases de ejercicio repetidas, segundo recibo coincidente |
 | SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
-| MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
-| Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
+| Dot → MCP propio → SQLite → aprobación → Dot | ✅ Piloto sintético privado; lectura directa con ID/seq 1 coincidentes |
+| Claude chat → MCP HTTP autenticado → misma SQLite | ✅ Lectura en vivo reportada por autor; controles 401/404 |
+| Claude Artifact → MCP propio → feedback → Dot | 🧪 Pendiente prueba del runtime y retorno |
+| MCP Events, autonomía, OAuth/aislamiento productivo y publicación de complementos | ⏳ Pendiente |
 
 No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
 
