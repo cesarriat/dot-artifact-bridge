@@ -46,7 +46,7 @@ El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son 
 
 ## Último avance — v0.5 (11/12/2026)
 
-**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó pendiente. Falta su aprobación humana y lectura por el Dot; todavía no se validaron eventos autónomos. Conservamos el circuito adaptativo ya probado con Sheets.
+**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó inicialmente pendiente; el autor luego lo aprobó localmente. El Dot reportó la lectura y ChatGPT verificó independientemente mediante MCP list/get el mismo session_summary en publicación 2, con ID del paquete, verbo fallado y hash coincidentes. **El piloto MCP privado bidireccional está cerrado.** Todavía no se validaron eventos autónomos. Conservamos el circuito adaptativo ya probado con Sheets.
 
 [Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -92,7 +92,7 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Dot → MCP propio → SQLite → aprobación → Dot | ✅ Piloto sintético privado; lectura directa con ID/seq 1 coincidentes |
 | Claude chat → MCP HTTP autenticado → misma SQLite | ✅ Lectura en vivo reportada por autor; controles 401/404 |
 | Claude Artifact → MCP propio → feedback SQLite | ✅ Runtime reportado: seis llamadas HTTP, resumen sintético pendiente, hash esperado, sin aprobación |
-| Feedback aprobado del Artifact → Dot | 🧪 Pendiente aprobación humana y lectura |
+| Feedback aprobado del Artifact → Dot | ✅ Aprobación humana y lectura del Dot reportadas; MCP list/get independiente confirmó secuencia 2 y hash exacto |
 | MCP Events, autonomía, OAuth/aislamiento productivo y publicación de complementos | ⏳ Pendiente |
 
 No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
@@ -328,7 +328,7 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [ ] Política de derechos, recolector, versionado y procesamiento.
 - [x] Dot y MCP privado: propuesta y lectura; Claude conector y runtime real del Artifact: importación y escritura (reporte con controles del servidor). Depende de cuenta y espacio.
 - [x] Mismo ID sintético aprobado leído en ambos clientes; feedback del Artifact enviado como pendiente.
-- [ ] Aprobación humana del feedback y lectura de publicación 2 por Dot. Medir calidad y costos por separado.
+- [x] Aprobación humana del feedback y lectura de publicación 2 por Dot; ChatGPT confirmó el registro mediante MCP list/get independiente. Medir calidad y costos por separado.
 - [ ] Eventos MCP opcionales con suscripción autorizada, jobs, outbox e idempotencia; no implementados.
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
