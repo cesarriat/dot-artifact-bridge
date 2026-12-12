@@ -1,6 +1,6 @@
 # Distribution roadmap / Roadmap de distribución
 
-2026-12-11 — design, updated with the confirmed owner-reported private Artifact runtime checkpoint; not a deployed public service. The v0.4 private-Sheets kit and v0.5 synthetic MCP pilot remain distinct.
+2026-12-11 (Argentina) — design, updated with the closed private bidirectional MCP checkpoint and verified live v0.6 autonomous event pilot; not a deployed public service. The v0.4 private-Sheets kit and v0.5 synthetic MCP pilot remain distinct.
 
 ## One service, two installation surfaces
 
@@ -49,7 +49,8 @@ A single landing link can guide both installations, but it cannot silently insta
 |---|---|---|
 | Private synthetic MCP | Dot submission/read; Claude chat read from shared DB | Observed/reported; see engineering log |
 | Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Closed: owner-reported runtime and human approval; Dot readback reported and ChatGPT independently confirmed the matching seq 2 record via MCP list/get |
-| Event automation | Real authenticated subscription, webhook signature verification, delivery, retry, duplicate protection and user-authorized Dot reaction | Pending |
+| Private event transport | Real subscription, signed webhook accepted on first attempt and autonomous Dot notification | **Passed** — [live evidence](EVENT-PILOT.md) | 
+| Publication-trigger integration | A newly approved summary atomically creates a durable event; authorized Dot receives it without manual emission | Pending — no repeat of the v0.5/v0.6 transport tests |
 | Stable service | Container, TLS, OAuth, scoped tools/project membership, separated reviewer permissions, per-tenant DB isolation, pagination/limits, quotas, logging without secrets, backups/deletion and security tests | Pending |
 | Usable setup | One landing page, two install/connect flows, explicit consent, self-test and clear approval queue | Designed |
 | Publisher review | Stable public endpoint, metadata, privacy policy/support, compliant manifests and platform review | Pending |
@@ -70,7 +71,8 @@ Describe the project as an independent open-source interoperability framework. D
 
 - [x] Private bidirectional MCP synthetic loop closed: no need to repeat it.
 - [ ] End the temporary Claude HTTPS forwarding and revoke its demo credential; preserve the SQLite database and code. Keep the OpenAI tunnel only if needed for a separate authorized test.
-- [ ] Implement MCP Events pilot for **one new synthetic event**, with authenticated discovery, subscription, signed callback verification, scoped delivery, stable IDs/deduplication, durable outbox and retry. Test actual Dot reaction without manual prompting; do not claim event success until observed. See [MCP Events pilot](MCP-EVENTS-PILOT.md).
+- [x] Isolated MCP Events pilot: real subscription, signed webhook accepted and autonomous Dot reaction observed. [Live evidence and screenshot](EVENT-PILOT.md). No repeat needed.
+- [ ] Connect the existing publication workflow to an outbox in the same transaction, use scoped subscriptions and emit only approved summary metadata, not raw payloads. Test this new integration locally, then validate a single publication-triggered notification end to end. This is not another isolated event test.
 - [ ] Design production HTTPS + OAuth architecture, tenant/project isolation, minimum scopes, durable data, review/audit, secrets and cost limits. No paid resources or public service without owner authorization.
 - [ ] Prepare platform-specific install packages and one onboarding landing page. Submit to directories only after review and a stable authenticated service.
 

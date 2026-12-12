@@ -44,9 +44,15 @@ flowchart LR
 
 The pilot's private tunnel and temporary bearer-authenticated HTTPS adapter are **not** a production or public-directory deployment. The public service needs a stable HTTPS endpoint, OAuth, isolated projects, review/audit, durable storage, and publisher review. Do not build two separate backends. [Distribution roadmap](docs/DISTRIBUTION.md) · [OpenAI submission](https://developers.openai.com/plugins/deploy/submission) · [Claude developer portal](https://claude.ai/directory/manage) · [Claude directory documentation](https://claude.com/docs/directory/publish).
 
-## Latest development checkpoint — v0.5 (Dec 11, 2026)
+## Latest development checkpoint — v0.6 (Dec 11, 2026)
 
 **The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. The owner subsequently approved that feedback locally; Dot reported readback and an independent ChatGPT MCP list/get check returned the same session_summary at publication_seq 2, with matching parent ID, missed verb and content hash. **The private bidirectional MCP pilot is closed.** **v0.6 autonomous event pilot: PASS.** In a separate private experiment, one locally generated synthetic event was delivered through a signed webhook (accepted on the first attempt), and the Dot notified the owner with the exact challenge and event ID without polling or a new prompt. MCP status and SHA-256 independently matched. [Live evidence and limitations](docs/EVENT-PILOT.md). The previously verified adaptive Sheets loop remains supported.
+
+![Actual Dot screenshot: subscription and autonomous event notification](assets/evidence/dot-mcp-event-live-2026-12-11.webp)
+
+*Actual screenshot supplied by the maintainer, 11 Dec 2026, Argentina. The spent synthetic challenge and event ID match the independently verified SHA-256 and MCP delivery receipt. No credentials or private endpoints are shown.*
+
+**Remaining integration, not a repeat of the tests:** v0.5 proved the real cross-vendor data round trip; v0.6 proved autonomous Dot notification using a manually emitted synthetic event. A single approved-publication workflow that combines those two verified capabilities is not deployed or verified yet. Public installation is a separate product milestone.
 
 [Engineering log](docs/ENGINEERING-LOG.md) · [Cross-vendor pilot](docs/CROSS-VENDOR-PILOT.md) · [Public distribution roadmap](docs/DISTRIBUTION.md) · [Onboarding skill draft](distribution/skills/bridge-onboarding/SKILL.md)
 

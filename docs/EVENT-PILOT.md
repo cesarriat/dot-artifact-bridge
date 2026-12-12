@@ -48,6 +48,10 @@ Spent synthetic challenge: `BRIDGE-EVENT-3b249ca426894fa681607002`
 
 Event ID: `evt_52ddcb74d5e4d5933cfd9a3eee271027b76229a6490f9b8a5444402448cc09d2`
 
+![Original live Dot screenshot](../assets/evidence/dot-mcp-event-live-2026-12-11.webp)
+
+Original WebP supplied by the maintainer (11 December 2026, Argentina), with the task panel and the matching challenge/event ID. No private endpoint, credential or personal record appears. File SHA-256: `bf9488ab28b5dbce5a52a18082ff0950cb525d6d88f19731cca7244686043f04`.
+
 See the [engineering log](ENGINEERING-LOG.md) for provenance and limitations. Real unsubscribe/renewal and automated approved-publication emission have not yet been tested. This is not a production delivery-rate benchmark.
 
 ## Test gates

@@ -44,9 +44,15 @@ flowchart LR
 
 El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son un despliegue productivo ni una publicación en directorios oficiales. El servicio público requiere HTTPS estable, OAuth, aislamiento por proyecto, revisión/auditoría, almacenamiento durable y evaluación del editor. No construir dos backends distintos. [Roadmap de distribución](docs/DISTRIBUTION.md) · [Publicación OpenAI](https://developers.openai.com/plugins/deploy/submission) · [Portal de Claude](https://claude.ai/directory/manage) · [Documentación del directorio de Claude](https://claude.com/docs/directory/publish).
 
-## Último avance — v0.5 (11/12/2026)
+## Último avance — v0.6 (11/12/2026)
 
 **El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó inicialmente pendiente; el autor luego lo aprobó localmente. El Dot reportó la lectura y ChatGPT verificó independientemente mediante MCP list/get el mismo session_summary en publicación 2, con ID del paquete, verbo fallado y hash coincidentes. **El piloto MCP privado bidireccional está cerrado.** **Piloto autónomo v0.6: APROBADO.** En un experimento privado separado, se emitió un evento sintético local, OpenAI aceptó el webhook firmado en el primer intento y el Dot notificó el challenge exacto y el ID sin sondeo ni nuevo mensaje. El estado MCP y SHA-256 coincidieron independientemente. [Evidencia y limitaciones](docs/EVENT-PILOT.md). Conservamos el circuito adaptativo ya probado con Sheets.
+
+![Captura real del Dot: suscripción y notificación autónoma de un evento](assets/evidence/dot-mcp-event-live-2026-12-11.webp)
+
+*Captura real aportada por el autor, 11/12/2026 (Argentina). El desafío sintético ya utilizado y el ID coinciden con el SHA-256 y el recibo MCP verificados independientemente. No muestra credenciales ni endpoints privados.*
+
+**Integración pendiente, sin repetir pruebas:** v0.5 demostró el intercambio real entre proveedores y v0.6 la notificación autónoma del Dot mediante un evento sintético emitido manualmente. Todavía no está desplegado ni verificado un flujo único que emita el evento al aprobar una publicación. La instalación pública es otro hito de producto.
 
 [Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
 
