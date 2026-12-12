@@ -73,7 +73,18 @@ Describe the project as an independent open-source interoperability framework. D
 - [x] Local test services stopped and temporary consumer access removed, according to the operator. Evidence retained privately.
 - [x] [v0.7 synthetic integration](PUBLICATION-PILOT.md) with atomic review, scoped metadata, retry and rollback tests.
 - [ ] Before reconnecting, verify least-privilege tunnel credentials. Keep secrets out of Git.
-- [ ] Verify Windows and Ubuntu CI, then validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
+- [x] [Windows and Ubuntu CI](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970080183) passed, including the Windows status command.
+- [ ] Validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [ ] Stable HTTPS, managed OAuth, project isolation, reviewer UI, audit, cost limits and managed storage.
 - [ ] Ship two install packages and one onboarding page. Obtain publisher reviews before advertising directory availability.
+
+## Hosted design proposal / Diseño de despliegue
+
+Una URL de inicio guía dos autorizaciones independientes. El servicio HTTPS recibe MCP y REST, valida identidad, audiencia, vigencia y permisos por proyecto. El servidor resuelve la pertenencia del usuario. El cliente no elige su rol. Separar permisos de propuesta, lectura de aprobados, envío de feedback y revisión humana. Mantener el panel de revisión fuera de las herramientas de los agentes.
+
+- PostgreSQL con aislamiento por organización y proyecto, claves compuestas y controles de acceso por fila. Registrar cada decisión con actor, momento e ID. Probar acceso cruzado con dos cuentas antes de habilitar datos reales.
+- Confirmar publicación y cola en una transacción. Un proceso separado toma lotes con bloqueo temporal, verifica de nuevo los permisos y firma la entrega. Conservar el mismo ID durante reintentos y deduplicar por suscripción y evento en el receptor. Apartar fallos agotados para revisión.
+- Cifrar secretos y destinos de callback fuera de los registros de actividad. Revocar suscripciones al desconectar una cuenta. Probar recuperación desde copia y borrado de datos por usuario.
+- Medir demora hasta entrega, tamaño y antigüedad de la cola, fallos y costo por proyecto. Limitar volumen y concurrencia antes de habilitar envíos masivos. Un límite de gasto debe pausar trabajos opcionales y avisar al operador.
+- Despliegue portable con contenedor web y proceso de entrega independientes. La instancia local de prueba carece de estos controles. Este diseño no habilita infraestructura ni genera cargos.
