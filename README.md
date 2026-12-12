@@ -1,6 +1,6 @@
 # Dot Artifact Bridge
 
-**REST-first interoperability for research agents and AI-powered applications.**
+**An open-source, provider-independent interoperability framework for research agents and AI-powered applications. REST-first for bulk data, MCP for agent tools.**
 
 [![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-blue)](README.es.md)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -8,9 +8,45 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
+## Our vision: one Bridge, two AI ecosystems
+
+**Open-source interoperability framework for AI agents and applications.** One contract and one backend; two installation surfaces. The aim is to let users connect existing agents and applications without becoming infrastructure engineers.
+
+| Component | Function |
+|---|---|
+| **Skill** | Teaches AI how to use the Bridge and follow its rules. |
+| **MCP** | Enables information retrieval, data submission and tool execution. |
+| **REST** | Processes bulk data without requiring an LLM for every operation. |
+| **Bridge** | Stores data, validates, coordinates and controls permissions. |
+| **Plugin / extension** | Packages capabilities for easy installation by users. |
+| **MCP Events** | Enables Dot workflows to react to compatible events (implementation and live delivery planned). |
+
+### Public distribution — one backend, two packages
+
+```mermaid
+flowchart LR
+  D["ChatGPT / Dot plugin"] <-->|MCP + OAuth| B["Bridge"]
+  A["Claude connector + skill / Artifact"] <-->|MCP + OAuth| B
+  W["Deterministic worker"] -->|REST batches| B
+  B <-->|review and audit| H["Human reviewer"]
+  B -.->|MCP Events planned| D
+```
+
+| | OpenAI | Anthropic |
+|---|---|---|
+| Distribution | ChatGPT/Codex plugin | Claude plugin + MCP connector |
+| Components | Skill + MCP | Skill + MCP connector |
+| Infrastructure | Same Bridge backend | Same Bridge backend |
+| Recommended authentication | OAuth per user, scoped | OAuth per user, scoped |
+| Publication | Submit, review, publish | Submit connector and bundle, pair listings, review/publish |
+
+**Target experience:** one landing link, two independently authorized installations, one private Bridge account/project. No Python, manual tunnels or spreadsheet required for the hosted edition. Users retain control of each provider's permissions and of human review. For personal and self-hosted use, the existing alternatives remain available.
+
+The pilot's private tunnel and temporary bearer-authenticated HTTPS adapter are **not** a production or public-directory deployment. The public service needs a stable HTTPS endpoint, OAuth, isolated projects, review/audit, durable storage, and publisher review. Do not build two separate backends. [Distribution roadmap](docs/DISTRIBUTION.md) · [OpenAI submission](https://developers.openai.com/plugins/deploy/submission) · [Claude developer portal](https://claude.ai/directory/manage) · [Claude directory documentation](https://claude.com/docs/directory/publish).
+
 ## Latest development checkpoint — v0.5 (Dec 11, 2026)
 
-**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). Direct Artifact use of this new connector and event-triggered operation remain pending. The previously verified adaptive Sheets loop remains supported.
+**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. Human approval and Dot readback of that feedback are still required; autonomous event delivery has not yet been validated. The previously verified adaptive Sheets loop remains supported.
 
 [Engineering log](docs/ENGINEERING-LOG.md) · [Cross-vendor pilot](docs/CROSS-VENDOR-PILOT.md) · [Public distribution roadmap](docs/DISTRIBUTION.md) · [Onboarding skill draft](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -55,7 +91,8 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
 | Dot → custom MCP → SQLite → human review → Dot | ✅ Private synthetic pilot, direct readback and matching ID/seq 1 |
 | Claude chat → authenticated HTTP MCP → same SQLite | ✅ Owner-reported live readback, matching record; access tests 401/404 |
-| Claude Artifact → custom MCP → feedback → Dot | 🧪 Pending runtime and return test |
+| Claude Artifact → custom MCP → SQLite feedback | ✅ Owner-reported runtime: six HTTP calls; pending synthetic summary, exact expected hash, no approval |
+| Approved Artifact feedback → Dot | 🧪 Pending human approval and readback |
 | MCP Events, unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
 
 No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
@@ -270,15 +307,15 @@ Use a fresh database for an empty published list. Exact duplicates are idempoten
 
 `make test` exercises validation, duplicates, batch atomicity, pending isolation and REST/MCP on loopback. [Historical v0.2 benchmark](CHANGELOG.md): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% fewer serialized bytes). Not measured tokens, money or latency. This measurement is not attributed to v0.4.
 
-## Prerequisites for direct, authenticated Bridge integration (pending)
+## Prerequisites for production integration (private synthetic integration tested)
 
 1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
 2. Bridge: deploy an **authenticated and authorized** version, not this local demo; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
-3. Dot side: verify allowed connector. The custom MCP form was visible in the tested account; actual server connection, tool use and write permissions from Dot remain untested. Tested fallback: shared Google Drive connector and live read on Artifact open; not direct access to our server or unattended execution.
-4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read-only tools, test refresh on demand/on open; do not assume background execution.
+3. Dot side: verify allowed connector. The private tunnel has been tested with a real Dot submission and approved readback. Use only the scoped synthetic pilot until production isolation is implemented. Tested fallback: Google Drive/Sheets connector; neither pilot proves unattended execution.
+4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read tools and bounded pending feedback submission; the specific private runtime has now been reported tested. Do not assume background execution.
 5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
 
-For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The public demo tests the contract using Python clients; the live pilot verified GitHub readback and a bidirectional English Journey flow via Sheets with human review and locally exported data, not a direct connection to our service.
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The Python tests exercise the contract; the live Sheets pilot and separate private direct-MCP pilot offer complementary evidence.
 
 ## Connecting real clients: roadmap
 
@@ -289,8 +326,9 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 - [x] English Journey live: approved pack imported in Claude Artifact, receipt returned to Dot and independently checked ([QA](docs/EVIDENCE.md)).
 - [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
-- [ ] Connect an eligible Dot to remote MCP, test tools; connect an eligible Claude custom connector, test the Artifact's own ability to call tools. Account/workspace support varies.
-- [ ] Demonstrate same approved ID in both actual clients; preserve logs and measure cost and learning quality.
+- [x] Private Dot MCP submission and readback; Claude custom connector and actual Artifact runtime import/write (runtime reported with server evidence). Account/workspace support varies.
+- [x] Same approved synthetic ID read in both clients; Artifact feedback submitted as pending.
+- [ ] Human approves synthetic feedback; Dot reads publication 2. Measure cost and learning quality separately.
 - [ ] Optional MCP Events subscription for authorized Dots; job IDs, outbox, idempotent delivery. No live events claimed.
 - [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
 
