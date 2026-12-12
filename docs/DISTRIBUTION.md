@@ -48,7 +48,7 @@ A single landing link can guide both installations, but it cannot silently insta
 | Gate | Required result | Status |
 |---|---|---|
 | Private synthetic MCP | Dot submission/read; Claude chat read from shared DB | Observed/reported; see engineering log |
-| Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Runtime import and pending feedback reported, with server counters/hash; human approval and Dot readback pending |
+| Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Closed: owner-reported runtime and human approval; Dot readback reported and ChatGPT independently confirmed the matching seq 2 record via MCP list/get |
 | Event automation | Real authenticated subscription, webhook signature verification, delivery, retry, duplicate protection and user-authorized Dot reaction | Pending |
 | Stable service | Container, TLS, OAuth, scoped tools/project membership, separated reviewer permissions, per-tenant DB isolation, pagination/limits, quotas, logging without secrets, backups/deletion and security tests | Pending |
 | Usable setup | One landing page, two install/connect flows, explicit consent, self-test and clear approval queue | Designed |
@@ -65,3 +65,13 @@ Production safety: choose OAuth principals/roles on the server; never trust a cl
 ## Publication / communication
 
 Describe the project as an independent open-source interoperability framework. Do not use the logo or product names to imply endorsement. The public source, decision log, evidence, reproducible tests and eventual installation links are distinct from production deployment. Give both providers honest capability boundaries. Support: https://cesarriat.com.
+
+## Next session — December 12 (Argentina)
+
+- [x] Private bidirectional MCP synthetic loop closed: no need to repeat it.
+- [ ] End the temporary Claude HTTPS forwarding and revoke its demo credential; preserve the SQLite database and code. Keep the OpenAI tunnel only if needed for a separate authorized test.
+- [ ] Implement MCP Events pilot for **one new synthetic event**, with authenticated discovery, subscription, signed callback verification, scoped delivery, stable IDs/deduplication, durable outbox and retry. Test actual Dot reaction without manual prompting; do not claim event success until observed. See [MCP Events pilot](MCP-EVENTS-PILOT.md).
+- [ ] Design production HTTPS + OAuth architecture, tenant/project isolation, minimum scopes, durable data, review/audit, secrets and cost limits. No paid resources or public service without owner authorization.
+- [ ] Prepare platform-specific install packages and one onboarding landing page. Submit to directories only after review and a stable authenticated service.
+
+The completed Sheets and private MCP checkpoints are historical evidence, not tasks to redo. Future regression tests may use separate synthetic IDs only when they serve a new acceptance criterion.
