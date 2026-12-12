@@ -37,7 +37,30 @@ The owner supplied a local Claude Code report comparing server state before and 
 | Review gate | Pending; no reviewer or publication sequence; one approved publication only |
 | Integrity | integrity_check OK |
 
-A direct ChatGPT MCP list call subsequently still showed only publication 1. The pending record itself remains inaccessible through that list by design. The next step is explicit local human review of the specific feedback, followed by Dot reading publication 2 and independent readback. Do not claim the full return loop until that occurs. No event subscription or automatic trigger has been verified. The earlier Sheets pilot is preserved. See [engineering log](ENGINEERING-LOG.md) and [distribution roadmap](DISTRIBUTION.md).
+A direct ChatGPT MCP list call subsequently still showed only publication 1. The pending record itself remains inaccessible through that list by design. At that checkpoint the remaining step was explicit local human review and Dot readback. No event subscription or automatic trigger has been verified. The earlier Sheets pilot is preserved. See [engineering log](ENGINEERING-LOG.md) and [distribution roadmap](DISTRIBUTION.md).
+
+## Dec 11 Argentina / Dec 12 UTC — Closed bidirectional MCP round trip
+
+The owner reported that Claude Code verified local human approval of the synthetic feedback, publication 2, no change to publication 1, exactly two records/two publications, no pending records and SQLite integrity OK. The Dot reported list/get returning this same approved feedback. ChatGPT independently called both real MCP tools, list_demo_publications(after=1) and get_demo_record, and directly observed the following matching result:
+
+```json
+{
+  "id": "613faa84acc2bf2f0ba9c1c390a4615a805ae1b6d9e846b525f982b5df681a59",
+  "kind": "session_summary",
+  "publication_seq": 2,
+  "payload": {
+    "correct": 0,
+    "missed_verbs": [
+      "follow up"
+    ],
+    "pack_id": "a676eb3d81c3893f6402a8538254c4bb6a33b683b503b2efe469d9727aa4d4b0",
+    "total": 1
+  },
+  "content_hash": "613faa84acc2bf2f0ba9c1c390a4615a805ae1b6d9e846b525f982b5df681a59"
+}
+```
+
+This closes the controlled synthetic Dot → Bridge → human approval → Claude Artifact → Bridge → human approval → Dot round trip. Artifact runtime/local approval evidence is owner-reported; independent MCP readback confirms the final publication. No Google Sheets participated. No automatic event or production deployment is claimed. Retain this checkpoint rather than repeating it; the next distinct test concerns event-triggered execution. Stop the temporary Claude HTTPS tunnel and revoke the test token when done.
 
 ## Consumer-only MCP over HTTPS
 
@@ -90,7 +113,7 @@ It is scoped to this short-lived synthetic demo and is NOT production OAuth.
    test, revoke/delete its temporary token and disconnect the test connector.
    The private OpenAI tunnel can remain running.
 
-The external tunnel, Claude chat readback, and actual private Artifact runtime import and pending feedback have now been reported successful with server-side evidence. The return loop still requires human approval and Dot readback.
+The external tunnel, Claude chat readback, and actual private Artifact runtime import and pending feedback have now been reported successful with server-side evidence. The synthetic return loop is now closed, with human approval and matching Dot/independent MCP readback. See the final checkpoint above.
 If Claude cannot use the custom connector inside an Artifact,
 record the boundary explicitly and retain the verified Sheets alternative.
 
