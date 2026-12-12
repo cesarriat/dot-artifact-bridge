@@ -1,12 +1,54 @@
 # Dot Artifact Bridge
 
-**Interoperabilidad REST-first entre agentes de investigación y aplicaciones con IA.**
+**Framework open source e independiente del proveedor para interoperar entre agentes de investigación y aplicaciones de IA. REST para lotes y MCP para herramientas de agentes.**
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.md)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-green)](LICENSE)
 [![Contribuir](https://img.shields.io/badge/Contribuir-Pull%20requests-purple)](CONTRIBUTING.md)
 [![Comunidad](https://img.shields.io/badge/Comunidad-Comentarios-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Web](https://img.shields.io/badge/Autor-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
+
+## Nuestra visión: un Bridge, dos ecosistemas de IA
+
+**Framework open source de interoperabilidad entre agentes y aplicaciones de IA.** Un contrato y un backend; dos superficies de instalación. El objetivo es conectar agentes y aplicaciones existentes sin exigir conocimientos de infraestructura al usuario.
+
+| Componente | Función |
+|---|---|
+| **Skill** | Enseña a la IA cómo utilizar el Bridge y seguir sus reglas. |
+| **MCP** | Permite consultar información, enviar datos y ejecutar herramientas. |
+| **REST** | Permite procesar datos masivamente sin necesitar un LLM para cada operación. |
+| **Bridge** | Conserva los datos, valida, coordina y controla los permisos. |
+| **Plugin o complemento** | Empaqueta las capacidades para que los usuarios puedan instalarlas fácilmente. |
+| **MCP Events** | Permite activar procesos del Dot cuando sucede un evento compatible (implementación y entrega real pendientes). |
+
+### Distribución pública — un backend, dos paquetes
+
+```mermaid
+flowchart LR
+  D["ChatGPT / complemento Dot"] <-->|MCP + OAuth| B["Bridge"]
+  A["Claude conector + skill / Artifact"] <-->|MCP + OAuth| B
+  W["Worker determinista"] -->|Lotes REST| B
+  B <-->|Revisión y auditoría| H["Revisor humano"]
+  B -.->|MCP Events previsto| D
+```
+
+| | OpenAI | Anthropic |
+|---|---|---|
+| Distribución | Plugin de ChatGPT/Codex | Plugin de Claude + conector MCP |
+| Componentes | Skill + MCP | Skill + conector MCP |
+| Infraestructura | Mismo backend Bridge | Mismo backend Bridge |
+| Autenticación recomendada | OAuth por usuario, alcance mínimo | OAuth por usuario, alcance mínimo |
+| Publicación | Enviar, revisar, publicar | Enviar conector y paquete, vincular fichas, revisar/publicar |
+
+**Experiencia objetivo:** un solo enlace de inicio, dos instalaciones con autorizaciones independientes y una sola cuenta/proyecto privado del Bridge. En la edición alojada, el usuario no necesitará Python, túneles manuales ni hojas de cálculo. Conserva el control de los permisos de cada proveedor y la revisión humana. Siguen disponibles las alternativas personales y self-hosted.
+
+El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son un despliegue productivo ni una publicación en directorios oficiales. El servicio público requiere HTTPS estable, OAuth, aislamiento por proyecto, revisión/auditoría, almacenamiento durable y evaluación del editor. No construir dos backends distintos. [Roadmap de distribución](docs/DISTRIBUTION.md) · [Publicación OpenAI](https://developers.openai.com/plugins/deploy/submission) · [Portal de Claude](https://claude.ai/directory/manage) · [Documentación del directorio de Claude](https://claude.com/docs/directory/publish).
+
+## Último avance — v0.5 (11/12/2026)
+
+**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó pendiente. Falta su aprobación humana y lectura por el Dot; todavía no se validaron eventos autónomos. Conservamos el circuito adaptativo ya probado con Sheets.
+
+[Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
 
 ## Demo en vivo: un profesor que se adapta a los resultados
 
@@ -47,8 +89,11 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Hoja restringida → Claude Artifact → Feedback | ✅ Recibo y resumen pendiente de 10 ejercicios coinciden con el paquete y desafío; sin permisos públicos (ejecución reportada por autor) |
 | Circuito adaptativo restringido: Artifact → Dot → Artifact | ✅ Resumen aprobado → 8/8 refuerzos + 2/2 nuevos, sin frases de ejercicio repetidas, segundo recibo coincidente |
 | SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
-| MCP propio en esta cuenta | 🧪 Formulario visible; conexión no probada |
-| Autonomía, MCP remoto autenticado y aislamiento productivo | ⏳ Pendiente |
+| Dot → MCP propio → SQLite → aprobación → Dot | ✅ Piloto sintético privado; lectura directa con ID/seq 1 coincidentes |
+| Claude chat → MCP HTTP autenticado → misma SQLite | ✅ Lectura en vivo reportada por autor; controles 401/404 |
+| Claude Artifact → MCP propio → feedback SQLite | ✅ Runtime reportado: seis llamadas HTTP, resumen sintético pendiente, hash esperado, sin aprobación |
+| Feedback aprobado del Artifact → Dot | 🧪 Pendiente aprobación humana y lectura |
+| MCP Events, autonomía, OAuth/aislamiento productivo y publicación de complementos | ⏳ Pendiente |
 
 No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
 
@@ -262,15 +307,15 @@ Con base nueva la lista publicada empieza vacía. Duplicados exactos idempotente
 
 `make test` ejecuta validación, deduplicación, atomicidad, exclusión de pendientes y conexión REST/MCP por loopback. [Benchmark histórico v0.2](CHANGELOG.md): 20 registros sintéticos, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes frente a 165.731 bytes (96,95% menos bytes serializados). No son tokens, dinero ni latencia. No se atribuye esa medición a v0.4.
 
-## Prerrequisitos para integración directa y autenticada con Bridge (pendiente)
+## Prerrequisitos para producción (integración sintética privada probada)
 
 1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
 2. Bridge: desplegar **una versión autenticada y autorizada**, no este demo local; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
-3. Extremo Dot: comprobar conector permitido. El formulario de MCP propio apareció en la cuenta probada; la conexión, invocación y escritura real desde Dot siguen sin probar. Alternativa ya probada: conector compartido de Google Drive y lectura dinámica al abrir el Artifact; no equivale a integración directa con nuestro servidor ni ejecución desatendida.
-4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar solo lectura de aprobados, probar actualización manual/al abrir; no esperar una ejecución en segundo plano.
+3. Extremo Dot: comprobar conector permitido. El túnel privado ya fue probado con propuesta real del Dot y lectura de publicación aprobada. Usar solo el piloto sintético acotado hasta implementar aislamiento productivo. Alternativa probada: conector de Drive/Sheets; ninguno de los pilotos demuestra ejecución desatendida.
+4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar lectura de aprobados y feedback acotado pendiente; el runtime privado ya fue probado según el reporte. No esperar ejecución en segundo plano.
 5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
 
-Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. La demo pública prueba el contrato con clientes Python; el piloto real comprobó lectura de GitHub y circuito bidireccional English Journey vía Sheets con aprobación humana y exportación local, no conexión directa a nuestro servicio.
+Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. Las pruebas Python ejercitan el contrato; el piloto real de Sheets y el piloto privado de MCP directo aportan evidencias complementarias.
 
 ## Hoja de ruta
 
@@ -281,8 +326,9 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [x] English Journey en vivo: pack aprobado importado por Claude Artifact, recibo devuelto al Dot y verificado de forma independiente ([QA](docs/EVIDENCE.md)).
 - [ ] HTTPS autenticado, OAuth, roles, auditoría, límites, pruebas de seguridad y hosting durable.
 - [ ] Política de derechos, recolector, versionado y procesamiento.
-- [ ] Conectar Dot habilitado a MCP remoto y probar herramientas; configurar conector Claude habilitado y probar el acceso desde el Artifact. Depende de cuenta y espacio.
-- [ ] Verificar mismo ID aprobado en ambos clientes reales, guardar trazas y medir calidad y costos.
+- [x] Dot y MCP privado: propuesta y lectura; Claude conector y runtime real del Artifact: importación y escritura (reporte con controles del servidor). Depende de cuenta y espacio.
+- [x] Mismo ID sintético aprobado leído en ambos clientes; feedback del Artifact enviado como pendiente.
+- [ ] Aprobación humana del feedback y lectura de publicación 2 por Dot. Medir calidad y costos por separado.
 - [ ] Eventos MCP opcionales con suscripción autorizada, jobs, outbox e idempotencia; no implementados.
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
