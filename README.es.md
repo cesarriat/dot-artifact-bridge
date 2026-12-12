@@ -19,7 +19,7 @@
 | **REST** | Permite procesar datos masivamente sin necesitar un LLM para cada operación. |
 | **Bridge** | Conserva los datos, valida, coordina y controla los permisos. |
 | **Plugin o complemento** | Empaqueta las capacidades para que los usuarios puedan instalarlas fácilmente. |
-| **MCP Events** | Permite activar procesos del Dot cuando sucede un evento compatible (prototipo v0.6 aislado probado offline; entrega real pendiente). |
+| **MCP Events** | Permite activar procesos del Dot cuando sucede un evento compatible (piloto privado v0.6 en vivo verificado: webhook firmado y notificación autónoma). |
 
 ### Distribución pública — un backend, dos paquetes
 
@@ -29,7 +29,7 @@ flowchart LR
   A["Claude conector + skill / Artifact"] <-->|MCP + OAuth| B
   W["Worker determinista"] -->|Lotes REST| B
   B <-->|Revisión y auditoría| H["Revisor humano"]
-  B -.->|MCP Events previsto| D
+  B -.->|MCP Events piloto verificado| D
 ```
 
 | | OpenAI | Anthropic |
@@ -46,7 +46,7 @@ El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son 
 
 ## Último avance — v0.5 (11/12/2026)
 
-**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó inicialmente pendiente; el autor luego lo aprobó localmente. El Dot reportó la lectura y ChatGPT verificó independientemente mediante MCP list/get el mismo session_summary en publicación 2, con ID del paquete, verbo fallado y hash coincidentes. **El piloto MCP privado bidireccional está cerrado.** Todavía no se validaron eventos autónomos. **Siguiente: piloto HTTP v0.6 aislado**, con verificación firmada de callback, suscripción, reintentos persistentes y cancelación; seis pruebas offline aprobadas. [Guía de prueba privada](docs/EVENT-PILOT.md). Conservamos el circuito adaptativo ya probado con Sheets.
+**El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó inicialmente pendiente; el autor luego lo aprobó localmente. El Dot reportó la lectura y ChatGPT verificó independientemente mediante MCP list/get el mismo session_summary en publicación 2, con ID del paquete, verbo fallado y hash coincidentes. **El piloto MCP privado bidireccional está cerrado.** **Piloto autónomo v0.6: APROBADO.** En un experimento privado separado, se emitió un evento sintético local, OpenAI aceptó el webhook firmado en el primer intento y el Dot notificó el challenge exacto y el ID sin sondeo ni nuevo mensaje. El estado MCP y SHA-256 coincidieron independientemente. [Evidencia y limitaciones](docs/EVENT-PILOT.md). Conservamos el circuito adaptativo ya probado con Sheets.
 
 [Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -93,8 +93,8 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 | Claude chat → MCP HTTP autenticado → misma SQLite | ✅ Lectura en vivo reportada por autor; controles 401/404 |
 | Claude Artifact → MCP propio → feedback SQLite | ✅ Runtime reportado: seis llamadas HTTP, resumen sintético pendiente, hash esperado, sin aprobación |
 | Feedback aprobado del Artifact → Dot | ✅ Aprobación humana y lectura del Dot reportadas; MCP list/get independiente confirmó secuencia 2 y hash exacto |
-| MCP Events | 🧪 Implementación experimental privada; seis pruebas offline; callback y reacción del Dot en vivo pendientes |
-| Autonomía, OAuth/aislamiento productivo y publicación de complementos | ⏳ Pendiente |
+| MCP Events | ✅ Una suscripción real privada, webhook aceptado y notificación autónoma verificados; seis pruebas offline |
+| Automatización productiva de publicaciones, OAuth/aislamiento y distribución pública | ⏳ Pendiente |
 
 No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](docs/EVIDENCE.md). [Prueba local](#inicio-rápido).
 
@@ -331,7 +331,8 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [x] Mismo ID sintético aprobado leído en ambos clientes; feedback del Artifact enviado como pendiente.
 - [x] Aprobación humana del feedback y lectura de publicación 2 por Dot; ChatGPT confirmó el registro mediante MCP list/get independiente. Medir calidad y costos por separado.
 - [x] Prototipo sintético MCP Events aislado: suscripción, outbox, entrega firmada y reintentos; seis pruebas offline.
-- [ ] Verificar suscripción y notificación autónoma reales del Dot; luego conectar eventos con publicaciones aprobadas.
+- [x] Verificar suscripción y notificación autónoma reales del Dot (un evento sintético privado).
+- [ ] Conectar eventos con publicaciones aprobadas; quedan pendientes automatización productiva, cancelación/renovación real y distribución pública.
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
 Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.
