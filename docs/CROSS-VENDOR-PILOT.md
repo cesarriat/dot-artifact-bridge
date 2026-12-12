@@ -24,9 +24,20 @@ and no writes. The OpenAI tunnel continued operating. An independent ChatGPT
 MCP list call still showed the matching record as seq 1.
 CI for the HTTP implementation succeeded ([run 48895570106](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48895570106)).
 
-No event subscription, custom-MCP Claude **Artifact runtime** call, or automatic
-trigger has been verified for this backend yet. The earlier Sheets pilot is
-preserved. See [engineering log](ENGINEERING-LOG.md) and [distribution roadmap](DISTRIBUTION.md).
+## Dec 11 — Actual private Artifact runtime checkpoint
+
+The owner supplied a local Claude Code report comparing server state before and after opening the Artifact and clicking its feedback button. This is additional evidence, not a substitute for independent inspection of the owner's machine.
+
+| Check | Reported result |
+|---|---|
+| HTTP request count | 11 → 17 (six new calls: server_info, list, read, submit feedback, pending-read attempt, list) |
+| Other clients during test | Zero Claude chat calls; zero new OpenAI tunnel calls during the window |
+| SQLite record | Synthetic session_summary, ID prefix 613faa84, exact expected hash from a separate copy |
+| Payload | Fixed fictional feedback, pack ID matching publication 1, 0/1 correct, follow up missed |
+| Review gate | Pending; no reviewer or publication sequence; one approved publication only |
+| Integrity | integrity_check OK |
+
+A direct ChatGPT MCP list call subsequently still showed only publication 1. The pending record itself remains inaccessible through that list by design. The next step is explicit local human review of the specific feedback, followed by Dot reading publication 2 and independent readback. Do not claim the full return loop until that occurs. No event subscription or automatic trigger has been verified. The earlier Sheets pilot is preserved. See [engineering log](ENGINEERING-LOG.md) and [distribution roadmap](DISTRIBUTION.md).
 
 ## Consumer-only MCP over HTTPS
 
@@ -79,8 +90,7 @@ It is scoped to this short-lived synthetic demo and is NOT production OAuth.
    test, revoke/delete its temporary token and disconnect the test connector.
    The private OpenAI tunnel can remain running.
 
-The external tunnel and Claude chat readback have now been reported successful;
-the actual Artifact runtime capability and feedback round trip remain unverified.
+The external tunnel, Claude chat readback, and actual private Artifact runtime import and pending feedback have now been reported successful with server-side evidence. The return loop still requires human approval and Dot readback.
 If Claude cannot use the custom connector inside an Artifact,
 record the boundary explicitly and retain the verified Sheets alternative.
 
