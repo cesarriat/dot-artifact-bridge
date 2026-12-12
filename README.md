@@ -19,7 +19,7 @@
 | **REST** | Processes bulk data without requiring an LLM for every operation. |
 | **Bridge** | Stores data, validates, coordinates and controls permissions. |
 | **Plugin / extension** | Packages capabilities for easy installation by users. |
-| **MCP Events** | Enables Dot workflows to react to compatible events (implementation and live delivery planned). |
+| **MCP Events** | Enables Dot workflows to react to compatible events (isolated v0.6 prototype tested offline; live delivery pending). |
 
 ### Public distribution — one backend, two packages
 
@@ -46,7 +46,7 @@ The pilot's private tunnel and temporary bearer-authenticated HTTPS adapter are 
 
 ## Latest development checkpoint — v0.5 (Dec 11, 2026)
 
-**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. The owner subsequently approved that feedback locally; Dot reported readback and an independent ChatGPT MCP list/get check returned the same session_summary at publication_seq 2, with matching parent ID, missed verb and content hash. **The private bidirectional MCP pilot is closed.** Autonomous event delivery has not yet been validated. The previously verified adaptive Sheets loop remains supported.
+**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. The owner subsequently approved that feedback locally; Dot reported readback and an independent ChatGPT MCP list/get check returned the same session_summary at publication_seq 2, with matching parent ID, missed verb and content hash. **The private bidirectional MCP pilot is closed.** Autonomous event delivery has not yet been validated. **Next: the separate v0.6 HTTP event pilot** implements signed callback verification, subscription, durable retry and cancellation, with six offline tests. [Run the private experiment](docs/EVENT-PILOT.md). The previously verified adaptive Sheets loop remains supported.
 
 [Engineering log](docs/ENGINEERING-LOG.md) · [Cross-vendor pilot](docs/CROSS-VENDOR-PILOT.md) · [Public distribution roadmap](docs/DISTRIBUTION.md) · [Onboarding skill draft](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -93,7 +93,8 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Claude chat → authenticated HTTP MCP → same SQLite | ✅ Owner-reported live readback, matching record; access tests 401/404 |
 | Claude Artifact → custom MCP → SQLite feedback | ✅ Owner-reported runtime: six HTTP calls; pending synthetic summary, exact expected hash, no approval |
 | Approved Artifact feedback → Dot | ✅ Human review reported; Dot readback reported; independent MCP list/get confirmed seq 2 and exact feedback hash |
-| MCP Events, unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
+| MCP Events | 🧪 Private experimental implementation; six offline tests pass; real Dot callback and reaction pending |
+| Unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
 
 No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
 
@@ -329,7 +330,8 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 - [x] Private Dot MCP submission and readback; Claude custom connector and actual Artifact runtime import/write (runtime reported with server evidence). Account/workspace support varies.
 - [x] Same approved synthetic ID read in both clients; Artifact feedback submitted as pending.
 - [x] Human approves synthetic feedback; Dot reads publication 2; independent ChatGPT MCP list/get confirms the record. Cost and learning quality are separate future measurements.
-- [ ] Optional MCP Events subscription for authorized Dots; job IDs, outbox, idempotent delivery. No live events claimed.
+- [x] Isolated synthetic MCP Events prototype: subscription, outbox, signed delivery, retries; six offline tests.
+- [ ] Verify actual Dot subscription and autonomous notification, then tie events to approved real publications.
 - [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
 
 Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.
