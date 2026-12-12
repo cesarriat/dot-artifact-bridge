@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge · Revisión</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#183633;font:16px/1.5 system-ui}main{max-width:960px;margin:auto;padding:30px 5%}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cad9d4;padding-bottom:18px}
+strong{font-size:21px;letter-spacing:-.6px}small{color:#436862}h1{font-size:clamp(29px,5vw,44px);letter-spacing:-1.6px;margin:30px 0 6px}
+section,article{border:1px solid #d7e1de;border-radius:16px;background:white;padding:22px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:600}input,button{font:inherit;padding:11px 15px;border:1px solid #b5cbc6;border-radius:9px}
+input{width:100%;margin:6px 0 16px}button{cursor:pointer;background:#086457;color:white;font-weight:600}button:disabled{opacity:.5}
+.secondary{color:#254841;background:white}pre{background:#f5f7f7;padding:16px;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}
+article{overflow-wrap:anywhere}#status{font-weight:600}h2{margin:0;font-size:20px}
+</style>
+<main><header><strong>● Bridge</strong><small>v0.8 α · Revisión privada</small></header>
+<h1>Revisar propuestas</h1>
+<p>Leé el contenido y la procedencia antes de decidir. Cada decisión queda registrada.</p>
+<section id="login">
+<label>Organización<input id="tenant" autocomplete="off" placeholder="demo"></label>
+<label>Proyecto<input id="project" value="english-journey"></label>
+<label>Token temporal de revisión<input id="token" type="password" autocomplete="off"></label>
+<p><small>Solo para el entorno de pruebas. Nunca ingreses claves de OpenAI ni credenciales de administración.</small></p>
+<button id="connect">Abrir bandeja</button></section>
+<nav id="toolbar" style="display:none"><strong id="workspace"></strong><button class="secondary" id="refresh">Actualizar</button><button class="secondary" id="exit">Salir</button></nav>
+<p role="status" id="status"></p><div id="queue"></div></main>
+<script src="/review.js"></script></html>
