@@ -78,3 +78,9 @@ Synthetic record: `a676eb3d81c3893f6402a8538254c4bb6a33b683b503b2efe469d9727aa4d
 
 - The maintainer's actual WebP screenshot of the autonomous notification is now preserved in Git: [live screenshot](../assets/evidence/dot-mcp-event-live-2026-12-11.webp). It contains the spent synthetic challenge and event ID and task activity, not credentials or private endpoints. SHA-256 of the original image: `bf9488ab28b5dbce5a52a18082ff0950cb525d6d88f19731cca7244686043f04`.
 - Updated the distribution roadmap to mark the event-transport milestone complete; approval-triggered delivery and public onboarding remain distinct work. Do not repeat completed transport tests.
+
+## 2026-12-12 — v0.7 alpha / Integración local
+
+The operator reported shutdown of both temporary services, removal of temporary consumer access and retention of private evidence. No tunnels were restarted. See [the new guide](PUBLICATION-PILOT.md) for the callback verification history and portable Windows commands.
+
+The synthetic reviewer now writes an approved summary and queues its metadata atomically. A forced outbox error rolled back approval. Rejection, project filtering, cancellation, duplicate review, restart and stable retry identity passed locally with an injected receiver. Python 3.12 ran 38 unittest cases plus three standalone test functions with temporary directories. Node passed eight hash vectors, nine adapter checks and the mock Sheet workflow. Live combined delivery and public deployment remain open.

@@ -1,6 +1,8 @@
 # Dot Artifact Bridge
 
-**Framework open source e independiente del proveedor para interoperar entre agentes de investigación y aplicaciones de IA. REST para lotes y MCP para herramientas de agentes.**
+**El Dot ya recibió un aviso autónomo.** La nueva versión conecta la aprobación de un resumen con ese aviso. Pruebas locales aprobadas con receptor simulado. Falta verificar la entrega integrada en vivo.
+
+[Probar v0.7 en Windows](docs/PUBLICATION-PILOT.md#español) · [Ver captura real v0.6](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Pendientes](docs/DISTRIBUTION.md#next-milestones)
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.md)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-green)](LICENSE)
@@ -44,7 +46,7 @@ flowchart LR
 
 El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son un despliegue productivo ni una publicación en directorios oficiales. El servicio público requiere HTTPS estable, OAuth, aislamiento por proyecto, revisión/auditoría, almacenamiento durable y evaluación del editor. No construir dos backends distintos. [Roadmap de distribución](docs/DISTRIBUTION.md) · [Publicación OpenAI](https://developers.openai.com/plugins/deploy/submission) · [Portal de Claude](https://claude.ai/directory/manage) · [Documentación del directorio de Claude](https://claude.com/docs/directory/publish).
 
-## Último avance — v0.6 (11/12/2026)
+## Piloto en vivo — v0.6 (11/12/2026)
 
 **El registro sintético ya circula por nuestro propio backend MCP, sin Google Sheets.** Se verificó Dot → túnel privado de OpenAI → SQLite → aprobación humana → lectura del Dot. Un conector HTTP autenticado permitió leer la misma publicación en Claude chat (resultado reportado por el autor, con controles locales). El autor luego reportó seis llamadas MCP originadas en el runtime de un Artifact privado, respaldadas por los contadores del servidor y un hash de feedback sintético coincidente. El feedback quedó inicialmente pendiente; el autor luego lo aprobó localmente. El Dot reportó la lectura y ChatGPT verificó independientemente mediante MCP list/get el mismo session_summary en publicación 2, con ID del paquete, verbo fallado y hash coincidentes. **El piloto MCP privado bidireccional está cerrado.** **Piloto autónomo v0.6: APROBADO.** En un experimento privado separado, se emitió un evento sintético local, OpenAI aceptó el webhook firmado en el primer intento y el Dot notificó el challenge exacto y el ID sin sondeo ni nuevo mensaje. El estado MCP y SHA-256 coincidieron independientemente. [Evidencia y limitaciones](docs/EVENT-PILOT.md). Conservamos el circuito adaptativo ya probado con Sheets.
 
@@ -52,7 +54,7 @@ El túnel privado y el adaptador temporal HTTPS con token del piloto **no** son 
 
 *Captura real aportada por el autor, 11/12/2026 (Argentina). El desafío sintético ya utilizado y el ID coinciden con el SHA-256 y el recibo MCP verificados independientemente. No muestra credenciales ni endpoints privados.*
 
-**Integración pendiente, sin repetir pruebas:** v0.5 demostró el intercambio real entre proveedores y v0.6 la notificación autónoma del Dot mediante un evento sintético emitido manualmente. Todavía no está desplegado ni verificado un flujo único que emita el evento al aprobar una publicación. La instalación pública es otro hito de producto.
+[Integración v0.7 implementada en el piloto local. Validación en vivo pendiente.](docs/PUBLICATION-PILOT.md)
 
 [Bitácora de ingeniería](docs/ENGINEERING-LOG.md) · [Piloto entre proveedores](docs/CROSS-VENDOR-PILOT.md) · [Roadmap de distribución pública](docs/DISTRIBUTION.md) · [Skill de instalación (borrador)](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -84,7 +86,7 @@ El kit usa permisos restringidos y una aprobación humana explícita; no presume
 
 ![Flujo de datos animado: Dot, Bridge y Artifact](assets/bridge-flow-es.gif)
 
-**v0.4 paquete · protocolo v0.3 · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](docs/SPEC.md#español) · [QA y evidencia en vivo](docs/EVIDENCE.md).
+**Kit v0.4 · protocolo v0.3 · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](docs/SPEC.md#español) · [QA y evidencia en vivo](docs/EVIDENCE.md).
 
 | Capacidad | Estado |
 |---|---|
@@ -338,7 +340,7 @@ Para un Artifact compartido, cada visitante normalmente autoriza sus propias con
 - [x] Aprobación humana del feedback y lectura de publicación 2 por Dot; ChatGPT confirmó el registro mediante MCP list/get independiente. Medir calidad y costos por separado.
 - [x] Prototipo sintético MCP Events aislado: suscripción, outbox, entrega firmada y reintentos; seis pruebas offline.
 - [x] Verificar suscripción y notificación autónoma reales del Dot (un evento sintético privado).
-- [ ] Conectar eventos con publicaciones aprobadas; quedan pendientes automatización productiva, cancelación/renovación real y distribución pública.
+- [ ] Validar en vivo la integración local v0.7 y la renovación y cancelación reales.
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
 Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.

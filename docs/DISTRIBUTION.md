@@ -50,7 +50,7 @@ A single landing link can guide both installations, but it cannot silently insta
 | Private synthetic MCP | Dot submission/read; Claude chat read from shared DB | Observed/reported; see engineering log |
 | Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Closed: owner-reported runtime and human approval; Dot readback reported and ChatGPT independently confirmed the matching seq 2 record via MCP list/get |
 | Private event transport | Real subscription, signed webhook accepted on first attempt and autonomous Dot notification | **Passed** — [live evidence](EVENT-PILOT.md) | 
-| Publication-trigger integration | A newly approved summary atomically creates a durable event; authorized Dot receives it without manual emission | Pending — no repeat of the v0.5/v0.6 transport tests |
+| Publication-trigger integration | A newly approved summary atomically creates a durable event; authorized Dot receives it without manual emission | Local synthetic integration tested with a simulated receiver. Live verification pending |
 | Stable service | Container, TLS, OAuth, scoped tools/project membership, separated reviewer permissions, per-tenant DB isolation, pagination/limits, quotas, logging without secrets, backups/deletion and security tests | Pending |
 | Usable setup | One landing page, two install/connect flows, explicit consent, self-test and clear approval queue | Designed |
 | Publisher review | Stable public endpoint, metadata, privacy policy/support, compliant manifests and platform review | Pending |
@@ -67,13 +67,13 @@ Production safety: choose OAuth principals/roles on the server; never trust a cl
 
 Describe the project as an independent open-source interoperability framework. Do not use the logo or product names to imply endorsement. The public source, decision log, evidence, reproducible tests and eventual installation links are distinct from production deployment. Give both providers honest capability boundaries. Support: https://cesarriat.com.
 
-## Next session — December 12 (Argentina)
+## Next milestones
 
-- [x] Private bidirectional MCP synthetic loop closed: no need to repeat it.
-- [ ] End the temporary Claude HTTPS forwarding and revoke its demo credential; preserve the SQLite database and code. Keep the OpenAI tunnel only if needed for a separate authorized test.
-- [x] Isolated MCP Events pilot: real subscription, signed webhook accepted and autonomous Dot reaction observed. [Live evidence and screenshot](EVENT-PILOT.md). No repeat needed.
-- [ ] Connect the existing publication workflow to an outbox in the same transaction, use scoped subscriptions and emit only approved summary metadata, not raw payloads. Test this new integration locally, then validate a single publication-triggered notification end to end. This is not another isolated event test.
-- [ ] Design production HTTPS + OAuth architecture, tenant/project isolation, minimum scopes, durable data, review/audit, secrets and cost limits. No paid resources or public service without owner authorization.
-- [ ] Prepare platform-specific install packages and one onboarding landing page. Submit to directories only after review and a stable authenticated service.
-
-The completed Sheets and private MCP checkpoints are historical evidence, not tasks to redo. Future regression tests may use separate synthetic IDs only when they serve a new acceptance criterion.
+- [x] Private MCP round trip, autonomous Dot notification and original screenshot archived.
+- [x] Local test services stopped and temporary consumer access removed, according to the operator. Evidence retained privately.
+- [x] [v0.7 synthetic integration](PUBLICATION-PILOT.md) with atomic review, scoped metadata, retry and rollback tests.
+- [ ] Before reconnecting, verify least-privilege tunnel credentials. Keep secrets out of Git.
+- [ ] Verify Windows and Ubuntu CI, then validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
+- [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
+- [ ] Stable HTTPS, managed OAuth, project isolation, reviewer UI, audit, cost limits and managed storage.
+- [ ] Ship two install packages and one onboarding page. Obtain publisher reviews before advertising directory availability.

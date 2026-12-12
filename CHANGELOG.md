@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0a1 — development
+
+Private synthetic approval-triggered outbox, read-only event lookup and local review CLI. Explicit SQLite close and UTF-8 test reads, Windows launcher and cross-platform CI configuration. [Guide](docs/PUBLICATION-PILOT.md). Live integration pending.
+
+## v0.6 — private experiment
+
+Verified one real autonomous Dot notification from a manually emitted synthetic event. [Evidence](docs/EVENT-PILOT.md).
+
+## v0.5 — private experiment
+
+Bidirectional synthetic MCP exchange with human review and independent readback. [Log](docs/ENGINEERING-LOG.md).
+
 ## v0.4.0 — release candidate
 
 Portable bootstrap and downloadable skill, private Sheets Apps Script review adapter, optional missed_verbs feedback and cross-language hash vectors. Single installable package; schema v0.3 and REST /v3 retained. Atomic candidate batches, pending reads and approved-record lookup, offline demo, CI, Docker (localhost only), no-code connector quickstart. Retains both long-form READMEs and animation assets. No remote endpoint, new vendor pilot, authenticated roles or background scheduling claimed.
