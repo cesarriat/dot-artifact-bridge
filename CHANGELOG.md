@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0a1 — development
+
+[Private REST workspaces](docs/WORKSPACES.md), scoped JWT validation, PostgreSQL row policies, independent review panel, audit and transactionally queued summary events. Separate container and CI job. No hosted service or directory release.
+
 ## 0.7.0a1 — development
 
 Private synthetic approval-triggered outbox, read-only event lookup and local review CLI. Explicit SQLite close and UTF-8 test reads, Windows launcher and cross-platform CI configuration. [Guide](docs/PUBLICATION-PILOT.md). Live integration pending.

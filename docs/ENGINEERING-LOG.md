@@ -86,3 +86,9 @@ The operator reported shutdown of both temporary services, removal of temporary 
 The synthetic reviewer now writes an approved summary and queues its metadata atomically. A forced outbox error rolled back approval. Rejection, project filtering, cancellation, duplicate review, restart and stable retry identity passed locally with an injected receiver. Python 3.12 ran 38 unittest cases plus three standalone test functions with temporary directories. Node passed eight hash vectors, nine adapter checks and the mock Sheet workflow. Live combined delivery and public deployment remain open.
 
 [GitHub Actions run 48970080183](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970080183) on code commit 2646f3d passed on Windows and Ubuntu. Each runner reported 41 tests and 5 subtests passed, 2 warnings, and all Node checks passed. Windows also executed the launcher status action against a fresh empty test database. Other batch actions and real delivery are outside this CI result.
+
+## 2026-12-12 — v0.8 alpha / Espacios de trabajo
+
+[CI for 9cd52bc](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970870728) passed. The Windows and Ubuntu jobs run the existing suite. Six additional tests run in the dedicated PostgreSQL 16 job using generated RSA credentials and a disposable database. They cover token rejection, authorization, tenant isolation for identical record IDs, concurrent review, revocation, rejection and transactional rollback. The intentional outbox permission error verifies that a failed event insert leaves the proposal pending without a gap in publication order. Chrome exercised the review panel at 390 and 1150 pixels with requests routed to the ASGI test client. The dedicated Docker image built successfully.
+
+No live identity provider, public endpoint, marketplace submission or PostgreSQL webhook delivery was exercised. No pilot was restarted. See [operator instructions and limitations](WORKSPACES.md).

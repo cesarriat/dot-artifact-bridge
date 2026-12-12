@@ -1,5 +1,9 @@
 # Dot Artifact Bridge
 
+**v0.8 alfa · [Espacios privados y bandeja de revisión](docs/WORKSPACES.md)**
+
+PostgreSQL separa las propuestas, decisiones y publicaciones de cada organización y proyecto. El panel permite aprobar o rechazar cada propuesta con una cuenta distinta de quien la envió. Para probarlo se necesita un emisor de tokens de prueba. El inicio de sesión guiado y el envío de eventos desde PostgreSQL siguen pendientes.
+
 **El Dot ya recibió un aviso autónomo.** La nueva versión conecta la aprobación de un resumen con ese aviso. Pruebas locales aprobadas con receptor simulado. Falta verificar la entrega integrada en vivo.
 
 [Probar v0.7 en Windows](docs/PUBLICATION-PILOT.md#español) · [Ver captura real v0.6](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Pendientes](docs/DISTRIBUTION.md#next-milestones)

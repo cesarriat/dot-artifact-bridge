@@ -76,7 +76,8 @@ Describe the project as an independent open-source interoperability framework. D
 - [x] [Windows and Ubuntu CI](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970080183) passed, including the Windows status command.
 - [ ] Validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
-- [ ] Stable HTTPS, managed OAuth, project isolation, reviewer UI, audit, cost limits and managed storage.
+- [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
+- [ ] Stable HTTPS, interactive OAuth, scoped MCP and PostgreSQL event delivery, cost limits and managed storage.
 - [ ] Ship two install packages and one onboarding page. Obtain publisher reviews before advertising directory availability.
 
 ## Hosted design proposal / Diseño de despliegue
