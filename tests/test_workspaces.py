@@ -201,3 +201,48 @@ class WorkspaceTests(unittest.TestCase):
         with psycopg.connect(ADMIN) as db:
             db.execute("DELETE FROM bridge8.members WHERE actor='producer' AND permission='read'")
             self.assertEqual(db.execute("SELECT count(*) FROM bridge8.subscriptions").fetchone()[0],0)
+
+    @unittest.skipUnless(os.getenv("BRIDGE_TEST_CHROME"),"requires Chrome")
+    def test_pkce_browser(self):
+        from playwright.sync_api import sync_playwright
+        from urllib.parse import urlsplit,parse_qs
+        import httpx,hashlib,base64
+        conf = {"PANEL_ORIGIN":"https://panel.example","AUTHORIZE_URL":ISS+"/authorize","TOKEN_URL":ISS+"/token"}
+        sent = []
+        def exchange(req):
+            p = parse_qs(req.content.decode())
+            self.assertEqual(p["code"],["single-use"])
+            self.assertEqual(base64.urlsafe_b64encode(hashlib.sha256(p["code_verifier"][0].encode()).digest()).decode().rstrip("="),sent[0])
+            sent.append("exchanged")
+            return httpx.Response(200,json={"access_token":self.human["Authorization"][7:]})
+        api = TestClient(
+            create_app(DSN,ISS,"bridge",self.key.public_key(),"panel",login_settings=conf,login_transport=httpx.MockTransport(exchange)))
+        self.assertEqual(api.post("/login/exchange",json={}).status_code,403)
+        self.add()
+        def route(r):
+            req = r.request
+            url = urlsplit(req.url)
+            if url.hostname=="issuer.example":
+                q = parse_qs(url.query)
+                self.assertEqual(q["code_challenge_method"],["S256"])
+                sent.append(q["code_challenge"][0])
+                r.fulfill(status=302,headers={"location":conf["PANEL_ORIGIN"]+"/?code=single-use&state="+q["state"][0]})
+                return
+            response = api.request(req.method,url.path,headers=req.headers,content=req.post_data_buffer)
+            r.fulfill(status=response.status_code,headers=dict(response.headers),body=response.content)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.environ["BRIDGE_TEST_CHROME"])
+            page = browser.new_page()
+            page.set_default_timeout(7000)
+            page.route("**/*",route)
+            page.goto(conf["PANEL_ORIGIN"]+"/?code=bad&state=wrong")
+            page.wait_for_function("document.querySelector('#status').textContent.includes('No se pudo')")
+            self.assertEqual(sent,[])
+            page.reload()
+            page.fill("#tenant","red")
+            page.get_by_text("Iniciar sesión",exact=True).click()
+            page.wait_for_selector("article")
+            self.assertEqual(sent[1:],["exchanged"])
+            self.assertEqual(page.url,conf["PANEL_ORIGIN"]+"/")
+            self.assertEqual(page.evaluate("sessionStorage.length+localStorage.length"),0)
+            browser.close()

@@ -59,15 +59,57 @@ async function load(s, action = "") {
     status.textContent = "No se pudo confirmar el estado. Revisá los permisos y volvé a consultar antes de repetir una decisión.";
   } finally {s.busy = false;}
 }
-el("connect").onclick = () => {
+function openQueue(parts,token) {
+  session = {url:"/v8/"+parts.join("/"),token,label:parts.join(" / ")};
+  el("token").value = "";
+  load(session);
+}
+let config;
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
+const random = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+async function start() {
+  const query = new URLSearchParams(location.search);
+  if (location.search) history.replaceState(null,"","/");
+  config = await (await fetch("/login/config",{redirect:"error"})).json();
+  if (config.enabled) {
+    if (location.origin !== config.origin) throw Error();
+    el("tokenLabel").hidden = true;
+    el("tokenLabel").style.display = "none";
+    el("connect").textContent = "Iniciar sesión";
+    el("help").textContent = "Autorizá la revisión con tu proveedor de identidad.";
+    if (query.has("code") || query.has("error")) {
+      const pending = JSON.parse(sessionStorage.getItem("reviewPKCE"));
+      sessionStorage.removeItem("reviewPKCE");
+      if (!pending || pending.state !== query.get("state") || query.has("error") ||
+          Date.now()-pending.at > 300000 || pending.issuer !== config.issuer ||
+          (query.has("iss") && query.get("iss") !== config.issuer)) throw Error();
+      const result = await fetch("/login/exchange",{method:"POST",redirect:"error",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({code:query.get("code"),verifier:pending.verifier})});
+      if (!result.ok) throw Error();
+      openQueue(pending.parts,(await result.json()).access_token);
+    }
+  }
+  el("connect").disabled = false;
+}
+start().catch(() => {
+  el("status").textContent = "No se pudo iniciar sesión. Recargá la página para volver a intentar.";
+});
+el("connect").onclick = async () => {
   const parts = ["tenant","project"].map(id => el(id).value.trim());
-  if (!parts.every(x => /^[a-z][a-z0-9-]{0,79}$/.test(x)) || !el("token").value.trim()) {
+  if (!parts.every(x => /^[a-z][a-z0-9-]{0,79}$/.test(x)) || (!config.enabled && !el("token").value.trim())) {
     el("status").textContent = "Revisá la organización, el proyecto y el token.";
     return;
   }
-  session = {url:"/v8/"+parts.join("/"),token:el("token").value.trim(),label:parts.join(" / ")};
-  el("token").value = "";
-  load(session);
+  if (!config.enabled) return openQueue(parts,el("token").value.trim());
+  const state = random(), verifier = random();
+  const challenge = b64(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier))));
+  sessionStorage.setItem("reviewPKCE", JSON.stringify({state,verifier,parts,issuer:config.issuer,at:Date.now()}));
+  const url = new URL(config.authorize);
+  url.search = new URLSearchParams({response_type:"code",client_id:config.client,
+    redirect_uri:config.origin+"/",resource:config.resource,scope:"bridge:review",
+    state,code_challenge:challenge,code_challenge_method:"S256"});
+  location.assign(url);
 };
 el("refresh").onclick = () => load(session);
 el("exit").onclick = exit;

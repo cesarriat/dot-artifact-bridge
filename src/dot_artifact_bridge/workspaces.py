@@ -1,4 +1,4 @@
-"""v0.8 alpha REST resource server. Use only with a dedicated issuer and isolated DB."""
+"""v0.9 alpha REST resource server. Use only with a dedicated issuer and isolated DB."""
 import os
 import re
 from pathlib import Path
@@ -14,7 +14,7 @@ from .events import feedback_event
 from .protocol import parse_jsonl, validate, MAX_BYTES
 
 
-def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher=None):
+def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher=None, login_settings=None, login_transport=None):
     if not issuer.startswith("https://") or not all((dsn, audience, public_key, reviewer_client)):
         raise ValueError("Missing resource server settings")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -24,6 +24,7 @@ def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher
     async def headers(request, call_next):
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
+        response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Content-Security-Policy"] = (
             "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; "
@@ -164,6 +165,8 @@ def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher
         from fastapi.responses import Response
         return Response(Path(__file__).with_name("review.js").read_bytes(),media_type="application/javascript")
 
+    from . import login
+    login.install(app,login_settings,reviewer_client,audience,issuer,login_transport)
     from .workspace_mcp import install
     install(app,prefix,access,insert,published,dispatcher)
     return app
@@ -171,6 +174,7 @@ def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher
 
 def factory():
     from .dispatch import Dispatcher
+    from .login import config
     worker = Dispatcher.configured(os.environ["BRIDGE_DSN"]) if os.getenv("BRIDGE_EVENT_KEY") else None
     return create_app(os.environ["BRIDGE_DSN"],os.environ["BRIDGE_ISSUER"],os.environ["BRIDGE_AUDIENCE"],
-                      Path(os.environ["BRIDGE_PUBLIC_KEY"]).read_bytes(),os.environ["BRIDGE_REVIEW_CLIENT"], dispatcher=worker)
+                      Path(os.environ["BRIDGE_PUBLIC_KEY"]).read_bytes(),os.environ["BRIDGE_REVIEW_CLIENT"], dispatcher=worker, login_settings=config())

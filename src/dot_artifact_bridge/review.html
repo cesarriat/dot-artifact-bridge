@@ -11,15 +11,15 @@ input{width:100%;margin:6px 0 16px}button{cursor:pointer;background:#086457;colo
 .secondary{color:#254841;background:white}pre{background:#f5f7f7;padding:16px;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}
 article{overflow-wrap:anywhere}#status{font-weight:600}h2{margin:0;font-size:20px}
 </style>
-<main><header><strong>● Bridge</strong><small>v0.8 α · Revisión privada</small></header>
+<main><header><strong>● Bridge</strong><small>v0.9 α · Revisión privada</small></header>
 <h1>Revisar propuestas</h1>
 <p>Leé el contenido y la procedencia antes de decidir. Cada decisión queda registrada.</p>
 <section id="login">
 <label>Organización<input id="tenant" autocomplete="off" placeholder="demo"></label>
 <label>Proyecto<input id="project" value="english-journey"></label>
-<label>Token temporal de revisión<input id="token" type="password" autocomplete="off"></label>
-<p><small>Solo para el entorno de pruebas. Nunca ingreses claves de OpenAI ni credenciales de administración.</small></p>
-<button id="connect">Abrir bandeja</button></section>
+<label id="tokenLabel">Token temporal de revisión<input id="token" type="password" autocomplete="off"></label>
+<p id="help"><small>Solo para el entorno de pruebas. Nunca ingreses claves de OpenAI ni credenciales de administración.</small></p>
+<button disabled id="connect">Abrir bandeja</button></section>
 <nav id="toolbar" style="display:none"><strong id="workspace"></strong><button class="secondary" id="refresh">Actualizar</button><button class="secondary" id="exit">Salir</button></nav>
 <p role="status" id="status"></p><div id="queue"></div></main>
 <script src="/review.js"></script></html>
