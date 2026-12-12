@@ -46,3 +46,10 @@ Synthetic record: `a676eb3d81c3893f6402a8538254c4bb6a33b683b503b2efe469d9727aa4d
 - [Cross-vendor setup and acceptance](CROSS-VENDOR-PILOT.md); [earlier evidence](EVIDENCE.md).
 - Every subsequent update should record date, hypothesis, change, affected commit, verification path, failures and unresolved limitations. Never publish secrets, private endpoints or raw user data.
 - Git pushes update version-controlled source; CI tests it. Deployment changes a running service. The local pilot was deployed to the owner's machine by Claude Code. Public hosting and marketplace listings are not deployed by these Git commits.
+
+## 2026-12-11 — v0.6 event delivery experiment (offline)
+
+- Hypothesis: a real event notification can remove repeated manual polling, without changing the proven bidirectional MCP or adaptive Sheets pilots.
+- Change: independent loopback HTTP MCP pilot and SQLite subscription/outbox, signed challenge verification, retry and unsubscribe. No remote emit/approval, no existing database access. Exact callback host allowlist, public IP validation and TLS pinning. Local operator emits only an unpredictable synthetic challenge after a subscription.
+- Evidence: 6/6 isolated unittest cases passed; HTTP requests exercised with Starlette TestClient; callback transport injected locally. No real OpenAI callback received or Dot event observed. No cloud or inference API deployed.
+- Next: run behind owner-scoped private HTTP tunnel, rescan plugin, register subscription, emit once, confirm matching notification without prompting, unsubscribe. If private tunnel cannot forward events, record the blocker. See [event pilot](EVENT-PILOT.md). Public OAuth service and directory distribution remain future work.
