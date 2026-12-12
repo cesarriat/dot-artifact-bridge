@@ -1,6 +1,6 @@
 # v0.6 — private event-delivery experiment
 
-**Status: six offline tests pass. Real OpenAI subscription, delivery and autonomous Dot reaction are NOT verified yet.** The closed v0.5 two-way MCP pilot and v0.4 adaptive Sheets pilot stay intact. This deliberately isolated event experiment proves transport before wiring events to approved publications.
+**Status: PASS — six offline tests and one real private OpenAI Dot subscription, signed webhook delivery and autonomous reaction (11 December 2026 ART / 12 December UTC).** The closed v0.5 two-way MCP pilot and v0.4 adaptive Sheets pilot stay intact. This deliberately isolated event experiment proves transport before wiring events to approved publications.
 
 ## What changes
 
@@ -12,7 +12,7 @@ flowchart LR
   O[Local operator] -->|synthetic challenge| Q[SQLite outbox]
   M --> Q
   Q -->|signed webhook| R[OpenAI callback]
-  R -->|expected: event-triggered reaction| D
+  R -->|observed: event-triggered reaction| D
 ```
 
 ## Install and test privately
@@ -32,11 +32,29 @@ flowchart LR
    Expect an accepted delivery with the event ID. Do not prompt the Dot again; wait for its autonomous response. Record the event ID, exact challenge, timestamp, receipt and matching Dot reaction, not callback URLs, keys or private workspace/tunnel IDs.
 5. Ask the Dot to stop monitoring; verify unsubscribe and zero active subscriptions. Stop isolated processes and delete only the synthetic event directory after retaining sanitized evidence; restore the old tunnel configuration if it was changed.
 
+## Live evidence
+
+| Check | Result |
+|---|---|
+| Plugin discovery after Refresh tools | `bridge.pilot.ready` visible |
+| Subscription | 1 active, independently read via MCP before emission |
+| Emission | 22:19:57 ART, one newly generated local synthetic challenge (owner report) |
+| Callback | Accepted on attempt 1, 2xx per server logic; exact status not recorded |
+| Dot reaction | Owner screenshot: unsolicited notification at 22:20 ART, no polling |
+| Independent receipt | `server_info` returned 1 event, matching ID, `accepted=true`, `attempts=1` |
+| Integrity | SHA-256 of the screenshot's exact UTF-8 challenge matches `event_id` |
+
+Spent synthetic challenge: `BRIDGE-EVENT-3b249ca426894fa681607002`
+
+Event ID: `evt_52ddcb74d5e4d5933cfd9a3eee271027b76229a6490f9b8a5444402448cc09d2`
+
+See the [engineering log](ENGINEERING-LOG.md) for provenance and limitations. Real unsubscribe/renewal and automated approved-publication emission have not yet been tested. This is not a production delivery-rate benchmark.
+
 ## Test gates
 
 - Discovery, idempotent subscribe, signed challenge/response verification, expiry, unsubscribe, persistent retry with stable ID, invalid destination rejection, HTTP route and notification: tested offline.
-- Official OpenAI plugin rescan, real callback verification, actual webhook 2xx, autonomous response, unsubscribe: pending actual owner account.
-- HTTP support is documented; whether MCP Events are forwarded by this exact private tunnel and enabled for this user's Dot is an empirical question.
+- Official OpenAI plugin rescan, real subscription/callback verification, actual webhook 2xx, and autonomous Dot response: **passed in the private owner pilot**. Real unsubscribe/renewal: pending.
+- HTTP event discovery and subscribe requests were forwarded by the private tunnel; the callback was sent separately outbound via HTTPS. The Dot reacted autonomously in this account; availability for other accounts remains unverified.
 - If a transport, plan or permission error blocks the subscription, record the exact sanitized error and stop. Do not substitute a scheduled poll, another echo, or a simulated callback for real evidence.
 - Local-only, single authenticated workspace at the tunnel perimeter, no per-user auth in this separate experiment. The local listener is not production-authenticated. Keep owner-only machine and scoped workspace, never route through a public tunnel. No remote emitter, no approval tool, no connection to prior databases.
 - Bounded expiration (1 h), max 5 subscriptions/100 events and 5 attempts. At-least-once, not exactly-once. Refresh is reverified; in-flight sends can race with cancellation. No replay cursor. No batching. Stateless MCP 2025 HTTP experimental subset; no MCP 2.0 server/discover support. Not a production server.
