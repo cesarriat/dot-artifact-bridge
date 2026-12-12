@@ -92,3 +92,9 @@ The synthetic reviewer now writes an approved summary and queues its metadata at
 [CI for 9cd52bc](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970870728) passed. The Windows and Ubuntu jobs run the existing suite. Six additional tests run in the dedicated PostgreSQL 16 job using generated RSA credentials and a disposable database. They cover token rejection, authorization, tenant isolation for identical record IDs, concurrent review, revocation, rejection and transactional rollback. The intentional outbox permission error verifies that a failed event insert leaves the proposal pending without a gap in publication order. Chrome exercised the review panel at 390 and 1150 pixels with requests routed to the ASGI test client. The dedicated Docker image built successfully.
 
 No live identity provider, public endpoint, marketplace submission or PostgreSQL webhook delivery was exercised. No pilot was restarted. See [operator instructions and limitations](WORKSPACES.md).
+
+## 2026-12-12 — v0.9 alpha / Espacios conectados
+
+[CI 48971943759](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48971943759) on code 394d0cf passed. Windows and Ubuntu each passed 41 tests and five subtests, with two warnings. The nine tests skipped there passed separately in the PostgreSQL job with one warning. Node passed eight vectors and nine adapter checks. The image built and Compose configuration validated without starting a deployment.
+
+The MCP Python client initialized and read the scoped tool list. An independent synthetic RPC test covered proposal, review, subscription, failed delivery and retry with identical ID, approved lookup, repeated cancellation and cascading revocation. Chrome rejected an invalid OAuth state and completed PKCE against an injected test issuer. The HTTP callback was simulated. No external identity account, tunnel, cloud or marketplace was activated. [Deployment notes and remaining gates](CONNECTED.md).

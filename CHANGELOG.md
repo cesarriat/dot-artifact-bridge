@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0a1 — development
+
+[Connected workspaces](docs/CONNECTED.md). Scoped MCP tools, optional PKCE review login, encrypted subscriptions, transactional PostgreSQL delivery queue and private Docker Compose configuration. No public deployment.
+
 ## 0.8.0a1 — development
 
 [Private REST workspaces](docs/WORKSPACES.md), scoped JWT validation, PostgreSQL row policies, independent review panel, audit and transactionally queued summary events. Separate container and CI job. No hosted service or directory release.

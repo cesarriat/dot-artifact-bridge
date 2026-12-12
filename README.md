@@ -1,10 +1,8 @@
 # Dot Artifact Bridge
 
-**v0.8 alpha · [Private workspaces and review queue](docs/WORKSPACES.md)**
+**v0.9 alpha · [Review, MCP and PostgreSQL events](docs/CONNECTED.md)**
 
-PostgreSQL separates proposals, decisions and publications by organization and project. Reviewers can approve or reject submissions from other accounts. Testing requires a test token issuer. Guided sign-in and event delivery from PostgreSQL remain pending.
-
-**Dot received an autonomous notification in a private pilot.** The new alpha connects summary approval to delivery. Local tests passed with a simulated receiver. Live integrated delivery is pending.
+When a reviewer approves a summary, the Bridge queues notifications for project subscribers. Tests use PostgreSQL and Chrome with simulated identity and webhook services. Live account integration for this version is pending.
 
 [Try v0.7 on Windows](docs/PUBLICATION-PILOT.md) · [View real v0.6 screenshot](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Next milestones](docs/DISTRIBUTION.md#next-milestones)
 

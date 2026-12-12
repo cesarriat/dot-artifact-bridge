@@ -1,3 +1,5 @@
+> Archivo de v0.8 / v0.8 archive. [Configuración actual / Current setup](CONNECTED.md).
+
 # v0.8 alpha · Private workspaces / Espacios privados
 
 ## Español

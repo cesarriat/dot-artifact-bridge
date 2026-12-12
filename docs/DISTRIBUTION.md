@@ -77,7 +77,8 @@ Describe the project as an independent open-source interoperability framework. D
 - [ ] Validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
-- [ ] Stable HTTPS, interactive OAuth, scoped MCP and PostgreSQL event delivery, cost limits and managed storage.
+- [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
+- [ ] Configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Ship two install packages and one onboarding page. Obtain publisher reviews before advertising directory availability.
 
 ## Hosted design proposal / Diseño de despliegue
