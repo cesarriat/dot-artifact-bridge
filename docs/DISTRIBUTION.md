@@ -1,6 +1,6 @@
 # Distribution roadmap / Roadmap de distribución
 
-2026-12-11 — design, not a deployed public service. The v0.4 private-Sheets kit and v0.5 synthetic MCP pilot remain distinct.
+2026-12-11 — design, updated with the confirmed owner-reported private Artifact runtime checkpoint; not a deployed public service. The v0.4 private-Sheets kit and v0.5 synthetic MCP pilot remain distinct.
 
 ## One service, two installation surfaces
 
@@ -14,7 +14,7 @@ flowchart LR
   B --> P["PostgreSQL + durable outbox (planned)"]
 ```
 
-A skill is portable workflow guidance, not a server or a permission grant. MCP exposes typed capabilities. REST handles bulk deterministic work. A plugin is a distribution bundle of skills and/or MCP configuration. An Artifact is an application interface; its access to a custom connector must be tested in that runtime. A public directory listing is not permission to read anybody's data.
+A skill is portable workflow guidance, not a server or a permission grant. MCP exposes typed capabilities. REST handles bulk deterministic work. A plugin is a distribution bundle of skills and/or MCP configuration. An Artifact is an application interface; its access to a custom connector must be tested in that runtime. The private synthetic runtime read/write was reported successful with server-side evidence; production compatibility still needs validation. A public directory listing is not permission to read anybody's data.
 
 ## Recommended product flow (ES)
 
@@ -40,7 +40,7 @@ A single landing link can guide both installations, but it cannot silently insta
 - The current Claude developer portal accepts submissions from paid plans including Pro. Use [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the remote MCP server as a connector and a plugin bundle with the common workflow skill referencing the same endpoint; pair the listings from the same publisher.
 - The connector is the backend access path; the skill teaches a repeatable workflow. Use the same Bridge API and identity, not a duplicate store. The connector and skill can also be installed privately while developing.
 - A GitHub-hosted Claude Code marketplace is a separate developer distribution route; it is not the official Claude directory, and a Claude Code install does not establish that an Artifact can use a connector.
-- Validate a private Artifact runtime before advertising Artifact support. No hardcoded fallback data or tokens inside the app. Preserve Sheets as a personal fallback.
+- The private diagnostic Artifact runtime read/write has been reported successful. Validate the production setup in each supported runtime before promising general Artifact support. No hardcoded fallback data or tokens inside the app. Preserve Sheets as a personal fallback.
 - Official: [directory publishing](https://claude.com/docs/directory/publish), [custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp), [Claude Code marketplace](https://code.claude.com/docs/en/plugins/create-marketplace).
 
 ## Deployment gates
@@ -48,7 +48,7 @@ A single landing link can guide both installations, but it cannot silently insta
 | Gate | Required result | Status |
 |---|---|---|
 | Private synthetic MCP | Dot submission/read; Claude chat read from shared DB | Observed/reported; see engineering log |
-| Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Pending |
+| Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Runtime import and pending feedback reported, with server counters/hash; human approval and Dot readback pending |
 | Event automation | Real authenticated subscription, webhook signature verification, delivery, retry, duplicate protection and user-authorized Dot reaction | Pending |
 | Stable service | Container, TLS, OAuth, scoped tools/project membership, separated reviewer permissions, per-tenant DB isolation, pagination/limits, quotas, logging without secrets, backups/deletion and security tests | Pending |
 | Usable setup | One landing page, two install/connect flows, explicit consent, self-test and clear approval queue | Designed |
