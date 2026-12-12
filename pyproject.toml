@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dot-artifact-bridge"
-version = "0.4.0"
+version = "0.7.0a1"
 description = "Local experimental bridge for research agents and applications"
 requires-python = ">=3.12"
 dependencies = [

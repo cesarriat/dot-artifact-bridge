@@ -29,7 +29,7 @@ class WireTest(unittest.TestCase):
                     p.terminate()
                     p.wait(timeout=10)
     async def flow(self,base):
-        candidate=json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text())
+        candidate=json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text(encoding="utf-8"))
         async with streamable_http_client(base+"/mcp") as (r,w,_):
             async with ClientSession(r,w) as session:
                 await session.initialize()

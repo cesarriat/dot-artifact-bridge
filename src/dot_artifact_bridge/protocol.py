@@ -207,6 +207,9 @@ class SQLiteStore:
                 raise LookupError("approved record not found")
             return record
 
+    def on_publication(self, db, record):
+        """Optional transactional hook. Never perform network I/O here."""
+
     def review(self, record_id, approved, reviewer):
         reviewer = string(reviewer, 100)
         if type(approved) is not bool:
@@ -221,7 +224,10 @@ class SQLiteStore:
                 seq = db.execute("INSERT INTO publications(record_id) VALUES(?)", (record_id,)).lastrowid
             db.execute("UPDATE records SET status=?,reviewed_by=?,reviewed_at=?,publication_seq=? WHERE id=?",
                        ("approved" if approved else "rejected", reviewer, stamp(), seq, record_id))
-            return self.row(db, record_id)
+            result = self.row(db, record_id)
+            if approved:
+                self.on_publication(db, result)
+            return result
 
     def published(self, project, after=0, limit=20):
         string(project, 100)

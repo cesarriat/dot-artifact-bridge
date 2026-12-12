@@ -28,7 +28,7 @@ def published_metadata(project: str, after: int = 0, limit: int = 10) -> list[di
             for r in store().published(project,after,min(limit,20))]
 
 def create_app():
-    mcp = FastMCP("Dot Artifact Bridge v0.4", stateless_http=True, json_response=True)
+    mcp = FastMCP("Dot Artifact Bridge v0.7 alpha", stateless_http=True, json_response=True)
     mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))(propose)
     mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=False))(published_metadata)
     mcp_app = mcp.streamable_http_app()
@@ -39,7 +39,7 @@ def create_app():
         async with mcp.session_manager.run():
             yield
 
-    app = FastAPI(title="Dot Artifact Bridge v0.4 (local only)", lifespan=lifespan)
+    app = FastAPI(title="Dot Artifact Bridge v0.7 alpha (local only)", lifespan=lifespan)
 
     @app.post("/v3/candidates")
     def submit(candidate: dict):
@@ -56,7 +56,7 @@ def create_app():
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "version": "0.4.0", "mode": "local-only"}
+        return {"status": "ok", "version": "0.7.0a1", "mode": "local-only"}
 
     @app.post("/v3/candidates/batch")
     def batch(candidates: list[dict]):

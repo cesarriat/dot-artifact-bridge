@@ -5,6 +5,7 @@ Use only on loopback behind a private, workspace-scoped Secure MCP Tunnel.
 Production public hosting requires its own authenticated multi-tenant service.
 """
 import argparse
+from contextlib import closing, contextmanager
 import base64
 import hashlib
 import hmac
@@ -107,10 +108,15 @@ class CallbackError(Exception):
 
 
 class Pilot:
+    definition = DEFINITION
+    filters = {}
+    version = "0.6-event-pilot"
+    filename = "events-pilot.sqlite3"
+
     def __init__(self, directory, sender=deliver, allowed_hosts=()):
         directory = Path(directory)
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self.path = directory / "events-pilot.sqlite3"
+        self.path = directory / self.filename
         self.sender = sender
         self.allowed_hosts = frozenset(allowed_hosts)
         with self.db() as db:
@@ -122,8 +128,10 @@ class Pilot:
         if os.name != "nt":
             self.path.chmod(0o600)
 
+    @contextmanager
     def db(self):
-        return sqlite3.connect(self.path, timeout=10, isolation_level="IMMEDIATE")
+        with closing(sqlite3.connect(self.path, timeout=10, isolation_level="IMMEDIATE")) as db, db:
+            yield db
 
     def subscribe(self, p):
         url, secret = self.identity(p, True)
@@ -151,7 +159,7 @@ class Pilot:
         return {"id": sub, "refreshBefore": utc(exp - 300), "cursor": None, "truncated": False}
 
     def identity(self, p, subscribe):
-        if p.get("name") != NAME or p.get("arguments", {}) != {} or p.get("cursor") is not None:
+        if p.get("name") != self.definition["name"] or p.get("arguments", {}) != self.filters or p.get("cursor") is not None:
             raise ValueError("invalid event/filter/cursor")
         d = p.get("delivery")
         if not isinstance(d, dict) or d.get("mode") != "webhook":
@@ -166,10 +174,9 @@ class Pilot:
             raise ValueError("invalid secret")
         return url, secret
 
-    @staticmethod
-    def sub_id(url):
+    def sub_id(self, url):
         # The principal is the single authorized pilot workspace, enforced by the tunnel.
-        return "sub_" + hashlib.sha256(encode(["single-private-workspace", NAME, {}, url]).encode()).hexdigest()
+        return "sub_" + hashlib.sha256(encode(["single-private-workspace", self.definition["name"], self.filters, url]).encode()).hexdigest()
 
     def unsubscribe(self, p):
         url, _ = self.identity(p, False)
@@ -232,16 +239,16 @@ class Pilot:
                 raise ValueError("params must be object")
             if method == "initialize":
                 version = p.get("protocolVersion")
-                result = {"protocolVersion": version if version in PROTOCOLS else "2025-11-25", "capabilities": {"tools": {}, "events": {}}, "serverInfo": {"name": "bridge-event-pilot", "version": "0.6-event-pilot"}}
+                result = {"protocolVersion": version if version in PROTOCOLS else "2025-11-25", "capabilities": {"tools": {}, "events": {}}, "serverInfo": {"name": "bridge-event-pilot", "version": self.version}}
             elif method == "ping":
                 result = {}
             elif method == "tools/list":
                 result = {"tools": [{"name": "server_info", "description": "Read synthetic event pilot status", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}, "annotations": {"readOnlyHint": True}}]}
             elif method == "tools/call" and p.get("name") == "server_info" and p.get("arguments", {}) == {}:
-                info = {"version": "0.6-event-pilot", "synthetic_only": True, "events_enabled": True, **self.status()}
+                info = {"version": self.version, "synthetic_only": True, "events_enabled": True, **self.status()}
                 result = {"content": [{"type": "text", "text": encode(info)}], "structuredContent": info}
             elif method == "events/list":
-                result = {"events": [DEFINITION]}
+                result = {"events": [self.definition]}
             elif method == "events/subscribe":
                 result = self.subscribe(p)
             elif method == "events/unsubscribe":
@@ -266,7 +273,10 @@ def create_app(pilot, port):
     async def lifespan(app):
         async def worker():
             while True:
-                await asyncio.to_thread(pilot.tick)
+                try:
+                    await asyncio.to_thread(pilot.tick)
+                except sqlite3.OperationalError:
+                    print("SQLite worker unavailable, retrying", flush=True)
                 await asyncio.sleep(1)
         task = asyncio.create_task(worker())
         try:

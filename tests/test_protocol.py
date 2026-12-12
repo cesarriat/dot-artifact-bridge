@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from dot_artifact_bridge.protocol import SQLiteStore, canonical, import_rows, export_rows, validate
 
-FIXTURE = json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text())
+FIXTURE = json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text(encoding="utf-8"))
 class ContractTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -70,7 +70,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(self.store.published_record(b["id"])["payload"]["missed_verbs"],["put off","wrap up"])
     def test_hash_vectors(self):
         path = Path(__file__).parents[1]/"kit/vectors.json"
-        for vector in json.loads(path.read_text()):
+        for vector in json.loads(path.read_text(encoding="utf-8")):
             self.assertEqual(validate(vector["candidate"])[0],vector["sha256"],vector["name"])
     def test_transport(self):
         line = canonical(self.candidate)
