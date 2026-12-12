@@ -1,6 +1,5 @@
 """v0.8 alpha REST resource server. Use only with a dedicated issuer and isolated DB."""
 import os
-import json
 import re
 from pathlib import Path
 from contextlib import contextmanager

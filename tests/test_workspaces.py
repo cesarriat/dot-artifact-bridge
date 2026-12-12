@@ -97,3 +97,51 @@ class WorkspaceTests(unittest.TestCase):
         with psycopg.connect(ADMIN) as db:
             db.execute("DELETE FROM bridge8.members WHERE actor='reviewer'")
         self.assertEqual(self.client.get(ROOT+"/pending",headers=self.human).status_code,403)
+
+    @unittest.skipUnless(os.getenv("BRIDGE_TEST_CHROME"),"requires Chrome")
+    def test_human_review_browser(self):
+        from playwright.sync_api import sync_playwright
+        from urllib.parse import urlsplit
+        def route(r):
+            req = r.request
+            response = self.client.request(req.method,urlsplit(req.url).path,headers=req.headers)
+            r.fulfill(status=response.status_code,headers=dict(response.headers),body=response.content)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.environ["BRIDGE_TEST_CHROME"])
+            for width in (390,1150):
+                candidate = pack_candidate("BRIDGE-"+format(width,"016x"))
+                key = self.add(candidate=candidate)
+                page = browser.new_page(viewport={"width":width,"height":850})
+                page.set_default_timeout(5000)
+                page.route("**/*",route)
+                page.goto("http://localhost:8400/")
+                page.fill("#tenant","red")
+                page.fill("#token",self.human["Authorization"][7:])
+                page.click("#connect")
+                page.wait_for_selector("article")
+                self.assertTrue(page.evaluate("document.body.scrollWidth<=window.innerWidth"))
+                page.on("dialog",lambda d:d.accept())
+                page.get_by_text("Aprobar",exact=True).click()
+                page.get_by_text("Decisión registrada.",exact=False).wait_for()
+                page.click("#exit")
+                self.assertEqual(page.input_value("#token"),"")
+                records = self.client.get(ROOT+"/published",headers=self.author).json()
+                self.assertEqual(records[-1]["id"],key)
+                page.close()
+            browser.close()
+
+    def test_rollback_on_outbox_error(self):
+        pack = self.add()
+        self.client.post(ROOT+"/review/"+pack+"/approve",headers=self.human)
+        feedback = dict(self.pack,kind="session_summary",payload={"pack_id":pack,"correct":1,"total":1})
+        key = self.add(candidate=feedback)
+        with psycopg.connect(ADMIN) as db:
+            db.execute("REVOKE INSERT ON bridge8.outbox FROM bridge_app")
+        try:
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                self.client.post(ROOT+"/review/"+key+"/approve",headers=self.human)
+        finally:
+            with psycopg.connect(ADMIN) as db:
+                db.execute("GRANT INSERT ON bridge8.outbox TO bridge_app")
+        self.assertEqual(self.client.get(ROOT+"/pending",headers=self.human).json()[0]["id"],key)
+        self.assertEqual(self.client.post(ROOT+"/review/"+key+"/approve",headers=self.human).json()["publication_seq"],2)

@@ -24,7 +24,7 @@ class ServiceTest(unittest.TestCase):
     def test_batch_and_lookup(self):
         fixture = json.loads((Path(__file__).parents[1]/"examples/english-phrasal-pack.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"BRIDGE_V03_DB": d+"/test.db"}), TestClient(create_app()) as client:
-            self.assertEqual(client.get("/health").json()["version"], "0.7.0a1")
+            self.assertEqual(client.get("/health").json()["version"], "0.8.0a1")
             self.assertEqual(client.post("/v3/candidates/batch", json=[fixture, {}]).status_code, 422)
             self.assertEqual(client.get("/v3/pending", params={"project":"english-journey"}).json(), [])
             items = client.post("/v3/candidates/batch", json=[fixture,fixture]).json()

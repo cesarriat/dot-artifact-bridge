@@ -47,6 +47,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install '.[test,hosted]'
+      - run: python -m pip install '.[test,hosted]' playwright
+      - run: echo "BRIDGE_TEST_CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+      - run: test -x "$BRIDGE_TEST_CHROME"
       - run: python -m pytest -q tests/test_workspaces.py
       - run: node --check src/dot_artifact_bridge/review.js
+      - run: docker build -f deploy/Dockerfile -t bridge-workspaces:ci .
