@@ -46,7 +46,7 @@ The pilot's private tunnel and temporary bearer-authenticated HTTPS adapter are 
 
 ## Latest development checkpoint — v0.5 (Dec 11, 2026)
 
-**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. Human approval and Dot readback of that feedback are still required; autonomous event delivery has not yet been validated. The previously verified adaptive Sheets loop remains supported.
+**The synthetic record now travels through our own MCP backend, without Google Sheets.** Dot → private OpenAI tunnel → SQLite → human approval → Dot readback was verified; a separate authenticated HTTP connector read the same publication in Claude chat (owner-reported with local checks). The owner then reported six MCP calls originating in the actual private Artifact runtime, with server-side counters and an exact synthetic feedback hash, leaving the feedback pending. The owner subsequently approved that feedback locally; Dot reported readback and an independent ChatGPT MCP list/get check returned the same session_summary at publication_seq 2, with matching parent ID, missed verb and content hash. **The private bidirectional MCP pilot is closed.** Autonomous event delivery has not yet been validated. The previously verified adaptive Sheets loop remains supported.
 
 [Engineering log](docs/ENGINEERING-LOG.md) · [Cross-vendor pilot](docs/CROSS-VENDOR-PILOT.md) · [Public distribution roadmap](docs/DISTRIBUTION.md) · [Onboarding skill draft](distribution/skills/bridge-onboarding/SKILL.md)
 
@@ -92,7 +92,7 @@ The kit defaults to restricted access and explicit human approval; a link does n
 | Dot → custom MCP → SQLite → human review → Dot | ✅ Private synthetic pilot, direct readback and matching ID/seq 1 |
 | Claude chat → authenticated HTTP MCP → same SQLite | ✅ Owner-reported live readback, matching record; access tests 401/404 |
 | Claude Artifact → custom MCP → SQLite feedback | ✅ Owner-reported runtime: six HTTP calls; pending synthetic summary, exact expected hash, no approval |
-| Approved Artifact feedback → Dot | 🧪 Pending human approval and readback |
+| Approved Artifact feedback → Dot | ✅ Human review reported; Dot readback reported; independent MCP list/get confirmed seq 2 and exact feedback hash |
 | MCP Events, unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
 
 No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](docs/EVIDENCE.md). [Try locally](#quick-start).
@@ -328,7 +328,7 @@ For shared Artifacts, each visitor normally authorizes their connected apps; nev
 - [ ] Rights-aware source policy, collector, document versioning and ingestion.
 - [x] Private Dot MCP submission and readback; Claude custom connector and actual Artifact runtime import/write (runtime reported with server evidence). Account/workspace support varies.
 - [x] Same approved synthetic ID read in both clients; Artifact feedback submitted as pending.
-- [ ] Human approves synthetic feedback; Dot reads publication 2. Measure cost and learning quality separately.
+- [x] Human approves synthetic feedback; Dot reads publication 2; independent ChatGPT MCP list/get confirms the record. Cost and learning quality are separate future measurements.
 - [ ] Optional MCP Events subscription for authorized Dots; job IDs, outbox, idempotent delivery. No live events claimed.
 - [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
 
