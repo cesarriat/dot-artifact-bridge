@@ -1,0 +1,46 @@
+# Private alpha. Supply a separately provisioned database and identity provider.
+name: bridge-private
+x-runtime: &runtime
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  image: bridge-workspaces:0.9.0a1
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  tmpfs: [/tmp]
+  restart: on-failure:3
+  init: true
+  pids_limit: 128
+  mem_limit: 512m
+  logging:
+    driver: local
+    options:
+      max-size: 5m
+      max-file: "2"
+x-delivery: &delivery
+  BRIDGE_DSN: ${BRIDGE_DSN:?use dedicated runtime role}
+  BRIDGE_EVENTS_CALLBACK_HOSTS: ${BRIDGE_EVENTS_CALLBACK_HOSTS:?exact verified host required}
+  BRIDGE_EVENT_KEY: ${BRIDGE_EVENT_KEY:?provide Fernet key from secret storage}
+services:
+  web:
+    <<: *runtime
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - type: bind
+        source: ${BRIDGE_PEM_PATH:?public verification PEM required}
+        target: /run/bridge/public.pem
+        read_only: true
+    environment:
+      <<: *delivery
+      BRIDGE_PUBLIC_KEY: /run/bridge/public.pem
+      BRIDGE_ISSUER: ${BRIDGE_ISSUER:?issuer required}
+      BRIDGE_AUDIENCE: ${BRIDGE_AUDIENCE:?resource URI required}
+      BRIDGE_REVIEW_CLIENT: ${BRIDGE_REVIEW_CLIENT:?review client required}
+      BRIDGE_PANEL_ORIGIN: ${BRIDGE_PANEL_ORIGIN:?HTTPS panel origin required}
+      BRIDGE_AUTHORIZE_URL: ${BRIDGE_AUTHORIZE_URL:?authorization endpoint required}
+      BRIDGE_TOKEN_URL: ${BRIDGE_TOKEN_URL:?token endpoint required}
+  worker:
+    <<: *runtime
+    environment: *delivery
+    command: ["python", "-m", "dot_artifact_bridge.dispatch", "${BRIDGE_TENANT:?tenant required}", "${BRIDGE_PROJECT:?project required}"]

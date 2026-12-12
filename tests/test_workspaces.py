@@ -246,3 +246,20 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(page.url,conf["PANEL_ORIGIN"]+"/")
             self.assertEqual(page.evaluate("sessionStorage.length+localStorage.length"),0)
             browser.close()
+
+    def test_bridge_mcp_permissions(self):
+        from mcp import ClientSession
+        import asyncio
+        import httpx
+        from mcp.client.streamable_http import streamable_http_client
+        async def run():
+            auth = self.token("producer",scope="bridge:read")
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app),headers=auth) as http:
+                async with streamable_http_client("https://panel.example"+ROOT+"/mcp",http_client=http) as (r,w,_):
+                    async with ClientSession(r,w) as session:
+                        await session.initialize()
+                        names = {tool.name for tool in (await session.list_tools()).tools}
+                        self.assertEqual(names,{"list_publications","get_publication"})
+                        out = await session.call_tool("list_publications",{"after":0})
+                        self.assertEqual(out.structuredContent,{"records":[]})
+        asyncio.run(run())
