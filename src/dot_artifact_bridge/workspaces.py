@@ -14,7 +14,7 @@ from .events import feedback_event
 from .protocol import parse_jsonl, validate, MAX_BYTES
 
 
-def create_app(dsn, issuer, audience, public_key, reviewer_client):
+def create_app(dsn, issuer, audience, public_key, reviewer_client, *, dispatcher=None):
     if not issuer.startswith("https://") or not all((dsn, audience, public_key, reviewer_client)):
         raise ValueError("Missing resource server settings")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -45,6 +45,9 @@ def create_app(dsn, issuer, audience, public_key, reviewer_client):
                 raise HTTPException(401)
         except (jwt.InvalidTokenError, TypeError, ValueError, OverflowError):
             raise HTTPException(401) from None
+        if not isinstance(claims["client_id"],str) or not claims["client_id"]:
+            raise HTTPException(401)
+        request.state.claims = claims
         actor = claims["sub"]
         if not isinstance(actor, str) or not actor.strip() or not isinstance(claims["scope"], str):
             raise HTTPException(401)
@@ -161,9 +164,13 @@ def create_app(dsn, issuer, audience, public_key, reviewer_client):
         from fastapi.responses import Response
         return Response(Path(__file__).with_name("review.js").read_bytes(),media_type="application/javascript")
 
+    from .workspace_mcp import install
+    install(app,prefix,access,insert,published,dispatcher)
     return app
 
 
 def factory():
+    from .dispatch import Dispatcher
+    worker = Dispatcher.configured(os.environ["BRIDGE_DSN"]) if os.getenv("BRIDGE_EVENT_KEY") else None
     return create_app(os.environ["BRIDGE_DSN"],os.environ["BRIDGE_ISSUER"],os.environ["BRIDGE_AUDIENCE"],
-                      Path(os.environ["BRIDGE_PUBLIC_KEY"]).read_bytes(),os.environ["BRIDGE_REVIEW_CLIENT"])
+                      Path(os.environ["BRIDGE_PUBLIC_KEY"]).read_bytes(),os.environ["BRIDGE_REVIEW_CLIENT"], dispatcher=worker)

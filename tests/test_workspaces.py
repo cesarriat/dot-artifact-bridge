@@ -27,12 +27,13 @@ class WorkspaceTests(unittest.TestCase):
         with psycopg.connect(ADMIN, autocommit=True) as db:
             db.execute("CREATE ROLE bridge_app LOGIN PASSWORD 'ci-test'")
             db.execute((Path(__file__).parents[1]/"deploy/workspaces.sql").read_text(encoding="utf-8"))
+            db.execute((Path(__file__).parents[1]/"deploy/events.sql").read_text(encoding="utf-8"))
         cls.key = rsa.generate_private_key(public_exponent=65537,key_size=2048)
         cls.app = create_app(DSN,ISS,"bridge",cls.key.public_key(),"panel")
 
     def setUp(self):
         with psycopg.connect(ADMIN) as db:
-            db.execute("TRUNCATE bridge8.members,bridge8.records,bridge8.audit,bridge8.counters,bridge8.outbox")
+            db.execute("TRUNCATE bridge8.deliveries,bridge8.subscriptions,bridge8.members,bridge8.records,bridge8.audit,bridge8.counters,bridge8.outbox")
             for tenant, actor in [("red","producer"),("red","reviewer"),("blue","neighbor")]:
                 for grant in ("propose","review","read","feedback","audit"):
                     db.execute("INSERT INTO bridge8.members VALUES(%s,'english-journey',%s,%s)",(tenant,actor,grant))
@@ -145,3 +146,58 @@ class WorkspaceTests(unittest.TestCase):
                 db.execute("GRANT INSERT ON bridge8.outbox TO bridge_app")
         self.assertEqual(self.client.get(ROOT+"/pending",headers=self.human).json()[0]["id"],key)
         self.assertEqual(self.client.post(ROOT+"/review/"+key+"/approve",headers=self.human).json()["publication_seq"],2)
+
+    def test_mcp_to_postgres_webhook(self):
+        from dot_artifact_bridge.dispatch import Dispatcher
+        from dot_artifact_bridge.events import EVENT_NAME, signed_webhook
+        from cryptography.fernet import Fernet
+        import json, base64
+        calls = []
+        secret = "whsec_"+base64.b64encode(os.urandom(32)).decode()
+        def send(url,body,headers,hosts):
+            msg = json.loads(body)
+            if msg.get("type")=="verification":
+                return 200,json.dumps({"challenge":msg["challenge"]}).encode()
+            self.assertEqual(signed_webhook(msg,headers["X-MCP-Subscription-Id"],secret,
+                                            int(headers["webhook-timestamp"])),(body,headers))
+            calls.append(msg)
+            return (503 if len(calls)==1 else 204),b""
+        worker = Dispatcher(DSN,Fernet.generate_key(),["callback.example"],send)
+        client = TestClient(create_app(DSN,ISS,"bridge",self.key.public_key(),"panel",dispatcher=worker))
+        def rpc(method,params,auth=None):
+            r = client.post(ROOT+"/mcp",headers=auth or self.author,
+                json={"jsonrpc":"2.0","id":1,"method":method,"params":params})
+            return r.json()
+        def tool(name,**args):
+            return rpc("tools/call",{"name":name,"arguments":args})["result"]["structuredContent"]
+        params = {"name":EVENT_NAME,"arguments":{"project":"english-journey"},
+                  "delivery":{"mode":"webhook","url":"https://callback.example/test","secret":secret}}
+        self.assertIn("error",rpc("events/subscribe",dict(params,arguments={"project":"other"})))
+        self.assertIn("error",rpc("tools/call",{"name":"approve"}))
+        self.assertEqual(rpc("events/subscribe",params)["result"]["id"],rpc("events/subscribe",params)["result"]["id"])
+        key = tool("submit_candidate",candidate=self.pack)["id"]
+        def approve(k):
+            self.assertEqual(client.post(ROOT+"/review/"+k+"/approve",headers=self.human).status_code,200)
+        approve(key)
+        self.assertFalse(worker.tick("red","english-journey"))
+        candidate = dict(self.pack,kind="session_summary",payload={"pack_id":key,"correct":0,"total":1})
+        summary = tool("submit_candidate",candidate=candidate)["id"]
+        self.assertFalse(worker.tick("red","english-journey"))
+        approve(summary)
+        self.assertFalse(worker.tick("blue","english-journey"))
+        self.assertTrue(worker.tick("red","english-journey"))
+        self.assertFalse(worker.tick("red","english-journey"))
+        with psycopg.connect(ADMIN) as db:
+            db.execute("UPDATE bridge8.deliveries SET due=now()")
+        self.assertTrue(worker.tick("red","english-journey"))
+        self.assertFalse(worker.tick("red","english-journey"))
+        self.assertEqual(len(calls),2)
+        self.assertEqual(calls[0],calls[1])
+        self.assertEqual(calls[0]["data"],{"project":"english-journey","record_id":summary,"publication_seq":2})
+        self.assertEqual(tool("get_publication",id=summary)["publication_seq"],2)
+        self.assertEqual(rpc("events/unsubscribe",params)["result"],{})
+        self.assertEqual(rpc("events/unsubscribe",params)["result"],{})
+        rpc("events/subscribe",params)
+        with psycopg.connect(ADMIN) as db:
+            db.execute("DELETE FROM bridge8.members WHERE actor='producer' AND permission='read'")
+            self.assertEqual(db.execute("SELECT count(*) FROM bridge8.subscriptions").fetchone()[0],0)
