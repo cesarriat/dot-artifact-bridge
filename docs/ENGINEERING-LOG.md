@@ -120,3 +120,9 @@ Static checks against source at `5e61ece` covered frontmatter, v0.5 tools, consu
 Elegimos SQLite v0.7 para aislar la pregunta pendiente. ¿La aprobación de un resumen activa al Dot sin un pedido posterior? Reservamos PostgreSQL para el despliegue alojado. La [guía](PUBLICATION-PILOT.md) permite retomar un resumen pendiente. El comando local `approve-notify` exige una sola entrega en cola dentro de la transacción. La aprobación sin conexión sigue disponible.
 
 Local validation used temporary data and simulated delivery. The tests cover expired and multiple subscriptions, rollback, retry with the same pending ID and cancellation with URL-only delivery. Explicit invalid modes are rejected. No live provider delivery, public release or credential change was performed.
+
+## 2026-12-13 — Bridge Onboarding 0.1.0 · distribución desde GitHub
+
+Los dos catálogos del repositorio apuntan a la misma Skill. Los paquetes de [instalación](INSTALL.md) se generan con `python scripts/package_onboarding.py`. Para comprobar que coinciden con la fuente, ejecutar `python scripts/package_onboarding.py --check`.
+
+Confirmed local marketplace discovery, installation and enabled status using Codex CLI 0.172.0-alpha.2 with an isolated profile. The installed instructions matched the source byte for byte. No Claude Code installation, hosted directory submission, user account changes or live MCP delivery were tested. The private approval-triggered notification remains an independent check.

@@ -2,11 +2,13 @@
 
 ## Prioridad vigente · 13 de diciembre de 2026
 
-**Decisión de integración.** El próximo complemento privado usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
+**Decisión de integración.** El conector privado de datos usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
 
-**Único paso previo al empaquetado.** Confirmar credencial restringida antes de reconectar. En una única sesión observar la guía desde el cliente, aprobar un resumen mediante `approve-notify` y comprobar el aviso espontáneo del Dot. Comparar ID del evento, ID del resumen y secuencia. Si ya hay un resumen pendiente válido en ese piloto, retomarlo. No repetir Sheets, el intercambio v0.5 ni la emisión manual v0.6.
+**Distribución actual.** [Bridge Onboarding](INSTALL.md) está disponible en GitHub como Skill y plugin de instrucciones. Usa el MCP que el usuario ya autorizó. La publicación del paquete es independiente de la prueba de entrega.
 
-**English.** Target SQLite v0.7 for the private connector. Check least privilege, then verify one human approval triggers a matching Dot response. Keep PostgreSQL v0.9 as a separate hosted candidate. Package the private integration after the live result.
+**Siguiente prueba del conector privado.** Confirmar credencial restringida antes de reconectar. En una única sesión observar la guía desde el cliente, aprobar un resumen mediante `approve-notify` y comprobar el aviso espontáneo del Dot. Comparar ID del evento, ID del resumen y secuencia. Si ya hay un resumen pendiente válido en ese piloto, retomarlo. No repetir Sheets, el intercambio v0.5 ni la emisión manual v0.6.
+
+**English.** Target SQLite v0.7 for the private connector. Check least privilege, then verify one human approval triggers a matching Dot response. Keep PostgreSQL v0.9 as a separate hosted candidate. The [onboarding package](INSTALL.md) is available on GitHub independently of the private data connector.
 
 Avanzar de a un componente por vez. La miniweb se evaluará después del plugin, únicamente si queda un problema concreto de instalación.
 
@@ -14,11 +16,11 @@ Avanzar de a un componente por vez. La miniweb se evaluará después del plugin,
 |---|---|---|
 | 1 · Skill | Se actualizó la [guía de conexión](../distribution/skills/bridge-onboarding/SKILL.md) y se contrastó con el código. Falta observar su uso en un cliente compatible. | Observar la lectura del estado en la misma sesión del piloto. |
 | 2 · MCP | Usar el piloto de publicaciones v0.7 y verificar el permiso mínimo del túnel. | Comprobar únicamente la operación que haya cambiado o carezca de evidencia en la versión elegida. |
-| 3 · Plugin | Empaquetar la Skill y la configuración MCP compatible con cada cliente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
+| 3 · Plugin | Plugin de orientación empaquetado. La integración MCP pública queda pendiente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
 
 Usar la [bitácora](ENGINEERING-LOG.md) antes de pedir otra prueba. Si falla un paso, corregir y reintentar solo ese paso. Reservar las intervenciones humanas para permisos o decisiones necesarias. La aprobación que dispara una notificación en vivo sigue pendiente como prueba de automatización independiente.
 
-**English summary.** Start with the existing Skill, then reuse MCP and package the plugin. Verify only changed or unproven behavior. Revisit a local wizard only if installation friction remains.
+**English summary.** Install the Skill or plugin and reuse an authorized MCP connector. Verify only changed or unproven behavior. Revisit a local wizard only if installation friction remains.
 
 ## Idea postergada · Asistente local opcional
 
@@ -73,7 +75,7 @@ A skill is portable workflow guidance, not a server or a permission grant. MCP e
 
 A single landing link can guide both installations, but it cannot silently install software, grant account permissions, or connect two ecosystems. Keep consent explicit and test the experience with fresh user accounts. The UI should surface unsupported plans/runtimes, connection failures, revocation and status.
 
-## OpenAI: public plugin
+## OpenAI: future public MCP plugin
 
 - Package the shared skill, a stable remote Streamable HTTP MCP URL, metadata, and icon in the supported plugin ZIP format. OpenAI supports skills + MCP and an onboarding skill.
 - Use OAuth 2.1 with per-user identity, least-privilege scopes, HTTPS discovery and supported client registration. A fixed bearer token/API key is **not** supported for public remote plugin submissions. The private Secure MCP Tunnel is for development and does not meet the public endpoint requirement.
@@ -113,7 +115,7 @@ Production safety: choose OAuth principals/roles on the server; never trust a cl
 
 > Check my Dot Artifact Bridge connection. Reuse existing evidence, avoid writes and subscriptions, and tell me only what is missing.
 
-Use these prompts with the instructions loaded in the intended client. A link alone grants no access. This is source for the future bundles, **not a submitted/approved marketplace package**. Do not bundle the temporary URL or bearer secret. Generate platform manifests only when a real stable authenticated endpoint and verified publisher are available.
+Use these prompts with the instructions loaded in the intended client. A link alone grants no access. For the instructions-only package see [installation](INSTALL.md). Never distribute a private connector ID, temporary URL or bearer secret.
 
 ## Publication / communication
 
@@ -131,7 +133,8 @@ Describe the project as an independent open-source interoperability framework. D
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
 - [x] Update the onboarding instructions and check them against the existing MCP source.
-- [ ] Verify any remaining MCP compatibility gaps before packaging the plugin.
+- [x] Distribute the instructions-only plugin and Skill on GitHub.
+- [ ] Confirm the private MCP integration in a real approval-triggered run.
 - [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 

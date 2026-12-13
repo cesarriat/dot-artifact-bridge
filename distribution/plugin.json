@@ -1,0 +1,10 @@
+{
+  "name": "bridge-onboarding",
+  "version": "0.1.0",
+  "description": "Check an existing Dot Artifact Bridge connection and resume from the last verified step.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/bridge-onboarding/SKILL.md"
+    }
+  }
+}

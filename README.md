@@ -8,44 +8,77 @@
 
 A Dot prepares English exercises. You practice in a Claude Artifact and choose whether to send your results back for the next lesson. The Bridge stores proposals and keeps human review separate from publication.
 
+**[Download Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Download plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Installation](docs/INSTALL.md)**
+
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
 ## English Journey in practice
 
-The first session scored **2 out of 10**. After a reviewer approved the summary, the Dot wrote eight new sentences for the missed verbs and added two new verbs. The Artifact imported the follow-up lesson. This run used a private Google Sheet.
+The first session scored **2 out of 10**. After a reviewer approved the summary, the Dot wrote eight new sentences for the missed verbs and added two new verbs. The Artifact imported the follow-up lesson.
 
 | Workflow | Available evidence |
 |---|---|
-| [Adaptive exercises](docs/EVIDENCE.md) | Personal live pilot using Sheets. |
+| [Adaptive exercises](docs/EVIDENCE.md) | Live personal pilot. [How it worked](docs/GUIDE.md). |
 | [Dot → Bridge → Artifact → Dot](docs/CROSS-VENDOR-PILOT.md) | Private MCP exchange with synthetic data and two approvals. |
 | [Automatic Dot notification](assets/evidence/dot-mcp-event-live-2026-12-11.webp) | An operator emitted a test event. The Dot notified the user without polling. |
 | [Approval → event → Dot](docs/PUBLICATION-PILOT.md) | Tested with a simulated receiver. A live approval-triggered Dot response is pending. |
 | [Team deployment](docs/CONNECTED.md) | PostgreSQL alpha. Tests simulate external identity and webhook services. |
 
-## Get started
+**What the screenshot proves.** An operator sent a signal and the Dot notified the user automatically. The next test changes the trigger. Approving the summary should make the Bridge send the event and the Dot identify that publication without another prompt.
 
-**To try English Journey without running a server**, open the [Google Sheets kit](kit/README.md). Use a private spreadsheet with authorized Drive access in ChatGPT and Sheets access in Claude. The kit includes the data layout, Apps Script and instructions for both clients. Use fictional data and keep sharing restricted.
+## Quick start
 
-**For developers**, clone this repository and run the demo from its root in a Python 3.12 virtual environment. It uses a temporary database and simulated review.
+**Individuals.** Choose one download. The Skill gives your assistant instructions. The plugin includes the same Skill for installation through a compatible catalog. Both use a separately authorized MCP connector.
 
-```sh
-python -m pip install -e ".[test]"
-python examples/run_local_demo.py
-```
+1. Open the [installation guide](docs/INSTALL.md) or share this repository link with an assistant that has local access.
+2. Ask it to check access.
 
-Expect one publication with ten exercises and a successful duplicate check. [Local REST and MCP examples](docs/GUIDE.md#quick-start).
+   > Use Bridge Onboarding. Check whether this client can read my Bridge. If anything is missing, give me one next step. Do not write data or create tasks.
 
-## How it connects
+3. If connected, resume your project. If you need a server, see the [private pilot](docs/PUBLICATION-PILOT.md). Downloading the package does not install a server or grant permissions.
+
+**Organizations.** Use an organization-controlled service with identity, project permissions and audit logs. The [enterprise architecture](docs/CONNECTED.md) is under evaluation. Keep real data out of the pilot.
+
+[Live notification screenshot](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Technical guide and tests](docs/GUIDE.md) · [Roadmap](docs/DISTRIBUTION.md)
+
+## The problem
+
+A learner finishes a lesson in Claude. How can a Dot use those exact mistakes in the next lesson without asking the learner to copy a conversation? The Bridge stores an approved summary, links it to the original exercise and lets an authorized client retrieve it by ID.
+
+**What about Claude Duet?** Duet draws on the same usage pool as the rest of Claude. If your work fits there, a single provider can be simpler. If a Dot already researches material and an Artifact teaches it, the Bridge lets you divide the work and share reviewed results. Each provider retains its own limits. [Claude plans and usage](https://claude.com/pricing).
+
+## Why combine Dot + Bridge + Artifact?
+
+| Option | Illustrative personal USD/month | Best fit |
+|---|---:|---|
+| Dot with Plus | 20 | Research, monitoring and notifications. |
+| Artifact with Claude Pro | 20 | Interactive practice and explanations. |
+| Duet + Artifact with Pro | 20 total | A Claude-only workflow with a shared allowance. |
+| **Dot + Bridge + Artifact** | **40 + operations** | Reuse another agent’s work, keep the application and control what gets published. |
+| Higher capacity plan | 100 scenario | Relieve a usage bottleneck at one provider. |
+| API and custom automation | Usage-based | Control execution, measure work and process volume. |
+| Script + Artifact | 20 + operations | Predictable updates from stable sources. |
+
+If you already subscribe to both plans, incremental subscription spending may be zero. Adding Plus to Pro costs another USD 20 in this example. Compared with USD 100 the nominal gap is USD 60 before tax, infrastructure, maintenance and review. Capabilities differ.
+
+**USD 20 is a subscription price.** It does not represent API credit or reveal internal cost per token. A subsidy cannot be inferred from that price. Compare cost per approved task and the share of tasks completed within quota. [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Pro and Duet](https://claude.com/pricing) · [Cost model](docs/ARCHITECTURE.md#economic-rationale).
+
+## Multi-project architecture: one bridge, many applications
+
+In the multi-project design, REST moves batches and MCP handles targeted requests. Models handle exceptions that need judgment. Each project has its own data and permissions. The four applications illustrate the design.
 
 ```mermaid
 flowchart TD
-  D["ChatGPT · Dot"] -->|Proposes| B["Bridge"]
-  B --> R{"Human review"}
-  R -->|Approved| P["Publication"]
-  R -->|Rejected| X["Unpublished"]
-  P --> A["Claude Artifact"]
-  A -->|Pending feedback| B
-  P -.->|Approved feedback event · under test| D
+    S["Official sources, RSS, APIs"] --> W["Scheduled collectors"]
+    W -->|REST batches| B["Shared Bridge"]
+    D["Dot / reasoning agent"] <-->|MCP or authorized adapter| B
+    B --> R["Independent review"]
+    R -->|Approved deltas| I["Project-specific consumers"]
+    I --> A["Legal Artifact"]
+    I --> M["Outfit IA"]
+    I --> E["English tutor"]
+    I --> Q["Sales queries (potential)"]
+    I -->|Feedback| B
 ```
 
 | Component | Function |
@@ -57,15 +90,40 @@ flowchart TD
 | **Plugin / extension** | Packages capabilities for easy installation by users. |
 | **MCP Events** | Enables Dot workflows to react to compatible events (v0.6 private live pilot verified: signed webhook and autonomous Dot notification). |
 
-## Scope and security
+## Use cases — existing applications and potential integrations
 
-The [private connector](docs/PUBLICATION-PILOT.md) targets the v0.7 SQLite pilot for the next test. The generic demo server lacks authentication and must stay on localhost. The [onboarding Skill](distribution/skills/bridge-onboarding/SKILL.md) guides an authorized client. The Sheets kit ZIP serves a separate workflow. A public plugin is not yet available.
+### 1. Arandu Legal · synthetic pilot
 
-SHA-256 identifies content. Permissions and review determine who can publish. Keep credentials out of chats and Artifacts.
+When a Paraguayan agency moves a legal document, the Dot can propose a new source. A reviewer checks the document, date and legal status before the Artifact uses it in a cited explanation. The pilot used a fictional document. A news story is only a lead.
+
+### 2. Outfit IA · proposed integration
+
+The [wardrobe assistant](https://github.com/All-Aideas/outfit) identifies a missing garment. With permission it shares the category, budget and market. The Dot proposes offers with price, currency, timestamp and link. The user chooses which options to preview in the Artifact without uploading wardrobe photos or buying anything automatically.
+
+### 3. English Journey · live pilot
+
+The learner gets *iron out* and *phase out* right. The eight missed verbs return in new sentences alongside *flag up* and *step in*. The approved summary travels without personal answers. Further lessons should use original exercises and material with verified reuse rights.
+
+### 4. Undocumented sales system · proposed integration
+
+“What were net sales by branch last month after returns?” The Dot proposes a dictionary from authorized schemas and examples. A reviewer confirms the definition of net sales. The Artifact drafts a parameterized SQL query for review. Execution would require read-only access and row limits.
+
+## When to use it — and when not to
+
+| Situation | Reasonable choice |
+|---|---|
+| Frequently changing data, heterogeneous sources, exceptions, multiple apps reusing evidence | Bridge + agent + consumer with incremental refresh and review |
+| One-off task, PDF summary, simple question or occasional lookup | Chat/Dot/Artifact alone. A bridge adds friction |
+| Stable documented API and predictable transformation | Script/API + app. No agent needed |
+| Static tutorial or utility | Artifact or conventional app alone |
+| Very low volume and inexpensive API, or a single provider covers the workflow | One plan or direct API may cost less |
+| Mission-critical service, high concurrency, strict real time or contractual SLA | Authorized APIs and a proper backend. Do not rely on personal quotas |
+| Sensitive data, unverifiable permissions or prohibited transfer | Do not integrate until governance is resolved. Consider local processing |
+| Unauthorized sources, unverifiable evidence or substantial legal uncertainty | Do not automate publication. Specialized review or discard |
+| No capacity to maintain data contracts, review or authentication | Simplify. Two connected models do not solve governance |
 
 ## Documentation and community
 
-- [Arandu Legal, Outfit, English Journey, sales queries and cost comparisons](docs/GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md) · [Contract](docs/SPEC.md) · [Evidence](docs/EVIDENCE.md)
-- [Next test and distribution](docs/DISTRIBUTION.md) · [Engineering log](docs/ENGINEERING-LOG.md) · [Changes](CHANGELOG.md)
-- [Report an issue](https://github.com/cesarriat/dot-artifact-bridge/issues) · [Contribute](CONTRIBUTING.md) · [César Riat](https://cesarriat.com) · [MIT](LICENSE)
+- [Install the Skill or plugin](docs/INSTALL.md) · [Technical guide, tests and detailed examples](docs/GUIDE.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Roadmap](docs/DISTRIBUTION.md) · [Engineering log](docs/ENGINEERING-LOG.md)
+- [Suggest improvements](https://github.com/cesarriat/dot-artifact-bridge/issues) · [Contribute](CONTRIBUTING.md) · [César Riat](https://cesarriat.com) · [MIT](LICENSE)

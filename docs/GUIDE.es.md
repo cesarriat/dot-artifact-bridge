@@ -1,92 +1,43 @@
-# Casos de uso, costos y guía técnica
+# Guía técnica y antecedentes
 
-[Volver al inicio](../README.es.md)
+[Inicio](../README.es.md) · [Instalar Bridge Onboarding](INSTALL.md) · [Plan actual](DISTRIBUTION.md)
 
-Los valores de suscripción son escenarios ilustrativos. Los ejemplos locales usan el contrato v0.3. Para la prueba de eventos, seguí la [guía del piloto privado](PUBLICATION-PILOT.md).
+## Google Sheets como alternativa opcional
 
-## Problema y decisión de arquitectura
+El piloto adaptativo de English Journey usó el [kit de Sheets](../kit/README.md). Esta sección aplica solo a ese recorrido. Podés usar el plugin de orientación y tu propio MCP sin conectar Google.
 
-Un agente investiga; una aplicación existente enseña o analiza. No conviene trasladar cada página web a un modelo. El bridge comparte datos revisados entre los dos, sin presuponer APIs directas entre proveedores.
+### Requisitos para Google Sheets (antes del bootstrap)
 
-| Componente | Responsabilidad |
+1. En ChatGPT, abrí **Plugins / Apps → Google Drive → Conectar**; iniciá sesión con la cuenta de Google propietaria o editora de la hoja de prueba. [Guía oficial](https://help.openai.com/es-419/articles/10929079-google-drive-app-and-setup-in-chatgpt).
+2. En Claude, habilitá **+ → Connectors → Google Sheets** y autorizá la cuenta que accede al mismo archivo. [Guía oficial](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Permití el conector en el Artifact cuando lo solicite.
+3. Usá una hoja de prueba **restringida** y verificá que cada entorno pueda leer el desafío y agregar filas a su pestaña de entrada. Conectar el chat no demuestra que el Dot o el Artifact tengan las mismas herramientas. Si falla la escritura, revisá la cuenta, los permisos y la disponibilidad del entorno; informá el error. No hagas pública la hoja para sortear controles.
+
+Este transporte personal no requiere un MCP propio ni una API key de inferencia.
+
+## Evidencia histórica de los pilotos
+
+**Kit v0.4 · protocolo v0.3 · REST-first, conectores como primer canal personal.** Proyecto independiente de César Riat, sin afiliación con OpenAI ni Anthropic. [Contrato](SPEC.md#español) · [QA y evidencia en vivo](EVIDENCE.md).
+
+| Capacidad | Estado |
 |---|---|
-| Worker programado (propuesto) | API/RSS primero, scraping permitido, cambios, deduplicación y lotes REST |
-| Bridge (implementado localmente) | SQLite, validación determinista, estados pendiente/rechazado/publicado y MCP acotado |
-| Dot (cliente propuesto) | Resolver casos ambiguos, curar semánticamente y proponer evidencia por MCP |
-| Revisor independiente | Verificar procedencia, derechos y calidad; aprobar/rechazar por REST |
-| Artifact (cliente propuesto) | Consultar evidencia aprobada por MCP si es compatible, mantener LLM, UI y recuperación |
-| Eventos opcionales (futuro) | Avisar a agentes habilitados y autorizados mediante IDs |
+| Dot lee GitHub | ✅ Observado |
+| Dot → Google Docs → Artifact diagnóstico | ✅ Escritura verificada; lectura del Artifact reportada por autor |
+| Dot → Sheets → Artifact de inglés → Sheets → Dot | ✅ Ida y vuelta real: 10 ejercicios aprobados por humano, recibo y confirmación del Dot verificados |
+| Dot → hoja restringida → aprobación humana Apps Script | ✅ 10 ejercicios, desafío coincidente, permisos de propietario y publicación aprobada verificados (8/12/2026 Argentina) |
+| Hoja restringida → Claude Artifact → Feedback | ✅ Recibo y resumen pendiente de 10 ejercicios coinciden con el paquete y desafío; sin permisos públicos (ejecución reportada por autor) |
+| Circuito adaptativo restringido: Artifact → Dot → Artifact | ✅ Resumen aprobado → 8/8 refuerzos + 2/2 nuevos, sin frases de ejercicio repetidas, segundo recibo coincidente |
+| SQLite + REST/MCP v0.4 local (protocolo v0.3) | ✅ 16 pruebas; clientes Python, no productos reales |
+| Dot → MCP propio → SQLite → aprobación → Dot | ✅ Piloto sintético privado; lectura directa con ID/seq 1 coincidentes |
+| Claude chat → MCP HTTP autenticado → misma SQLite | ✅ Lectura en vivo reportada por autor; controles 401/404 |
+| Claude Artifact → MCP propio → feedback SQLite | ✅ Runtime reportado: seis llamadas HTTP, resumen sintético pendiente, hash esperado, sin aprobación |
+| Feedback aprobado del Artifact → Dot | ✅ Aprobación humana y lectura del Dot reportadas; MCP list/get independiente confirmó secuencia 2 y hash exacto |
+| MCP Events | ✅ Una suscripción real privada, webhook aceptado y notificación autónoma verificados; seis pruebas offline |
+| Automatización productiva de publicaciones, OAuth/aislamiento y distribución pública | ⏳ Pendiente |
 
-**REST para operaciones masivas deterministas; MCP para la interacción selectiva del agente.** MCP es un protocolo, no un modelo, y no cobra tokens por sí mismo. Sus resultados pueden consumir contexto al ser procesados por el LLM. Crear un segundo Dot que solo haga de servidor MCP añade otra ejecución sin beneficio claro; un servicio convencional es más simple. REST también puede utilizarse sin inferencia.
+No se usaron API keys de inferencia en los pilotos; cuotas de suscripción e infraestructura siguen aplicando. No hay endpoint productivo público. Los dos pilotos originales terminaron con edición por enlace, solo con datos de prueba no sensibles. El piloto de inglés funcionó tras habilitar edición por enlace; no es un canal productivo seguro. [Piloto original](EVIDENCE.md). [Prueba local](#inicio-rápido).
 
-## ¿Por qué combinar Dot + Bridge + Artifact?
 
-Comparamos arquitecturas completas, no solamente un scraper contra un agente. Los costos son referencias de suscripción personal; las capacidades de integración dependen de elegibilidad, permisos y desarrollo. **No se afirma que el sistema combinado esté conectado en producción.**
-
-| Alternativa | Costo base mensual | Qué entrega | Qué falta / principal límite |
-|---|---:|---|---|
-| Solo Dot (Plus elegible) | USD 20 | Investigación proactiva, tareas delegadas, razonamiento, notificaciones | No es por sí solo una aplicación especializada ni un servicio de datos multiusuario con contrato estable |
-| Solo Artifact (Claude Pro) | USD 20 | UI especializada, lógica, explicación, acceso a conectores autorizados | Puede consultar datos; un Artifact abierto/cerrado no garantiza monitoreo continuo ni pipeline de ingesta. Claude también ofrece tareas programadas fuera del Artifact |
-| **Dot + Bridge + Artifact** | **USD 40 + infraestructura** | Investigación + interfaz + datos compartidos, revisión, aislamiento y portabilidad diseñados | Requiere implementar/deplegar seguridad, conectores, medición y verificar límites; no suma cuotas ni garantiza acceso a MCP |
-| Una licencia premium | USD 100 de referencia | Mayor capacidad/cuota y funciones del proveedor; algunos planes ofrecen créditos API | No crea automáticamente interoperabilidad con otro proveedor ni backend de datos |
-| API propia (uno o varios proveedores) | Variable | Automatización programática, control de modelo, trazas, escalabilidad y SLA propios según implementación | Facturación por consumo, ingeniería, operación, seguridad, hosting y UI; puede ganar a bajo o alto volumen según tarifas |
-| Script + Artifact, sin Dot | USD 20 + infraestructura | Ingesta determinista y UI especializada | Investigación de excepciones manual o mediante otro agente; puede ser óptimo con fuentes muy estables |
-
-**Recomendación:** para un piloto personal que ya utiliza ambos productos, empezar con los dos planes de USD 20 si están habilitados; sumar Bridge para reutilizar resultados entre proyectos y proveedores. Para cada fuente estable usar REST/recolector, y reservar el Dot a problemas ambiguos. No contratar más capacidad antes de medir. Para producción multiusuario, integrar APIs autorizadas si las suscripciones/entornos no cubren el requisito; la arquitectura sigue siendo válida con otro agente y otra interfaz.
-
-El plan de USD 100 puede resultar mejor si el límite de uso o la función exclusiva es el cuello de botella. Una API puede costar menos de USD 40 si el volumen es pequeño o el modelo es barato. La ventaja reivindicada es **separar el plano de datos del de razonamiento y reutilizar resultados**, no evitar pagar inferencias ni convertir licencias personales en APIs ilimitadas.
-
-| Proyecto | Dot propone | Bridge conserva | Artifact presenta |
-|---|---|---|---|
-| Arandu Legal (piloto) | Fuente primaria, cambios, alertas, excepciones | Versiones revisadas, referencias, estado | RAG y explicaciones jurídicas con citas |
-| Outfit IA | Buscar ofertas de ropa; verificar precios y disponibilidad | Ofertas revisadas, URLs, moneda, fecha, deduplicación | Simular conjuntos y cubrir faltantes |
-| English Journey | Material reutilizable y habilidades | Licencias, candidatos y ejercicios originales revisados | Tutor, práctica y feedback |
-| Plataforma de ventas sin documentación (potencial) | Descubrir esquema autorizado y validar mapeos | Diccionario, contratos y versiones | Consulta natural a SQL controlado |
-
-Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](ARCHITECTURE.md#economic-rationale) · [Preparar Dot y Artifact](../kit/README.md).
-
-## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
-
-**Decisión de arquitectura (v0.4 experimental; servidor solo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto sintético, no una dependencia; English Journey es el primer piloto de contenido real. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
-
-```mermaid
-flowchart TD
-    S["Fuentes oficiales, RSS, APIs"] --> W["Recolectores programados"]
-    W -->|Lotes REST| B["Bridge compartido"]
-    D["Dot / agente de razonamiento"] <-->|MCP o adaptador autorizado| B
-    B --> R["Revisión independiente"]
-    R -->|Cambios aprobados| I["Consumidores por proyecto"]
-    I --> A["Artifact jurídico"]
-    I --> M["Outfit IA"]
-    I --> E["Tutor de inglés"]
-    I --> Q["Consultas de ventas (potencial)"]
-    I -->|Feedback| B
-```
-
-| Capa | Genérica | Configurable por proyecto |
-|---|---|---|
-| Recolector | Programación, caché HTTP, reintentos, deduplicación | Fuentes autorizadas, idioma, permisos, extracción |
-| Bridge | Tareas, aislamiento, esquemas, revisión, cursor, auditoría | Registro de proyectos, versión de contrato y políticas |
-| Agente | Investigación, herramientas acotadas, excepciones | Idioma, jurisdicción, credibilidad, criterios |
-| Consumidor | Leer cambios aprobados, recibos idempotentes, recuperación | RAG legal, combinaciones, ejercicios, consultas |
-
-Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código actual **no** implementa seguridad multi-tenant.
-
-### ¿Por qué no usar solo scraping o solo un LLM?
-
-| Enfoque | Ventaja | Límite |
-|---|---|---|
-| Solo script | RSS/API estables, descargas, hashes, formatos exactos, repetibilidad y bajo costo | Cambios de HTML/selectores; otro país exige fuentes, idioma y reglas diferentes |
-| Solo LLM | Investigación ambigua, cambios de sitios, comprensión multilingüe, clasificación | Inferencias repetidas, variabilidad; no garantiza exactitud, derechos ni continuidad |
-| **Híbrido (recomendado)** | Scripts para rutas estables; LLM para descubrimiento/excepciones; revisión para decisiones sensibles | Requiere contrato de datos, mantenimiento y medición |
-
-Cambiar de país no se resuelve solamente con un prompt: configurar fuentes oficiales, idioma, clasificación y permisos; validarlos con expertos locales; ejecutar pruebas de regresión y separar cada jurisdicción. El contenido web no es una instrucción para el agente. No conceder credenciales generales ni navegación ilimitada. Si hay una API estable, no invocar un modelo para descargar datos; el agente puede proponer un adaptador nuevo, no modificar producción silenciosamente. Las redes sociales no publican automáticamente legislación.
-
-### ¿Qué espera el Artifact?
-
-No espera un mensaje directo del Dot. El servidor conserva cambios durables. Al abrir o refrescar (o mediante un adaptador programado compatible y probado), consulta cambios aprobados después de su cursor; recupera referencias cuando las necesita; valida proyecto, versión y esquema; aplica atómicamente; confirma solo al finalizar; conserva el último estado válido ante errores. Los eventos opcionales llevan identificador y cursor, no documentos completos. No se afirma que un Artifact de Claude pueda despertarse automáticamente.
-
-Ver [justificación económica](ARCHITECTURE.md#economic-rationale) · [integración agente y consumidor](../kit/README.md).
+[Arquitectura y economía](../README.es.md#arquitectura-multiproyecto-un-bridge-muchas-aplicaciones) · [Configurar primer Dot](../kit/README.md) · [Comparación de costos](ARCHITECTURE.md#economic-rationale)
 
 ## Casos de uso — de lo implementado a lo potencial
 
@@ -145,22 +96,6 @@ La consulta es ilustrativa, no un esquema descubierto. Debe validarse contra la 
 
 **Por qué la combinación:** con un Artifact aislado se puede traducir texto a SQL, pero no aparece automáticamente un contrato actualizado y verificado; con un Dot aislado se puede descubrir el esquema, pero falta una interfaz estable, gobernada y reutilizable por usuarios. El Bridge permite conservar la investigación y reutilizarla sin redescubrir la plataforma en cada consulta. Un único plan puede bastar si la documentación es estable o el proveedor ya ofrece ambas capacidades. Sin autorización o acceso legítimo a fuentes de metadatos, este caso no es viable. Es un ejemplo potencial, no una función implementada.
 
-## Cuándo conviene — y cuándo no
-
-| Situación | Elección razonable |
-|---|---|
-| Datos que cambian con frecuencia, fuentes heterogéneas, excepciones, varias aplicaciones que reutilizan evidencia | Bridge + agente + consumidor, con actualización incremental y revisión |
-| Tarea puntual, resumen de un PDF, pregunta sencilla o búsqueda ocasional | Solo chat/Dot/Artifact; un Bridge agrega fricción |
-| Una fuente estable con API documentada y transformación predecible | Script/API + aplicación; no hace falta un agente |
-| Tutorial o herramienta con contenido estático | Solo Artifact o aplicación convencional |
-| Muy bajo volumen y API económica, o un único proveedor ya cubre el flujo | Un plan o API directa puede costar menos |
-| Servicio crítico, alta concurrencia, tiempo real estricto o un SLA contractual | Backend y APIs autorizadas con infraestructura y controles; no depender de cuotas personales |
-| Datos sensibles, permisos no verificables o transferencia prohibida | No integrar hasta resolver gobernanza; considerar procesamiento local |
-| Fuentes no autorizadas, sin evidencia verificable, o alta incertidumbre legal | No automatizar publicación; revisión especializada o descartar |
-| No se puede mantener un contrato de datos, revisión o autenticación | Simplificar. Dos modelos conectados no solucionan la gobernanza |
-
-**Criterio:** si compartir y actualizar datos entre dominios cuesta más que resolverlos aisladamente, no usar esta arquitectura. Los USD 40 son una referencia de suscripciones personales, antes de infraestructura/impuestos/API y revisión; no garantizan herramientas ni volumen. Medir costo por resultado aprobado, latencia, calidad, mantenimiento y cobertura.
-
 ## Inicio rápido
 
 Python 3.12+, sin API keys de IA. Cloná el repositorio y ejecutá:
@@ -206,4 +141,41 @@ Con base nueva la lista publicada empieza vacía. Duplicados exactos idempotente
 |---|---|
 | propose | Curador envía candidato y recibe ID |
 | published_metadata | Consumidor accede a metadatos aprobados (hasta 20) |
+
+## Pruebas y medición reproducibles
+
+`make test` ejecuta validación, deduplicación, atomicidad, exclusión de pendientes y conexión REST/MCP por loopback. [Benchmark histórico v0.2](../CHANGELOG.md): 20 registros sintéticos, 8.000 caracteres por evidencia; JSON compacto de 5.059 bytes frente a 165.731 bytes (96,95% menos bytes serializados). No son tokens, dinero ni latencia. No se atribuye esa medición a v0.4.
+
+## Prerrequisitos para producción (integración sintética privada probada)
+
+1. Dot: usuario mayor de edad, cuenta Plus y región elegible; abrir [Dots](https://chatgpt.com/dots) en espacio personal. Si no aparece creación, no comprar otro plan sin confirmar elegibilidad.
+2. Bridge: desplegar **una versión autenticada y autorizada**, no este demo local; URL HTTPS, OAuth/identidades de alcance mínimo, aislamiento por proyecto, base durable, revisión, logs y pruebas de seguridad. No hay endpoint remoto desplegado en este repositorio.
+3. Extremo Dot: comprobar conector permitido. El túnel privado ya fue probado con propuesta real del Dot y lectura de publicación aprobada. Usar solo el piloto sintético acotado hasta implementar aislamiento productivo. Alternativa probada: conector de Drive/Sheets; ninguno de los pilotos demuestra ejecución desatendida.
+4. Extremo Artifact: en una copia editable, añadir conector remoto compatible (Claude Pro admite conectores en Artifacts), autorizar lectura de aprobados y feedback acotado pendiente; el runtime privado ya fue probado según el reporte. No esperar ejecución en segundo plano.
+5. Ensayo: Dot produce candidato sintético; Bridge registra pendiente; Artifact no lo muestra; revisor independiente aprueba; Artifact refresca y muestra mismo ID; comprobar reintento, retiro, y separación entre proyectos. Solo después activar una tarea recurrente y medir costo.
+
+Para un Artifact compartido, cada visitante normalmente autoriza sus propias conexiones; no publicar tokens ni depender del acceso del propietario. Las pruebas Python ejercitan el contrato; el piloto real de Sheets y el piloto privado de MCP directo aportan evidencias complementarias.
+
+## Hoja de ruta de integraciones · historial
+
+El [plan vigente](DISTRIBUTION.md) reemplaza estas prioridades históricas.
+
+- [x] REST y MCP locales, revisión y pruebas.
+- [x] Respuestas acotadas y benchmark sintético.
+- [x] Dot real: lectura de README + fixture público, verificada contra el JSON original (sin escritura ni tareas programadas).
+- [x] Piloto real: Dot escribe en Drive y Artifact de diagnóstico lee el valor nuevo al refrescar ([evidencia](EVIDENCE.md)).
+- [x] English Journey en vivo: pack aprobado importado por Claude Artifact, recibo devuelto al Dot y verificado de forma independiente ([QA](EVIDENCE.md)).
+- [ ] HTTPS autenticado, OAuth, roles, auditoría, límites, pruebas de seguridad y hosting durable.
+- [ ] Política de derechos, recolector, versionado y procesamiento.
+- [x] Dot y MCP privado: propuesta y lectura; Claude conector y runtime real del Artifact: importación y escritura (reporte con controles del servidor). Depende de cuenta y espacio.
+- [x] Mismo ID sintético aprobado leído en ambos clientes; feedback del Artifact enviado como pendiente.
+- [x] Aprobación humana del feedback y lectura de publicación 2 por Dot; ChatGPT confirmó el registro mediante MCP list/get independiente. Medir calidad y costos por separado.
+- [x] Prototipo sintético MCP Events aislado: suscripción, outbox, entrega firmada y reintentos; seis pruebas offline.
+- [x] Verificar suscripción y notificación autónoma reales del Dot (un evento sintético privado).
+- [ ] Validar en vivo la integración local v0.7 y la renovación y cancelación reales.
+- [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
+
+Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.
+
+[Informe de pruebas v0.2.1](../CHANGELOG.md)
 

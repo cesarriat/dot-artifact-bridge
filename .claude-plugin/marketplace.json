@@ -1,0 +1,13 @@
+{
+  "name": "cesarriat-bridge",
+  "owner": {
+    "name": "César Riat"
+  },
+  "plugins": [
+    {
+      "name": "bridge-onboarding",
+      "source": "./distribution",
+      "description": "Check an existing Dot Artifact Bridge connection and resume from the last verified step."
+    }
+  ]
+}

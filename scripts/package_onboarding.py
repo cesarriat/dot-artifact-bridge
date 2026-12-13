@@ -1,0 +1,64 @@
+"""Build deterministic GitHub downloads using only the standard library."""
+import argparse
+import io
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "distribution"
+TARGET = ROOT / "downloads"
+NAME = "bridge-onboarding"
+
+
+def content(path):
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def package(files):
+    buf = io.BytesIO()
+    with ZipFile(buf, "w") as archive:
+        for path, data in sorted(files.items()):
+            archive.writestr(ZipInfo(path), data)
+    return buf.getvalue()
+
+
+def build(check=False):
+    skill_path = f"skills/{NAME}/SKILL.md"
+    skill = content(SOURCE / skill_path)
+    license_text = content(ROOT / "LICENSE")
+    manifest = content(SOURCE / "plugin.json")
+    claude = content(SOURCE / ".claude-plugin/plugin.json")
+    meta = json.loads(manifest)
+    if meta["name"] != NAME or json.loads(claude)["name"] != NAME:
+        raise ValueError("Plugin name mismatch")
+    if meta["extensions"]["com.openai"]["onboardingSkill"] != "./" + skill_path:
+        raise ValueError("Invalid onboarding path")
+    for folder in (".agents/plugins", ".claude-plugin"):
+        catalog = json.loads((ROOT / folder / "marketplace.json").read_bytes())
+        entry = next(item for item in catalog["plugins"] if item["name"] == NAME)
+        source = entry["source"]
+        if isinstance(source, dict):
+            source = source["path"]
+        if (ROOT / source).resolve() != SOURCE:
+            raise ValueError("Wrong plugin source")
+    bundles = {
+        "bridge-onboarding.zip": {f"{NAME}/SKILL.md": skill, f"{NAME}/LICENSE": license_text},
+        "bridge-onboarding-plugin.zip": {"plugin.json": manifest, skill_path: skill, "LICENSE": license_text},
+    }
+    for name, files in bundles.items():
+        data = package(files)
+        target = TARGET / name
+        if check:
+            if target.read_bytes() != data:
+                raise SystemExit(f"Rebuild {name}")
+        else:
+            TARGET.mkdir(exist_ok=True)
+            target.write_bytes(data)
+        print(name, len(data), "bytes")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    build(parser.parse_args().check)

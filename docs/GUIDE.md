@@ -1,92 +1,43 @@
-# Use cases, costs and technical guide
+# Technical guide and pilot history
 
-[Back to overview](../README.md)
+[Overview](../README.md) · [Install Bridge Onboarding](INSTALL.md) · [Current plan](DISTRIBUTION.md)
 
-Subscription amounts are illustrative scenarios. The local examples use contract v0.3. For event testing follow the [private pilot guide](PUBLICATION-PILOT.md).
+## Optional Google Sheets transport
 
-## The problem
+The adaptive English Journey pilot used the [Sheets kit](../kit/README.md). Only this route requires the steps below. The onboarding plugin and your own MCP connector can work without Google.
 
-A persistent research agent can gather information, while an existing AI application can teach, analyze or answer questions. They should not exchange every raw page through an LLM. This bridge gives them a common, review-gated data layer without assuming direct vendor-to-vendor APIs.
+### Prerequisites for Google Sheets (before the bootstrap)
 
-| Layer | Responsibility |
+1. In ChatGPT, open **Plugins / Apps → Google Drive → Connect**; sign in with the Google account that owns or can edit the test Sheet. [Official setup](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt).
+2. In Claude, enable **+ → Connectors → Google Sheets** and authorize the account that can access the same file. [Official setup](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Allow the connector in the Artifact runtime when requested.
+3. Use a **restricted** test spreadsheet; verify each runtime can read the challenge and append to its own input tab. A connected chat does not prove the Dot or Artifact has the same tools. If write access fails, check account, scopes and runtime availability, and report the error. Do not make the sheet public to bypass access controls.
+
+No custom MCP server or inference API key is required for this personal transport.
+
+## Historical pilot evidence
+
+**v0.4 kit · v0.3 protocol · REST-first, connector-first for personal use.** Created by César Riat; independent, not affiliated with OpenAI or Anthropic. [Specification](SPEC.md) · [QA and live evidence](EVIDENCE.md).
+
+| Verified capability | Status |
 |---|---|
-| Scheduled worker (planned) | Source allowlist, API/RSS first, permitted scraping, change detection, deduplication, REST batches |
-| Bridge (implemented locally) | Shared SQLite store, deterministic validation, pending/rejected/published states, bounded MCP results |
-| Dot (planned client) | Research exceptions, semantic curation, propose concise evidence through MCP |
-| Independent reviewer | Verify provenance, rights and suitability; approve or reject via REST |
-| Artifact (planned client) | Read approved evidence through MCP if supported; preserve existing LLM, UI and retrieval |
-| Optional events (planned) | Notify eligible, authorized agents with IDs; no assumption of automatic Artifact execution |
+| Dot reads GitHub | ✅ Observed |
+| Dot → Google Docs → Claude diagnostic Artifact | ✅ Write independently checked; Artifact read reported by author |
+| Dot → Sheets → English Artifact → Sheets → Dot | ✅ Live round trip: human-approved 10 exercises, matching receipt and Dot acknowledgement independently verified |
+| Dot → restricted Sheet → Apps Script human approval | ✅ 10-item pack, matching challenge, owner-only permissions, approved publication verified (2026-12-08 Argentina) |
+| Restricted Sheet → Claude Artifact → Feedback | ✅ Import receipt and pending 10-item session summary matched the approved pack and challenge; no public link permission (runtime reported by owner) |
+| Restricted adaptive loop: Artifact → Dot → Artifact | ✅ Approved summary → 8/8 targeted + 2/2 new, no repeated exercise sentences, matching second import receipt |
+| Local v0.4 SQLite + REST/MCP (protocol v0.3) | ✅ 16 tests; separate Python clients, not vendor products |
+| Dot → custom MCP → SQLite → human review → Dot | ✅ Private synthetic pilot, direct readback and matching ID/seq 1 |
+| Claude chat → authenticated HTTP MCP → same SQLite | ✅ Owner-reported live readback, matching record; access tests 401/404 |
+| Claude Artifact → custom MCP → SQLite feedback | ✅ Owner-reported runtime: six HTTP calls; pending synthetic summary, exact expected hash, no approval |
+| Approved Artifact feedback → Dot | ✅ Human review reported; Dot readback reported; independent MCP list/get confirmed seq 2 and exact feedback hash |
+| MCP Events | ✅ One real private subscription, accepted webhook and autonomous Dot notification verified; six offline tests |
+| Unattended operation, production OAuth/isolation, public plugin distribution | ⏳ Pending |
 
-**REST for bulk deterministic operations, MCP for selected agent interactions.** MCP is a protocol, not a model and not inherently a token bill. Large tool responses still consume model context. A second Dot acting solely as an MCP proxy adds another agent execution without clear benefit; use a conventional service as the MCP server. REST can also be invoked without a model.
+No inference API key used in these pilots; subscription quotas and infrastructure costs still apply. No public production endpoint. The two original pilots were ultimately link-editable; only non-sensitive test content was used. The English pilot succeeded after the owner enabled link editing; it is not a secure production channel. [Original pilot](EVIDENCE.md). [Try locally](#quick-start).
 
-## Why combine Dot + Bridge + Artifact?
 
-Compare complete solutions, not only a scraper versus an agent. Costs are personal subscription references; integration capabilities depend on eligibility, permissions and implementation. **The combined system is not claimed to be connected in production.**
-
-| Alternative | Monthly base cost | What it provides | Missing capabilities / limitation |
-|---|---:|---|---|
-| Dot only (eligible Plus) | $20 | Proactive research, delegated work, reasoning, notifications | Not by itself a specialized app or multi-user data service with a stable contract |
-| Artifact only (Claude Pro) | $20 | Specialized UI, logic, explanation, authorized connectors | Can query data; an Artifact does not guarantee continuous monitoring or ingestion while closed. Claude also offers scheduled tasks outside Artifacts |
-| **Dot + Bridge + Artifact** | **$40 + infrastructure** | Research + UI + designed shared data, review, isolation and portability | Requires security, hosting, connector validation and measurement; no merged quotas or guaranteed MCP eligibility |
-| One premium subscription | $100 reference | Higher capacity/quotas and provider features; some plans include API credits | Does not automatically provide cross-vendor interoperability or a data backend |
-| Custom API(s) | Metered, variable | Programmatic automation, model control, traces, scaling and operational guarantees as implemented | Usage billing, engineering, operations, security, hosting and UI; may win at low or high volume depending on rates |
-| Script + Artifact, no Dot | $20 + infrastructure | Deterministic ingestion and specialized UI | Manual exception handling or another agent; may be optimal for stable sources |
-
-**Recommendation:** for a personal pilot already using both products, start with the two $20 plans if eligible; add a Bridge for reuse across projects and vendors. Use REST/collectors for stable sources and reserve the Dot for ambiguity. Do not buy extra capacity before measuring. For a production multi-user product, use authorized APIs when subscriptions/environments do not meet requirements; the architecture remains valid with alternative agents and interfaces.
-
-A $100 plan may be better when capacity or an exclusive feature is the bottleneck. A metered API may cost less than $40 for small workloads or inexpensive models. The claimed advantage is **separating the data and reasoning planes and reusing results**, not evading inference charges or turning personal subscriptions into unlimited APIs.
-
-| Project | Dot proposes | Bridge stores | Artifact presents |
-|---|---|---|---|
-| Arandu Legal (pilot) | Primary sources, changes, alerts, exceptions | Reviewed versions, references, state | Legal RAG and cited explanations |
-| Outfit IA | Discover clothing offers; verify price and availability | Reviewed offers, URLs, currency, timestamp, deduplication | Simulate outfits and matching gaps |
-| English Journey | Reusable material and skills | License evidence, candidates, reviewed original exercises | Tutor, practice and feedback |
-| Undocumented sales platform (potential) | Authorized schema discovery and mapping validation | Dictionary, contracts and versions | Natural language to controlled SQL |
-
-These are design examples, not a security certification or evidence from real integrations. [Full cost model](ARCHITECTURE.md#economic-rationale) · [Dot and Artifact setup](../kit/README.md).
-
-## Multi-project architecture: one bridge, many applications
-
-**Architecture decision (v0.4 experimental; server remains localhost-only).** The bridge is domain-neutral. Arandu Legal is the first synthetic integration pilot, not a dependency; English Journey is the first real-content pilot. An English tutor, an outfit planner, retail intelligence or other application can reuse the same contract.
-
-```mermaid
-flowchart TD
-    S["Official sources, RSS, APIs"] --> W["Scheduled collectors"]
-    W -->|REST batches| B["Shared Bridge"]
-    D["Dot / reasoning agent"] <-->|MCP or authorized adapter| B
-    B --> R["Independent review"]
-    R -->|Approved deltas| I["Project-specific consumers"]
-    I --> A["Legal Artifact"]
-    I --> M["Outfit IA"]
-    I --> E["English tutor"]
-    I --> Q["Sales queries (potential)"]
-    I -->|Feedback| B
-```
-
-| Layer | Domain neutral | Project specific |
-|---|---|---|
-| Collector | Scheduling, HTTP caching, retries, dedupe | Source allowlist, locale, crawl permissions, parsing |
-| Bridge | Jobs, tenant/project isolation, schemas, review state, version cursor, audit | Project registry, schema version and policy |
-| Agent | Research workflow, bounded tools, exception handling | Language, jurisdiction, source credibility, task criteria |
-| Consumer | Pull approved deltas, idempotent receipts, last-good rollback | Legal RAG, outfit simulation, exercises, query interface |
-
-A project is identified by a server-authorized `project_id`. Do not authorize access based on a client-supplied string. Production must enforce separate reader, collector, agent and reviewer identities, rate limits and least privilege. The current code does **not** implement multi-tenant security.
-
-### Why not just use a scraper or just an LLM?
-
-| Approach | Best at | Main limitation |
-|---|---|---|
-| Script only | Stable RSS/API, downloading, checksums, exact formats, repeatable cheap operations | Breaks on changed HTML/selectors; a new country may require new sources, laws, language and mapping |
-| LLM only | Ambiguous research, changed websites, cross-language understanding, classification | Repeated inference, variable results; cannot guarantee correctness, rights, availability or uninterrupted operation |
-| **Hybrid (preferred)** | Scripts for stable paths, LLM for exceptions/discovery, review for sensitive decisions | Requires a maintained data contract and measured failure/review workflow |
-
-Changing jurisdiction is not solved just by a prompt: configure official source lists and language, validate classifications and rights with local expertise, run regression tests and keep sources and retrieval isolated. Treat web content as untrusted data, never agent instructions; no credential use or unrestricted browsing. If a stable API exists, do not call the model merely to fetch it. An LLM should propose a new adapter, not silently modify production. The legal pilot never publishes automatically from social media.
-
-### What the Artifact waits for
-
-The Artifact does **not** wait for a direct message from a Dot. A durable server stores changes. On open/refresh or a verified runtime-supported scheduled adapter, pull only approved changes after a cursor; fetch cited records on demand; verify schema/project/version; apply atomically; acknowledge after success; retain last-good state on failure. Event notification is optional and contains only project ID/cursor, not raw documents. No claim that Claude Artifacts automatically wake on events.
-
-See [economic case](ARCHITECTURE.md#economic-rationale) · [agent and consumer integration](../kit/README.md).
+[Architecture and economics](../README.md#multi-project-architecture-one-bridge-many-applications) · [First Dot setup](../kit/README.md) · [Cost comparison](ARCHITECTURE.md#economic-rationale)
 
 ## Use cases — existing applications and potential integrations
 
@@ -145,22 +96,6 @@ This query is illustrative, not a discovered schema. Validate the actual semanti
 
 **Why combine them:** an Artifact alone can translate text into SQL but does not automatically maintain a verified, current contract; a Dot alone can discover mappings but lacks a stable governed UI for users. The Bridge preserves the research so each query need not rediscover the platform. One subscription may suffice when documentation is stable or the provider offers both capabilities. Without authorization or legitimate metadata access, this case is not viable. This is a potential use case, not implemented functionality.
 
-## When to use it — and when not to
-
-| Situation | Reasonable choice |
-|---|---|
-| Frequently changing data, heterogeneous sources, exceptions, multiple apps reusing evidence | Bridge + agent + consumer with incremental refresh and review |
-| One-off task, PDF summary, simple question or occasional lookup | Chat/Dot/Artifact alone; a bridge adds friction |
-| Stable documented API and predictable transformation | Script/API + app; no agent needed |
-| Static tutorial or utility | Artifact or conventional app alone |
-| Very low volume and inexpensive API, or a single provider covers the workflow | One plan or direct API may cost less |
-| Mission-critical service, high concurrency, strict real time or contractual SLA | Authorized APIs and a proper backend; do not rely on personal quotas |
-| Sensitive data, unverifiable permissions or prohibited transfer | Do not integrate until governance is resolved; consider local processing |
-| Unauthorized sources, unverifiable evidence or substantial legal uncertainty | Do not automate publication; specialized review or discard |
-| No capacity to maintain data contracts, review or authentication | Simplify. Two connected models do not solve governance |
-
-**Decision rule:** if sharing and refreshing data across domains costs more than working independently, do not use this architecture. $40 is a personal subscription baseline before infrastructure/tax/API/review, not guaranteed capabilities or throughput. Measure cost per approved result, latency, quality, maintenance and coverage.
-
 ## Quick start
 
 Python 3.12+, no inference API keys. Clone the repository and run:
@@ -206,4 +141,41 @@ Use a fresh database for an empty published list. Exact duplicates are idempoten
 |---|---|
 | propose | Curator submits candidate; compact receipt |
 | published_metadata | Consumer reads approved metadata (up to 20) |
+
+## Reproducible tests and measurement
+
+`make test` exercises validation, duplicates, batch atomicity, pending isolation and REST/MCP on loopback. [Historical v0.2 benchmark](../CHANGELOG.md): 20 synthetic records, 8,000 evidence characters each; compact JSON was 5,059 bytes vs 165,731 bytes full (96.95% fewer serialized bytes). Not measured tokens, money or latency. This measurement is not attributed to v0.4.
+
+## Prerequisites for production integration (private synthetic integration tested)
+
+1. Dot: adult user, Plus account and eligible region; open [Dots](https://chatgpt.com/dots) in the personal workspace. If creation is not available, do not upgrade before checking eligibility.
+2. Bridge: deploy an **authenticated and authorized** version, not this local demo; HTTPS URL, OAuth/least-privileged identities, project isolation, durable database, review, audit and security tests. This repository has no deployed remote endpoint.
+3. Dot side: verify allowed connector. The private tunnel has been tested with a real Dot submission and approved readback. Use only the scoped synthetic pilot until production isolation is implemented. Tested fallback: Google Drive/Sheets connector; neither pilot proves unattended execution.
+4. Artifact side: editable duplicate, compatible remote connector (Claude Pro supports connectors in Artifacts), approved-read tools and bounded pending feedback submission; the specific private runtime has now been reported tested. Do not assume background execution.
+5. Acceptance: Dot produces synthetic candidate; Bridge records pending; Artifact cannot show it; independent reviewer approves; Artifact refreshes and shows same ID; test retry, retirement and cross-project isolation. Only then enable a recurring task and measure cost.
+
+For shared Artifacts, each visitor normally authorizes their connected apps; never publish credentials or depend on owner access. The Python tests exercise the contract; the live Sheets pilot and separate private direct-MCP pilot offer complementary evidence.
+
+## Connecting real clients: roadmap
+
+The [current plan](DISTRIBUTION.md) supersedes these historical priorities.
+
+- [x] Local REST + MCP service, state gate and tests.
+- [x] Bounded agent responses and reproducible synthetic benchmark.
+- [x] Real Dot: public README + fixture readback, checked against original JSON (no writes or scheduled tasks).
+- [x] Real pilot: Dot writes to Drive and diagnostic Artifact reads the new value on refresh ([evidence](EVIDENCE.md)).
+- [x] English Journey live: approved pack imported in Claude Artifact, receipt returned to Dot and independently checked ([QA](EVIDENCE.md)).
+- [ ] Authenticated HTTPS, OAuth, role enforcement, audit, rate limits, security tests and durable hosting.
+- [ ] Rights-aware source policy, collector, document versioning and ingestion.
+- [x] Private Dot MCP submission and readback; Claude custom connector and actual Artifact runtime import/write (runtime reported with server evidence). Account/workspace support varies.
+- [x] Same approved synthetic ID read in both clients; Artifact feedback submitted as pending.
+- [x] Human approves synthetic feedback; Dot reads publication 2; independent ChatGPT MCP list/get confirms the record. Cost and learning quality are separate future measurements.
+- [x] Isolated synthetic MCP Events prototype: subscription, outbox, signed delivery, retries; six offline tests.
+- [x] Verify actual Dot subscription and autonomous notification (one private synthetic event).
+- [ ] Validate v0.7 integrated delivery, renewal and cancellation live.
+- [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
+
+Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.
+
+[QA report v0.2.1](../CHANGELOG.md)
 
