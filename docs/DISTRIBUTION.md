@@ -1,6 +1,44 @@
 # Distribution roadmap / Roadmap de distribución
 
-2026-12-11 (Argentina) — design, updated with the closed private bidirectional MCP checkpoint and verified live v0.6 autonomous event pilot; not a deployed public service. The v0.4 private-Sheets kit and v0.5 synthetic MCP pilot remain distinct.
+## Decisión del 13 de diciembre de 2026 · Primero local
+
+**Prioridad de producto para la próxima iteración.** El asistente está en diseño. La [alfa v0.9](CONNECTED.md) aporta componentes reutilizables. Todavía falta validar su integración con cuentas reales. Esta decisión reemplaza el plan de empezar por una página pública de alta.
+
+**Objetivo para quien no programa.** Abrís un enlace de GitHub, elegís instalar, autorizás cada conexión y ves una prueba comprobable. El proyecto mantiene la [licencia MIT](../LICENSE). El autor del Bridge no recibe las claves del usuario. Los permisos, planes y posibles cargos de cada proveedor siguen siendo independientes.
+
+### Orden de entrega
+
+1. **Instalación local guiada.** Primero Windows. Publicar una versión fija con instalador firmado y suma de verificación. La alternativa asistida permite darle el enlace de esa versión a Claude Code con acceso local autorizado. Debe mostrar los cambios, pedir consentimiento, verificar el paquete y abrir el asistente. Un chat web sin acceso al equipo solo puede guiar. Evitar ejecutar código cambiante de main.
+2. **Conexión y prueba real.** Reutilizar el protocolo, las aprobaciones y la cola existentes. La skill explica el flujo, el complemento agrupa instrucciones y herramientas, y MCP permite operar el Bridge. Cada cliente debe demostrar su propio acceso.
+3. **Distribución.** Empaquetar las integraciones compatibles tras validar el recorrido en una máquina limpia. Verificar los requisitos de cada directorio antes de anunciar disponibilidad. La edición alojada queda como alternativa para equipos o actividad continua.
+
+### Pantallas del asistente local
+
+Cada paso muestra **pendiente, comprobando, verificado, requiere acción o error**. Ante un fallo, mostrar qué ocurrió, cómo corregirlo y un botón **Reintentar este paso**. Guardar el progreso sin secretos. Al reabrir, comprobar si los permisos siguen vigentes y reutilizar los resultados válidos. Una confirmación manual se identifica como tal.
+
+| Paso | Qué ve la persona | Qué comprueba el asistente antes de avanzar |
+|---|---|---|
+| 1. Preparar | Versión, requisitos y cambios previstos | Firma, integridad, compatibilidad y permisos de la carpeta. Si falla la firma, detenerse. |
+| 2. Iniciar | Abrir Bridge en este equipo | Servicio en `127.0.0.1`, almacenamiento privado y lectura de prueba. Si el puerto está ocupado, elegir otro libre. |
+| 3. Autorizar | Proveedor, proyecto y permisos solicitados | Preferir la pantalla oficial de autorización con OAuth y PKCE cuando corresponda. Comprobar el alcance mínimo y bloquear claves administrativas. Si el alcance es desconocido, pedir verificación. |
+| 4. Conectar Dot | Conectar y probar | Ver una solicitud MCP del cliente esperado con un desafío nuevo. Si solo responde el servicio local, indicar que falta la conexión remota. |
+| 5. Conectar Claude | Elegir el cliente que se usará | Confirmar lectura de un registro sintético aprobado desde el cliente elegido. Para un Artifact, exigir prueba desde su propia ejecución. |
+| 6. Probar el circuito | Revisar una propuesta y su devolución | Dot propone, una persona aprueba, el Artifact lee y devuelve feedback, una persona lo aprueba. Correlacionar la publicación con el evento automático y la respuesta del Dot. Un HTTP 2xx solo acredita recepción en el destino. |
+| 7. Administrar | Estado, detener, revocar y desinstalar | Comprobar cierre de procesos y revocación cuando se pueda verificar. Señalar revocaciones externas pendientes. Ofrecer conservar o eliminar los datos por separado. |
+
+**Límites de seguridad.** Servir la interfaz solo en loopback, validar Host y origen, proteger la sesión y las acciones contra CSRF. Mantener las credenciales imprescindibles en el almacén seguro del sistema. Nunca pedirlas por chat, enviarlas al autor ni incluirlas en URLs, repositorio, almacenamiento web o diagnósticos. Si hace falta una clave, usar una entrada local protegida fuera del chat. Mostrar qué información sale del equipo, hacia dónde y con qué permiso. Exportar diagnósticos depurados solo a pedido.
+
+**Conectividad.** El navegador local controla el Bridge. Un cliente en la nube necesita una ruta autorizada propia, por ejemplo un túnel compatible o un endpoint HTTPS autenticado bajo control del usuario. El túnel de OpenAI no habilita Claude. Mantener la interfaz de administración fuera del túnel. Si falta una ruta, mostrar qué cliente está bloqueado. Con el equipo apagado se interrumpe el servicio local.
+
+**Equipos sin permiso de instalación.** Ofrecer un Artifact como guía de último recurso si la organización lo permite. Usar únicamente conectores ya autorizados o datos sintéticos de ejemplo. Sin conector compatible, mostrar modo demostración. Nunca pedir claves ni eludir políticas. Esta excepción se refiere al instalador. Los Artifacts siguen siendo aplicaciones consumidoras habituales.
+
+**Criterio de salida.** Una instalación limpia debe completar el circuito sin terminal, edición de archivos ni envío de claves al mantenedor. Probar además permiso denegado, reinicio, reintento sin duplicados, revocación y desinstalación. Registrar versión y evidencia depurada. Los pilotos anteriores conservan su evidencia. La prueba nueva que falta une aprobación y notificación en vivo sin emisión manual.
+
+### English summary · Local setup first
+
+The next deliverable is a Windows-first, loopback-only setup wizard, still in design. Start from a pinned GitHub release with a signed installer or an authorized local Claude Code session. Check prerequisites, local storage, scoped provider access, Dot and Claude independently, then correlate human approval with an automatic event and a Dot response. Provide actionable errors, step-level retry, resume, redacted diagnostics and revocation. Keep secrets in the OS vault. Never send them to the maintainer. Cloud clients need separately authorized network paths. A workplace Artifact can guide setup only where policy permits. Hosted service and directory distribution remain optional.
+
+## Optional hosted deployment and directory distribution
 
 ## One service, two installation surfaces
 
@@ -11,12 +49,12 @@ flowchart LR
   W["Deterministic worker"] -->|REST batches| B
   B <-->|review queue| H["Human / authorized reviewer"]
   B -->|signed event, authorized subscription| D
-  B --> P["PostgreSQL + durable outbox (planned)"]
+  B --> P["PostgreSQL + durable outbox"]
 ```
 
 A skill is portable workflow guidance, not a server or a permission grant. MCP exposes typed capabilities. REST handles bulk deterministic work. A plugin is a distribution bundle of skills and/or MCP configuration. An Artifact is an application interface; its access to a custom connector must be tested in that runtime. The private synthetic runtime read/write was reported successful with server-side evidence; production compatibility still needs validation. A public directory listing is not permission to read anybody's data.
 
-## Recommended product flow (ES)
+## Flujo opcional para la edición alojada
 
 1. El usuario abre una página de inicio del Bridge con dos botones de instalación (uno por proveedor) y opción self-hosted.
 2. Instala el complemento de ChatGPT; inicia sesión mediante OAuth en el Bridge y autoriza únicamente los scopes necesarios.
@@ -67,7 +105,7 @@ Production safety: choose OAuth principals/roles on the server; never trust a cl
 
 Describe the project as an independent open-source interoperability framework. Do not use the logo or product names to imply endorsement. The public source, decision log, evidence, reproducible tests and eventual installation links are distinct from production deployment. Give both providers honest capability boundaries. Support: https://cesarriat.com.
 
-## Next milestones
+## Evidence and remaining milestones
 
 - [x] Private MCP round trip, autonomous Dot notification and original screenshot archived.
 - [x] Local test services stopped and temporary consumer access removed, according to the operator. Evidence retained privately.
@@ -78,8 +116,9 @@ Describe the project as an independent open-source interoperability framework. D
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
-- [ ] Configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
-- [ ] Ship two install packages and one onboarding page. Obtain publisher reviews before advertising directory availability.
+- [ ] Build and validate the local wizard described above before public onboarding.
+- [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
+- [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 
 ## Hosted design proposal / Diseño de despliegue
 

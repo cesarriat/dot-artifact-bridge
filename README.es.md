@@ -1,5 +1,7 @@
 # Dot Artifact Bridge
 
+**Próxima prioridad · [Instalación local guiada](docs/DISTRIBUTION.md)** (en diseño). Desde GitHub, el asistente abrirá una miniweb en tu equipo y verificará cada conexión. Vos controlás las credenciales. La edición alojada será opcional.
+
 **v0.9 alfa · [Panel, MCP y eventos con PostgreSQL](docs/CONNECTED.md)**
 
 Un revisor aprueba un resumen y el Bridge avisa a los suscriptores del proyecto. Las pruebas usan PostgreSQL y Chrome con un proveedor de identidad y un receptor de eventos simulados. Sigue pendiente la conexión de esta versión con cuentas reales.
@@ -25,7 +27,7 @@ Un revisor aprueba un resumen y el Bridge avisa a los suscriptores del proyecto.
 | **Plugin o complemento** | Empaqueta las capacidades para que los usuarios puedan instalarlas fácilmente. |
 | **MCP Events** | Permite activar procesos del Dot cuando sucede un evento compatible (piloto privado v0.6 en vivo verificado: webhook firmado y notificación autónoma). |
 
-### Distribución pública — un backend, dos paquetes
+### Edición alojada opcional y distribución en directorios
 
 ```mermaid
 flowchart LR

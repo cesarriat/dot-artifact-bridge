@@ -1,6 +1,6 @@
 # Engineering log / Bitácora de ingeniería
 
-Updated: 2026-12-11 (Argentina). Maintainer: César Riat — https://cesarriat.com.
+Updated: 2026-12-13 (Argentina). Maintainer: César Riat — https://cesarriat.com.
 
 This is a decision and evidence log, not a transcript or production-readiness claim. "Observed" means independently checked through a tool, database, or CI; "reported" means the owner supplied a runtime result from Dot or Claude/Claude Code. Live results refer to a controlled personal pilot. No credentials, private URLs, identities of learners, or real legal documents are included.
 
@@ -98,3 +98,9 @@ No live identity provider, public endpoint, marketplace submission or PostgreSQL
 [CI 48971943759](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48971943759) on code 394d0cf passed. Windows and Ubuntu each passed 41 tests and five subtests, with two warnings. The nine tests skipped there passed separately in the PostgreSQL job with one warning. Node passed eight vectors and nine adapter checks. The image built and Compose configuration validated without starting a deployment.
 
 The MCP Python client initialized and read the scoped tool list. An independent synthetic RPC test covered proposal, review, subscription, failed delivery and retry with identical ID, approved lookup, repeated cancellation and cascading revocation. Chrome rejected an invalid OAuth state and completed PKCE against an injected test issuer. The HTTP callback was simulated. No external identity account, tunnel, cloud or marketplace was activated. [Deployment notes and remaining gates](CONNECTED.md).
+
+## 2026-12-13 — Local onboarding first / Instalación local guiada
+
+**Decisión de diseño.** Priorizamos una miniweb local para reducir los pasos manuales sin centralizar credenciales de terceros. GitHub distribuye el paquete. Cada persona autoriza sus conexiones. El alojamiento continuo queda como opción. La guía de instalación en un Artifact se reserva para entornos sin instalación permitida y con autorización de la organización.
+
+**Evidence boundary.** [Roadmap](DISTRIBUTION.md) updated. No installer shipped, infrastructure provisioned or live tests repeated. The next integration test must link human approval to an automatic notification in the same live run.

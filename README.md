@@ -1,5 +1,7 @@
 # Dot Artifact Bridge
 
+**Next priority · [Guided local setup](docs/DISTRIBUTION.md)** (planned). Start from GitHub and verify each connection on your computer. Credentials stay under your control. Hosted deployment is optional.
+
 **v0.9 alpha · [Review, MCP and PostgreSQL events](docs/CONNECTED.md)**
 
 When a reviewer approves a summary, the Bridge queues notifications for project subscribers. Tests use PostgreSQL and Chrome with simulated identity and webhook services. Live account integration for this version is pending.
@@ -25,7 +27,7 @@ When a reviewer approves a summary, the Bridge queues notifications for project 
 | **Plugin / extension** | Packages capabilities for easy installation by users. |
 | **MCP Events** | Enables Dot workflows to react to compatible events (v0.6 private live pilot verified: signed webhook and autonomous Dot notification). |
 
-### Public distribution — one backend, two packages
+### Optional hosted edition and directory distribution
 
 ```mermaid
 flowchart LR
