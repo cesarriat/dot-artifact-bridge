@@ -1,6 +1,6 @@
 # Dot Artifact Bridge
 
-**Próxima prioridad · [Instalación local guiada](docs/DISTRIBUTION.md)** (en diseño). Desde GitHub, el asistente abrirá una miniweb en tu equipo y verificará cada conexión. Vos controlás las credenciales. La edición alojada será opcional.
+**[Próximos pasos](docs/DISTRIBUTION.md)** · Primero la Skill existente, después MCP y luego el plugin. La miniweb queda para más adelante si hace falta.
 
 **v0.9 alfa · [Panel, MCP y eventos con PostgreSQL](docs/CONNECTED.md)**
 

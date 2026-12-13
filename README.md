@@ -1,6 +1,6 @@
 # Dot Artifact Bridge
 
-**Next priority · [Guided local setup](docs/DISTRIBUTION.md)** (planned). Start from GitHub and verify each connection on your computer. Credentials stay under your control. Hosted deployment is optional.
+**[Next steps](docs/DISTRIBUTION.md)** · Review the existing Skill, then verify MCP compatibility and package the plugin. A local setup wizard remains optional.
 
 **v0.9 alpha · [Review, MCP and PostgreSQL events](docs/CONNECTED.md)**
 

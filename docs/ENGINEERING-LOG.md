@@ -99,8 +99,12 @@ No live identity provider, public endpoint, marketplace submission or PostgreSQL
 
 The MCP Python client initialized and read the scoped tool list. An independent synthetic RPC test covered proposal, review, subscription, failed delivery and retry with identical ID, approved lookup, repeated cancellation and cascading revocation. Chrome rejected an invalid OAuth state and completed PKCE against an injected test issuer. The HTTP callback was simulated. No external identity account, tunnel, cloud or marketplace was activated. [Deployment notes and remaining gates](CONNECTED.md).
 
-## 2026-12-13 — Local onboarding first / Instalación local guiada
+## 2026-12-13 — Local onboarding first / Propuesta inicial, postergada
 
 **Decisión de diseño.** Priorizamos una miniweb local para reducir los pasos manuales sin centralizar credenciales de terceros. GitHub distribuye el paquete. Cada persona autoriza sus conexiones. El alojamiento continuo queda como opción. La guía de instalación en un Artifact se reserva para entornos sin instalación permitida y con autorización de la organización.
 
 **Evidence boundary.** [Roadmap](DISTRIBUTION.md) updated. No installer shipped, infrastructure provisioned or live tests repeated. The next integration test must link human approval to an automatic notification in the same live run.
+
+## 2026-12-13 — Orden corregido / Revised priorities
+
+Primero la Skill existente, después MCP y luego el plugin. Evaluar la miniweb únicamente si persiste una dificultad concreta. Reutilizar la evidencia anterior y verificar solo el cambio pendiente de cada paso. [Plan vigente](DISTRIBUTION.md).

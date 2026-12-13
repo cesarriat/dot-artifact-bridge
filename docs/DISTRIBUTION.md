@@ -1,16 +1,22 @@
 # Distribution roadmap / Roadmap de distribución
 
-## Decisión del 13 de diciembre de 2026 · Primero local
+## Prioridad vigente · 13 de diciembre de 2026
 
-**Prioridad de producto para la próxima iteración.** El asistente está en diseño. La [alfa v0.9](CONNECTED.md) aporta componentes reutilizables. Todavía falta validar su integración con cuentas reales. Esta decisión reemplaza el plan de empezar por una página pública de alta.
+Avanzar de a un componente por vez. La miniweb se evaluará después del plugin, únicamente si queda un problema concreto de instalación.
 
-**Objetivo para quien no programa.** Abrís un enlace de GitHub, elegís instalar, autorizás cada conexión y ves una prueba comprobable. El proyecto mantiene la [licencia MIT](../LICENSE). El autor del Bridge no recibe las claves del usuario. Los permisos, planes y posibles cargos de cada proveedor siguen siendo independientes.
+| Orden | Trabajo | Verificación mínima |
+|---|---|---|
+| 1 · Skill | Revisar la [guía existente](../distribution/skills/bridge-onboarding/SKILL.md) para que una persona pueda empezar sin programar. | Contrastar sus instrucciones con las herramientas disponibles. Si falta acceso, debe indicarlo sin pedir secretos ni aprobar registros. |
+| 2 · MCP | Reutilizar el servidor y los permisos ya probados. | Comprobar únicamente la operación que haya cambiado o carezca de evidencia en la versión elegida. |
+| 3 · Plugin | Empaquetar la Skill y la configuración MCP compatible con cada cliente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
 
-### Orden de entrega
+Usar la [bitácora](ENGINEERING-LOG.md) antes de pedir otra prueba. Si falla un paso, corregir y reintentar solo ese paso. Reservar las intervenciones humanas para permisos o decisiones necesarias. La aprobación que dispara una notificación en vivo sigue pendiente como prueba de automatización independiente.
 
-1. **Instalación local guiada.** Primero Windows. Publicar una versión fija con instalador firmado y suma de verificación. La alternativa asistida permite darle el enlace de esa versión a Claude Code con acceso local autorizado. Debe mostrar los cambios, pedir consentimiento, verificar el paquete y abrir el asistente. Un chat web sin acceso al equipo solo puede guiar. Evitar ejecutar código cambiante de main.
-2. **Conexión y prueba real.** Reutilizar el protocolo, las aprobaciones y la cola existentes. La skill explica el flujo, el complemento agrupa instrucciones y herramientas, y MCP permite operar el Bridge. Cada cliente debe demostrar su propio acceso.
-3. **Distribución.** Empaquetar las integraciones compatibles tras validar el recorrido en una máquina limpia. Verificar los requisitos de cada directorio antes de anunciar disponibilidad. La edición alojada queda como alternativa para equipos o actividad continua.
+**English summary.** Start with the existing Skill, then reuse MCP and package the plugin. Verify only changed or unproven behavior. Revisit a local wizard only if installation friction remains.
+
+## Idea postergada · Asistente local opcional
+
+Conservar este diseño como referencia. No condiciona la distribución del plugin. Si se justifica, ofrecer una versión firmada desde GitHub y asistencia opcional con Claude Code autorizado en el equipo.
 
 ### Pantallas del asistente local
 
@@ -33,10 +39,6 @@ Cada paso muestra **pendiente, comprobando, verificado, requiere acción o error
 **Equipos sin permiso de instalación.** Ofrecer un Artifact como guía de último recurso si la organización lo permite. Usar únicamente conectores ya autorizados o datos sintéticos de ejemplo. Sin conector compatible, mostrar modo demostración. Nunca pedir claves ni eludir políticas. Esta excepción se refiere al instalador. Los Artifacts siguen siendo aplicaciones consumidoras habituales.
 
 **Criterio de salida.** Una instalación limpia debe completar el circuito sin terminal, edición de archivos ni envío de claves al mantenedor. Probar además permiso denegado, reinicio, reintento sin duplicados, revocación y desinstalación. Registrar versión y evidencia depurada. Los pilotos anteriores conservan su evidencia. La prueba nueva que falta une aprobación y notificación en vivo sin emisión manual.
-
-### English summary · Local setup first
-
-The next deliverable is a Windows-first, loopback-only setup wizard, still in design. Start from a pinned GitHub release with a signed installer or an authorized local Claude Code session. Check prerequisites, local storage, scoped provider access, Dot and Claude independently, then correlate human approval with an automatic event and a Dot response. Provide actionable errors, step-level retry, resume, redacted diagnostics and revocation. Keep secrets in the OS vault. Never send them to the maintainer. Cloud clients need separately authorized network paths. A workplace Artifact can guide setup only where policy permits. Hosted service and directory distribution remain optional.
 
 ## Optional hosted deployment and directory distribution
 
@@ -116,7 +118,7 @@ Describe the project as an independent open-source interoperability framework. D
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
-- [ ] Build and validate the local wizard described above before public onboarding.
+- [ ] Review the existing Skill, verify MCP compatibility, then package the plugin.
 - [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 
