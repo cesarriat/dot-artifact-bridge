@@ -42,7 +42,7 @@ python -I scripts/setup_bridge.py --client claude
 
 Installs `bridge-local@cesarriat-local` with one local MCP server. The GitHub catalog offers `bridge-onboarding` for guidance only. [Steps and permissions](deploy/setup-plan.json).
 
-**Verified scope.** Codex CLI on Linux discovered five local tools. Windows and Claude Code installation are unverified. A cloud Dot and Artifact each require a separately authorized connection. [Private pilot](docs/PUBLICATION-PILOT.md).
+**Verified scope.** Codex CLI on Linux discovered five local tools. Claude Code 2.1.346 installation was reported on Linux with one Skill and one MCP server. An authenticated Claude session and Windows installation remain unverified. A cloud Dot and Artifact each require a separately authorized connection. [Private pilot](docs/PUBLICATION-PILOT.md).
 
 **Organizations.** Use an organization-controlled service with identity, project permissions and audit logs. The [enterprise architecture](docs/CONNECTED.md) is under evaluation. Keep real data out of the pilot.
 

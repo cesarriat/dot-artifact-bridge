@@ -24,7 +24,7 @@ La instalación local crea un entorno virtual, una base SQLite de pruebas y un c
 
 ## Comandos / Commands
 
-Desde la raíz del ZIP extraído o del repositorio, elegí un comando. From the extracted root or checkout, choose one command. Windows can use `py -3.12` instead of `python`.
+Desde la raíz del ZIP extraído o del repositorio, elegí un comando. From the extracted root or checkout, choose one command. Windows · Usá una cuenta estándar, sin elevar permisos. Run as a standard user. The launcher checks `py -3.12`, `py -3`, then `python` for Python 3.12+.
 
 ```sh
 python -I scripts/setup_bridge.py --client codex
@@ -77,11 +77,11 @@ GitHub distribution only. [OpenAI package reference](https://developers.openai.c
 | Package | Evidence | Open check |
 |---|---|---|
 | `bridge-onboarding@cesarriat-bridge` | Reported by the operator at `9f376cc` with Claude Code 2.1.346 in an isolated profile. Installed 0.1.0, one Skill, zero MCP servers. | No signed-in session or 0.2.0 validation in that report. |
-| `bridge-local@cesarriat-local` | Separate installer, local stdio server and one Skill. Codex CLI discovered five tools on Linux. | Claude Code client discovery and Windows installation. |
+| `bridge-local@cesarriat-local` | Separate installer, local stdio server and one Skill. Codex CLI discovered five tools on Linux. | Authenticated Claude session and Windows installation. |
 
-**Prueba mínima de Claude Code** · Usá un perfil temporal aislado y una ruta nueva para `--home`. Desde el ZIP local extraído ejecutá `python -I scripts/setup_bridge.py --client claude --home RUTA_NUEVA`. Revisá `claude plugin list` y `claude plugin details bridge-local@cesarriat-local`. En una sesión autorizada, solo consultá `server_info`. Si no hay sesión, informá únicamente lo que verificaste. No abras túneles.
+**Claude Code 2.1.346 · f0c81aa** · El operador reportó que en Linux el plugin local se instaló con una Skill y un servidor MCP. El comando del servidor expuso cinco herramientas. Se verificaron la segunda ejecución y permisos 700/600. Esa prueba queda registrada. Cuando haya una sesión iniciada, revisá `/mcp` y consultá solo `server_info`. No hace falta reinstalar ni abrir túneles.
 
-**Local permissions** · Use a new path. Windows setup uses PowerShell to restrict a newly created directory to the current user and verifies its ACL on reuse. If policy blocks scripts or an existing directory is shared, stop and choose an approved environment. Do not bypass policy. Unix setup requires owner-only permissions.
+**Windows** · Setup creates a new directory directly with the Windows security API. It verifies the owner and protected ACL before writing installation files. No PowerShell execution policy change is required. If an existing directory fails validation, choose a new path. Keep previous data untouched.
 
 [Setup plan](../deploy/setup-plan.json) · Execute only the authorized step. Null commands describe manual boundaries. The plan is not an unattended runner. Use **Dot Artifact Bridge** as the connector display name for a new private test. Keep existing connections unchanged.
 

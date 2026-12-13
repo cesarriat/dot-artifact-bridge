@@ -30,12 +30,20 @@ class SetupBoundaries(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform == "win32", "Windows ACL")
     def test_windows_private_home(self):
-        import subprocess
+        import runpy
+        ensure = runpy.run_path(str(ROOT / "scripts/windows_home.py"))["ensure_private"]
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder) / "private home"
-            root.mkdir()
-            command = ["powershell.exe", "-NonInteractive", "-NoProfile", "-File",
-                       str(ROOT / "scripts/private_home.ps1"), str(root)]
-            subprocess.run([*command, "-Fresh"], check=True, timeout=20)
+            ensure(root)
             (root / "sentinel").touch()
-            subprocess.run(command, check=True, timeout=20)
+            ensure(root)
+            self.assertTrue((root / "sentinel").exists())
+            with self.assertRaises(PermissionError):
+                ensure(Path(folder))
+
+    def test_no_script_policy_dependency(self):
+        with ZipFile(ROOT / "downloads/bridge-local.zip") as archive:
+            self.assertIn("bridge-local/scripts/windows_home.py", archive.namelist())
+            self.assertFalse(any(path.endswith(".ps1") for path in archive.namelist()))
+            self.assertNotIn(b"powershell", archive.read("bridge-local/scripts/setup_bridge.py").lower())
+            self.assertIn(b'"py -3"', archive.read("bridge-local/setup-windows.cmd"))

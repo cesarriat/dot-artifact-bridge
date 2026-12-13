@@ -1,15 +1,127 @@
 {
-  "version": 1,
+  "version": 2,
   "connector_label": "Dot Artifact Bridge",
   "default_scope": "local-only",
+  "variables": {
+    "extracted": "Absolute path to the extracted bridge-local directory",
+    "home": "Absolute private installation directory, same path for every step",
+    "private": "{home}",
+    "python": "Absolute path to Python 3.12+",
+    "runtime_python": {
+      "windows": "{home}/runtime/Scripts/python.exe",
+      "posix": "{home}/runtime/bin/python"
+    },
+    "client": [
+      "claude",
+      "codex"
+    ]
+  },
+  "execution": "Substitute each argument as a literal, shell=false. Require exit code and every stdout marker. A null command stops automation. Registration requires consent and does not prove tool discovery.",
   "steps": [
-    {"id":"prepare","requires_human":false,"cwd":"extracted","command":"python -I scripts/setup_bridge.py --client prepare","verify":"Local MCP OK and private catalog path","rollback":"Leave the isolated directory offline. Keep previous pilots untouched."},
-    {"id":"register","requires_human":true,"cwd":"extracted","command":"python -I scripts/setup_bridge.py --client {client}","choices":["claude","codex"],"verify":"Client lists bridge-local@cesarriat-local and five MCP tools","rollback":"Disable bridge-local in the chosen client."},
-    {"id":"check","requires_human":false,"cwd":"private","command":"{runtime_python} -I bridge.py check","verify":"Five tools, synthetic only, human review required","rollback":"Temporary stdio process exits after the check."},
-    {"id":"tunnel","requires_human":true,"command":null,"verify":"Operator confirms restricted Tunnels Read + Use credential and trusted callback host locally","rollback":"Stop the client and revoke dedicated credential if unused."},
-    {"id":"dot","requires_human":true,"command":null,"verify":"User authorizes ChatGPT plugin and one subscription on the v0.7 adapter","rollback":"Unsubscribe before stopping the adapter."},
-    {"id":"consumer","requires_human":true,"command":null,"verify":"Authorized HTTPS endpoint, unauthorized request denied, four consumer tools, no review endpoint","rollback":"Remove connector, stop endpoint and revoke consumer token."},
-    {"id":"artifact","requires_human":true,"command":null,"verify":"Artifact reads approved synthetic pack and sends one pending summary with permission","rollback":"Disable connector. Preserve audit records."},
-    {"id":"review","requires_human":true,"command":null,"verify":"Human approves exact summary with YES. Match publication and autonomous Dot event without manual emission.","rollback":"Published records are immutable. Stop and investigate discrepancies."}
+    {
+      "id": "prepare",
+      "requires_human": false,
+      "cwd": "extracted",
+      "command": [
+        "{python}",
+        "-I",
+        "scripts/setup_bridge.py",
+        "--client",
+        "prepare",
+        "--home",
+        "{home}"
+      ],
+      "verify": "Local MCP OK and private catalog path",
+      "rollback": "Leave the isolated directory offline. Keep previous pilots untouched.",
+      "success": {
+        "exit_code": 0,
+        "stdout_contains": [
+          "Local MCP OK. Five tools, synthetic only, human review required.",
+          "Local catalog:"
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "requires_human": true,
+      "cwd": "extracted",
+      "command": [
+        "{python}",
+        "-I",
+        "scripts/setup_bridge.py",
+        "--client",
+        "{client}",
+        "--home",
+        "{home}"
+      ],
+      "choices": [
+        "claude",
+        "codex"
+      ],
+      "verify": "Client lists bridge-local@cesarriat-local and five MCP tools",
+      "rollback": "Disable bridge-local in the chosen client.",
+      "success": {
+        "exit_code": 0,
+        "stdout_contains": [
+          "Local MCP OK. Five tools, synthetic only, human review required.",
+          "Local catalog:",
+          "registration steps recorded."
+        ]
+      }
+    },
+    {
+      "id": "check",
+      "requires_human": false,
+      "cwd": "private",
+      "command": [
+        "{runtime_python}",
+        "-I",
+        "bridge.py",
+        "check"
+      ],
+      "verify": "Five tools, synthetic only, human review required",
+      "rollback": "Temporary stdio process exits after the check.",
+      "success": {
+        "exit_code": 0,
+        "stdout_contains": [
+          "Local MCP OK. Five tools, synthetic only, human review required."
+        ]
+      }
+    },
+    {
+      "id": "tunnel",
+      "requires_human": true,
+      "command": null,
+      "verify": "Operator confirms restricted Tunnels Read + Use credential and trusted callback host locally",
+      "rollback": "Stop the client and revoke dedicated credential if unused."
+    },
+    {
+      "id": "dot",
+      "requires_human": true,
+      "command": null,
+      "verify": "User authorizes ChatGPT plugin and one subscription on the v0.7 adapter",
+      "rollback": "Unsubscribe before stopping the adapter."
+    },
+    {
+      "id": "consumer",
+      "requires_human": true,
+      "command": null,
+      "verify": "Authorized HTTPS endpoint, unauthorized request denied, four consumer tools, no review endpoint",
+      "rollback": "Remove connector, stop endpoint and revoke consumer token."
+    },
+    {
+      "id": "artifact",
+      "requires_human": true,
+      "command": null,
+      "verify": "Artifact reads approved synthetic pack and sends one pending summary with permission",
+      "rollback": "Disable connector. Preserve audit records."
+    },
+    {
+      "id": "review",
+      "requires_human": true,
+      "command": null,
+      "verify": "Human approves exact summary with YES. Match publication and autonomous Dot event without manual emission.",
+      "rollback": "Published records are immutable. Stop and investigate discrepancies."
+    }
   ]
 }

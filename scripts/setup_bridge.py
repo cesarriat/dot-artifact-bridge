@@ -78,16 +78,15 @@ def main():
     if os.name != "nt":
         os.umask(0o077)
     home = home.resolve()
-    try:
-        home.mkdir(mode=0o700, parents=True)
-        fresh = True
-    except FileExistsError:
-        fresh = False
     if os.name == "nt":
-        powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-        subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-File",
-                        str(ROOT / "scripts/private_home.ps1"), str(home), *(["-Fresh"] if fresh else [])],
-                       check=True, timeout=20)
+        import runpy
+        windows = runpy.run_path(str(ROOT / "scripts/windows_home.py"))
+        try:
+            windows["ensure_private"](home)
+        except OSError as exc:
+            parser.error(f"Private directory unavailable. Use a new path as a standard user. {exc}")
+    else:
+        home.mkdir(mode=0o700, parents=True, exist_ok=True)
     if os.name != "nt" and (home.stat().st_mode & 0o077 or home.stat().st_uid != os.getuid()):
         parser.error("Directory must be private and owned by the current user")
     marker = home / ".bridge-local"
@@ -116,7 +115,7 @@ def main():
     shutil.copyfile(ROOT / "scripts/local_runtime.py", runner)
     catalog = generate(home, python, runner)
     subprocess.run([str(python), "-I", str(runner), "check"], timeout=45, check=True)
-    print("Local catalog:", catalog)
+    print("Local catalog:", catalog, flush=True)
     if args.client != "prepare":
         register(args.client, catalog)
 
