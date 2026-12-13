@@ -114,3 +114,9 @@ Primero la Skill existente, después MCP y luego el plugin. Evaluar la miniweb �
 La [guía](../distribution/skills/bridge-onboarding/SKILL.md) ahora distingue consulta de estado, lectura y escritura, conserva el punto de reanudación y evita generar desafíos al revisar avances. La versión 0.9 usa `get_publication` con `id`. Los pilotos 0.5 y 0.7 usan `get_demo_record` con `record_id`. El piloto 0.6 se limita a eventos.
 
 Static checks against source at `5e61ece` covered frontmatter, v0.5 tools, consumer restrictions, event names, v0.7 tools, workspace tools, ID arguments and exercise fields. No live calls, installation or directory submission. Observe the next requested operation in its actual client instead of replaying previous pilots.
+
+## 2026-12-13 — Private MCP target / Prueba pendiente
+
+Elegimos SQLite v0.7 para aislar la pregunta pendiente. ¿La aprobación de un resumen activa al Dot sin un pedido posterior? Reservamos PostgreSQL para el despliegue alojado. La [guía](PUBLICATION-PILOT.md) permite retomar un resumen pendiente. El comando local `approve-notify` exige una sola entrega en cola dentro de la transacción. La aprobación sin conexión sigue disponible.
+
+Local validation used temporary data and simulated delivery. The tests cover expired and multiple subscriptions, rollback, retry with the same pending ID and cancellation with URL-only delivery. Explicit invalid modes are rejected. No live provider delivery, public release or credential change was performed.

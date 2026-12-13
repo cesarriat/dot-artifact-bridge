@@ -8,9 +8,9 @@ set "DATA=%LOCALAPPDATA%\DotArtifactBridge\pilot-v07"
 if not defined LOCALAPPDATA goto usage
 if /I "%~1"=="test" goto test
 if /I "%~1"=="consumer" goto consumer
-for %%A in (serve status pending approve reject) do if "%~1"=="%%A" goto run
+for %%A in (serve status pending approve approve-notify reject) do if "%~1"=="%%A" goto run
 :usage
-echo bridge-pilot.cmd setup ^| test ^| serve ^| consumer ^| status ^| pending ^| approve ID ^| reject ID
+echo bridge-pilot.cmd setup ^| test ^| serve ^| consumer ^| status ^| pending ^| approve ID ^| approve-notify ID ^| reject ID
 popd
 exit /b 2
 :setup

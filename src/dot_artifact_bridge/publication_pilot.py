@@ -18,8 +18,22 @@ class ReviewStore(SQLiteStore):
         event = feedback_event(record)
         db.execute("INSERT INTO events VALUES(?,?)", (event["eventId"], encode(event)))
         now = time.time()
-        db.execute("INSERT INTO outbox(sub,event,next) SELECT id,?,? FROM subscriptions WHERE expires>?",
-                   (event["eventId"], now, now))
+        return db.execute("INSERT INTO outbox(sub,event,next) SELECT id,?,? FROM subscriptions WHERE expires>?",
+                   (event["eventId"], now, now)).rowcount
+
+
+class SubscriptionRequired(ValueError):
+    """A connected review must enqueue exactly one delivery or roll back."""
+
+
+class ConnectedReviewStore(ReviewStore):
+    def on_publication(self, db, record):
+        if record["kind"] != "session_summary":
+            raise SubscriptionRequired("Use approve for packs. This action requires a pending summary.")
+        queued = super().on_publication(db, record)
+        # Check inside the same BEGIN IMMEDIATE as publication, after human confirmation.
+        if queued != 1:
+            raise SubscriptionRequired("Expected one active subscription. Summary remains pending.")
 
 
 def tool(name, description, key, pattern, read=True):
@@ -75,7 +89,7 @@ class PublicationPilot(Pilot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", required=True)
-    parser.add_argument("action", choices=["serve", "status", "pending", "approve", "reject"])
+    parser.add_argument("action", choices=["serve", "status", "pending", "approve", "approve-notify", "reject"])
     parser.add_argument("record_id", nargs="?")
     args = parser.parse_args()
     hosts = os.getenv("BRIDGE_EVENTS_CALLBACK_HOSTS", "").lower().split(",")
@@ -95,11 +109,19 @@ def main():
         if not row:
             parser.error("No matching synthetic pending record")
         print(encode(row))
-        if row["kind"] == "session_summary" and not pilot.status()["active_subscriptions"]:
+        connected = args.action == "approve-notify"
+        if connected and (row["kind"] != "session_summary" or pilot.status()["active_subscriptions"] != 1):
+            parser.error("Need a pending summary and exactly one active subscription. No change made.")
+        if args.action == "approve" and row["kind"] == "session_summary" and not pilot.status()["active_subscriptions"]:
             print("No active subscription. No notification will be queued.")
         if input(f"Type YES to {args.action} locally: ") != "YES":
             parser.error("Cancelled")
-        print(encode(pilot.store.review(row["id"], args.action == "approve", "local-human-reviewer")))
+        store = ConnectedReviewStore(pilot.path) if connected else pilot.store
+        try:
+            result = store.review(row["id"], args.action in {"approve", "approve-notify"}, "local-human-reviewer")
+        except SubscriptionRequired as exc:
+            parser.error(str(exc))
+        print(encode(result))
 
 
 if __name__ == "__main__":

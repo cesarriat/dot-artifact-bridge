@@ -162,7 +162,7 @@ class Pilot:
         if p.get("name") != self.definition["name"] or p.get("arguments", {}) != self.filters or p.get("cursor") is not None:
             raise ValueError("invalid event/filter/cursor")
         d = p.get("delivery")
-        if not isinstance(d, dict) or d.get("mode") != "webhook":
+        if not isinstance(d, dict) or d.get("mode", None if subscribe else "webhook") != "webhook":
             raise ValueError("invalid delivery")
         url, secret = d.get("url"), d.get("secret")
         host = callback_parts(url).hostname

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added opt-in `approve-notify` to the SQLite publication pilot. Guard the human review transaction against missing or multiple active subscriptions.
+- Allow webhook cancellation without an explicit mode while keeping subscription validation strict. Read the local exercise fixture as UTF-8 on Windows.
+- Lead with English Journey and move extended examples and cost comparisons into the [guide](docs/GUIDE.md).
+
 ## 0.9.0a1 — development
 
 [Connected workspaces](docs/CONNECTED.md). Scoped MCP tools, optional PKCE review login, encrypted subscriptions, transactional PostgreSQL delivery queue and private Docker Compose configuration. No public deployment.

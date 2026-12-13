@@ -31,7 +31,8 @@ class Dispatcher:
     def subscribe(self, db, actor, client, tenant, project, params, cancel, expiry):
         d = params.get("delivery")
         if (params.get("name") != EVENT_NAME or params.get("arguments") != {"project":project}
-                or params.get("cursor") is not None or not isinstance(d,dict) or d.get("mode") != "webhook"):
+                or params.get("cursor") is not None or not isinstance(d,dict)
+                or d.get("mode", "webhook" if cancel else None) != "webhook"):
             raise ValueError
         url = d.get("url")
         host = callback_parts(url).hostname

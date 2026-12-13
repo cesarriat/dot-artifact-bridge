@@ -72,6 +72,18 @@ class EventTests(unittest.TestCase):
         self.assertEqual(events[0][1]["webhook-id"],events[1][1]["webhook-id"])
         self.assertEqual(events[0][0]["data"],{"challenge":CHALLENGE})
 
+    def test_url_only_cancellation(self):
+        self.rpc("events/subscribe", PARAMS)
+        short = {**PARAMS, "delivery": {"url": URL}}
+        self.assertIn("error", self.rpc("events/subscribe", short))
+        for mode in ("other", None):
+            invalid = {**short, "delivery": {"url": URL, "mode": mode}}
+            self.assertIn("error", self.rpc("events/unsubscribe", invalid))
+        self.assertEqual(self.pilot.status()["active_subscriptions"], 1)
+        for _ in range(2):
+            self.assertEqual(self.rpc("events/unsubscribe", short)["result"], {})
+        self.assertEqual(self.pilot.status()["active_subscriptions"], 0)
+
     def test_unsubscribe_and_expiry(self):
         self.rpc("events/subscribe",PARAMS)
         self.pilot.emit(CHALLENGE)

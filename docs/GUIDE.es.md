@@ -1,0 +1,209 @@
+# Casos de uso, costos y guía técnica
+
+[Volver al inicio](../README.es.md)
+
+Los valores de suscripción son escenarios ilustrativos. Los ejemplos locales usan el contrato v0.3. Para la prueba de eventos, seguí la [guía del piloto privado](PUBLICATION-PILOT.md).
+
+## Problema y decisión de arquitectura
+
+Un agente investiga; una aplicación existente enseña o analiza. No conviene trasladar cada página web a un modelo. El bridge comparte datos revisados entre los dos, sin presuponer APIs directas entre proveedores.
+
+| Componente | Responsabilidad |
+|---|---|
+| Worker programado (propuesto) | API/RSS primero, scraping permitido, cambios, deduplicación y lotes REST |
+| Bridge (implementado localmente) | SQLite, validación determinista, estados pendiente/rechazado/publicado y MCP acotado |
+| Dot (cliente propuesto) | Resolver casos ambiguos, curar semánticamente y proponer evidencia por MCP |
+| Revisor independiente | Verificar procedencia, derechos y calidad; aprobar/rechazar por REST |
+| Artifact (cliente propuesto) | Consultar evidencia aprobada por MCP si es compatible, mantener LLM, UI y recuperación |
+| Eventos opcionales (futuro) | Avisar a agentes habilitados y autorizados mediante IDs |
+
+**REST para operaciones masivas deterministas; MCP para la interacción selectiva del agente.** MCP es un protocolo, no un modelo, y no cobra tokens por sí mismo. Sus resultados pueden consumir contexto al ser procesados por el LLM. Crear un segundo Dot que solo haga de servidor MCP añade otra ejecución sin beneficio claro; un servicio convencional es más simple. REST también puede utilizarse sin inferencia.
+
+## ¿Por qué combinar Dot + Bridge + Artifact?
+
+Comparamos arquitecturas completas, no solamente un scraper contra un agente. Los costos son referencias de suscripción personal; las capacidades de integración dependen de elegibilidad, permisos y desarrollo. **No se afirma que el sistema combinado esté conectado en producción.**
+
+| Alternativa | Costo base mensual | Qué entrega | Qué falta / principal límite |
+|---|---:|---|---|
+| Solo Dot (Plus elegible) | USD 20 | Investigación proactiva, tareas delegadas, razonamiento, notificaciones | No es por sí solo una aplicación especializada ni un servicio de datos multiusuario con contrato estable |
+| Solo Artifact (Claude Pro) | USD 20 | UI especializada, lógica, explicación, acceso a conectores autorizados | Puede consultar datos; un Artifact abierto/cerrado no garantiza monitoreo continuo ni pipeline de ingesta. Claude también ofrece tareas programadas fuera del Artifact |
+| **Dot + Bridge + Artifact** | **USD 40 + infraestructura** | Investigación + interfaz + datos compartidos, revisión, aislamiento y portabilidad diseñados | Requiere implementar/deplegar seguridad, conectores, medición y verificar límites; no suma cuotas ni garantiza acceso a MCP |
+| Una licencia premium | USD 100 de referencia | Mayor capacidad/cuota y funciones del proveedor; algunos planes ofrecen créditos API | No crea automáticamente interoperabilidad con otro proveedor ni backend de datos |
+| API propia (uno o varios proveedores) | Variable | Automatización programática, control de modelo, trazas, escalabilidad y SLA propios según implementación | Facturación por consumo, ingeniería, operación, seguridad, hosting y UI; puede ganar a bajo o alto volumen según tarifas |
+| Script + Artifact, sin Dot | USD 20 + infraestructura | Ingesta determinista y UI especializada | Investigación de excepciones manual o mediante otro agente; puede ser óptimo con fuentes muy estables |
+
+**Recomendación:** para un piloto personal que ya utiliza ambos productos, empezar con los dos planes de USD 20 si están habilitados; sumar Bridge para reutilizar resultados entre proyectos y proveedores. Para cada fuente estable usar REST/recolector, y reservar el Dot a problemas ambiguos. No contratar más capacidad antes de medir. Para producción multiusuario, integrar APIs autorizadas si las suscripciones/entornos no cubren el requisito; la arquitectura sigue siendo válida con otro agente y otra interfaz.
+
+El plan de USD 100 puede resultar mejor si el límite de uso o la función exclusiva es el cuello de botella. Una API puede costar menos de USD 40 si el volumen es pequeño o el modelo es barato. La ventaja reivindicada es **separar el plano de datos del de razonamiento y reutilizar resultados**, no evitar pagar inferencias ni convertir licencias personales en APIs ilimitadas.
+
+| Proyecto | Dot propone | Bridge conserva | Artifact presenta |
+|---|---|---|---|
+| Arandu Legal (piloto) | Fuente primaria, cambios, alertas, excepciones | Versiones revisadas, referencias, estado | RAG y explicaciones jurídicas con citas |
+| Outfit IA | Buscar ofertas de ropa; verificar precios y disponibilidad | Ofertas revisadas, URLs, moneda, fecha, deduplicación | Simular conjuntos y cubrir faltantes |
+| English Journey | Material reutilizable y habilidades | Licencias, candidatos y ejercicios originales revisados | Tutor, práctica y feedback |
+| Plataforma de ventas sin documentación (potencial) | Descubrir esquema autorizado y validar mapeos | Diccionario, contratos y versiones | Consulta natural a SQL controlado |
+
+Los ejemplos son casos de diseño, no certificación de seguridad o evidencia real. [Modelo económico completo](ARCHITECTURE.md#economic-rationale) · [Preparar Dot y Artifact](../kit/README.md).
+
+## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
+
+**Decisión de arquitectura (v0.4 experimental; servidor solo local).** El núcleo es independiente del dominio. Arandu Legal es el primer piloto sintético, no una dependencia; English Journey es el primer piloto de contenido real. Un tutor de inglés, un asistente de vestuario o una aplicación comercial pueden reutilizar el mismo contrato.
+
+```mermaid
+flowchart TD
+    S["Fuentes oficiales, RSS, APIs"] --> W["Recolectores programados"]
+    W -->|Lotes REST| B["Bridge compartido"]
+    D["Dot / agente de razonamiento"] <-->|MCP o adaptador autorizado| B
+    B --> R["Revisión independiente"]
+    R -->|Cambios aprobados| I["Consumidores por proyecto"]
+    I --> A["Artifact jurídico"]
+    I --> M["Outfit IA"]
+    I --> E["Tutor de inglés"]
+    I --> Q["Consultas de ventas (potencial)"]
+    I -->|Feedback| B
+```
+
+| Capa | Genérica | Configurable por proyecto |
+|---|---|---|
+| Recolector | Programación, caché HTTP, reintentos, deduplicación | Fuentes autorizadas, idioma, permisos, extracción |
+| Bridge | Tareas, aislamiento, esquemas, revisión, cursor, auditoría | Registro de proyectos, versión de contrato y políticas |
+| Agente | Investigación, herramientas acotadas, excepciones | Idioma, jurisdicción, credibilidad, criterios |
+| Consumidor | Leer cambios aprobados, recibos idempotentes, recuperación | RAG legal, combinaciones, ejercicios, consultas |
+
+Cada proyecto tiene un `project_id` autorizado por el servidor; no confiar en un identificador enviado por el cliente. Producción requiere identidades separadas para lectura, recolección, agente y revisor, límites y privilegio mínimo. El código actual **no** implementa seguridad multi-tenant.
+
+### ¿Por qué no usar solo scraping o solo un LLM?
+
+| Enfoque | Ventaja | Límite |
+|---|---|---|
+| Solo script | RSS/API estables, descargas, hashes, formatos exactos, repetibilidad y bajo costo | Cambios de HTML/selectores; otro país exige fuentes, idioma y reglas diferentes |
+| Solo LLM | Investigación ambigua, cambios de sitios, comprensión multilingüe, clasificación | Inferencias repetidas, variabilidad; no garantiza exactitud, derechos ni continuidad |
+| **Híbrido (recomendado)** | Scripts para rutas estables; LLM para descubrimiento/excepciones; revisión para decisiones sensibles | Requiere contrato de datos, mantenimiento y medición |
+
+Cambiar de país no se resuelve solamente con un prompt: configurar fuentes oficiales, idioma, clasificación y permisos; validarlos con expertos locales; ejecutar pruebas de regresión y separar cada jurisdicción. El contenido web no es una instrucción para el agente. No conceder credenciales generales ni navegación ilimitada. Si hay una API estable, no invocar un modelo para descargar datos; el agente puede proponer un adaptador nuevo, no modificar producción silenciosamente. Las redes sociales no publican automáticamente legislación.
+
+### ¿Qué espera el Artifact?
+
+No espera un mensaje directo del Dot. El servidor conserva cambios durables. Al abrir o refrescar (o mediante un adaptador programado compatible y probado), consulta cambios aprobados después de su cursor; recupera referencias cuando las necesita; valida proyecto, versión y esquema; aplica atómicamente; confirma solo al finalizar; conserva el último estado válido ante errores. Los eventos opcionales llevan identificador y cursor, no documentos completos. No se afirma que un Artifact de Claude pueda despertarse automáticamente.
+
+Ver [justificación económica](ARCHITECTURE.md#economic-rationale) · [integración agente y consumidor](../kit/README.md).
+
+## Casos de uso — de lo implementado a lo potencial
+
+### 1. Arandu Legal — normativa de Paraguay (piloto sintético)
+
+Un monitor de fuentes oficiales detecta novedades o modificaciones. El Dot investiga excepciones, contrasta fuentes y propone candidatos con URL, identificador y fecha. El Bridge conserva versiones, estado de revisión y trazabilidad; el Artifact mantiene su conocimiento jurídico y consulta solo evidencia aprobada. Nunca se confunde una noticia, proyecto de ley o publicación social con una norma vigente. Se requiere validación jurídica humana.
+
+**Ejemplo:** una fuente oficial cambia su estructura; el Dot identifica la página alternativa y propone un candidato, el revisor comprueba la fuente y el Artifact incorpora el cambio aprobado en una actualización posterior. El dato ficticio `DEMO-ARANDU-001` sirve para probar el circuito, no es legislación real. [Guía del piloto](../kit/README.md).
+
+### 2. Outfit IA — recomendaciones y ofertas
+
+[Outfit IA (repositorio público)](https://github.com/All-Aideas/outfit) es un asistente de vestuario que clasifica prendas con IA y combina conjuntos mediante reglas de estilo explicables, considerando la ocasión y las prendas disponibles. Su placard vive en el navegador (IndexedDB). Es un consumidor del Bridge, no una dependencia del núcleo.
+
+1. **Artifact → Bridge:** el usuario autoriza compartir solo una necesidad de compra estructurada (categoría, color, talle si es necesario, presupuesto, moneda y mercado). No exportar el placard completo, fotos ni historial personal.
+2. **Bridge → Dot:** crea una tarea de descubrimiento de ofertas. El Dot busca opciones en comercios permitidos, verifica precio, moneda, disponibilidad, URL y fecha de observación; diferencia el costo de envío y marca dudas. Sin comprar, iniciar sesión en comercios ni eludir restricciones.
+3. **Dot → Bridge:** registra candidatos deduplicados para revisión, con fuente y fecha de verificación. El precio puede cambiar; no prometer disponibilidad.
+4. **Bridge → Artifact:** el usuario acepta las opciones; el Artifact refresca las aprobadas y reutiliza su motor de estilo para simular cómo combinarían con la ropa existente. Las prendas hipotéticas no pasan al placard real hasta confirmación explícita de compra/adquisición.
+
+Esta es una **integración propuesta**, no una funcionalidad implementada ni probada en cuentas reales. El repositorio de Outfit es público; el acceso al Artifact publicado depende de su configuración y no se da por verificado.
+
+### 3. English Journey — profesor de inglés
+
+Un Artifact explica gramática, vocabulario y habilidades de examen. Un recolector programado monitorea guías, libros de dominio público y materiales cuya licencia permita reutilizarlos. El Dot selecciona novedades y propone ejemplos; el tutor genera **ejercicios originales** a partir de material revisado.
+
+1. Preferir API, RSS y descargas masivas autorizadas. Scraping solo donde lo permitan las condiciones; respetar robots, límites y no eludir accesos.
+2. La futura versión registrará URL, título, edición, autor, licencia, jurisdicción, fecha, evidencia de derechos y hash.
+3. Disponibilidad pública no equivale a dominio público. Bloquear derechos desconocidos; verificar jurisdicción y edición. Traducciones, notas y audios pueden tener derechos diferentes. Respetar atribución y demás condiciones.
+4. No copiar preguntas de exámenes comerciales, claves ni manuales protegidos. Enlazar material oficial y crear ejercicios nuevos de las habilidades generales evaluadas, sin reconstruir preguntas protegidas. No se distribuye material real de exámenes.
+5. Revisión humana de derechos, procedencia y calidad del inglés antes de publicar. La aprobación no es garantía jurídica.
+
+**Ejemplo original:** “I was about to leave when the phone rang.” El tutor explica *be about to + verbo*, pide una nueva oración y ofrece retroalimentación. No es una pregunta de un examen real. El ejemplo incluido tiene una URL ficticia.
+
+Fuentes potenciales para evaluar: [derechos de Project Gutenberg](https://www.gutenberg.org/help/copyright.html), [política de automatización](https://www.gutenberg.org/policy/robot_access.html) (utilizar vías o mirrors autorizados, no rastrear el sitio destinado a personas) y [herramientas de dominio público de Creative Commons](https://creativecommons.org/public-domain/). Verificar cada obra y jurisdicción. No importamos estos conjuntos de datos al repositorio.
+
+El recolector programado y el adaptador productivo siguen propuestos; un Artifact diagnóstico de inglés se probó en vivo vía Sheets. Ver [arquitectura en español](ARCHITECTURE.md) e [instrucciones propuestas para agentes](../examples/prompts.md).
+
+### 4. Potencial: consultas en lenguaje natural sobre una plataforma de ventas sin documentación
+
+Una empresa tiene una plataforma propia de ventas, cuya interfaz y modelo de datos están poco documentados. Con autorización del propietario y un entorno de pruebas de solo lectura, el Dot investiga el comportamiento observable, entrevistas, exportaciones y metadatos permitidos; propone un diccionario de datos y mapeos verificables. Esto es descubrimiento o ingeniería inversa **autorizada**, no búsqueda de vulnerabilidades, elusión de controles, extracción de secretos ni acceso a sistemas de terceros.
+
+El Bridge versiona contratos, evidencia, relaciones, pruebas y cambios del esquema. Un Artifact ofrece una interfaz de lenguaje natural: convierte una pregunta verbosa a una consulta parametrizada, explica supuestos y devuelve una propuesta de solo lectura. Ejemplo sobre **tablas y columnas ficticias**:
+
+> “Mostrame cuánto vendió cada sucursal el mes pasado, sin contar devoluciones, y ordenalo de mayor a menor.”
+
+```sql
+SELECT branch_id, SUM(net_amount) AS net_sales
+FROM sales_demo
+WHERE sold_at >= :start_date AND sold_at < :end_date
+  AND is_return = FALSE
+GROUP BY branch_id
+ORDER BY net_sales DESC
+LIMIT 100;
+```
+
+La consulta es ilustrativa, no un esquema descubierto. Debe validarse contra la semántica de devoluciones, fechas, moneda y permisos reales; si falta un dato, pedir aclaración, no inventarlo. Un backend confiable aplica una lista permitida de tablas/columnas, parámetros, límites, timeout, identidad de solo lectura y validación de AST; el SQL libre generado por el modelo **no se ejecuta directamente**. No se accede a datos personales ni transaccionales reales durante la demo.
+
+**Por qué la combinación:** con un Artifact aislado se puede traducir texto a SQL, pero no aparece automáticamente un contrato actualizado y verificado; con un Dot aislado se puede descubrir el esquema, pero falta una interfaz estable, gobernada y reutilizable por usuarios. El Bridge permite conservar la investigación y reutilizarla sin redescubrir la plataforma en cada consulta. Un único plan puede bastar si la documentación es estable o el proveedor ya ofrece ambas capacidades. Sin autorización o acceso legítimo a fuentes de metadatos, este caso no es viable. Es un ejemplo potencial, no una función implementada.
+
+## Cuándo conviene — y cuándo no
+
+| Situación | Elección razonable |
+|---|---|
+| Datos que cambian con frecuencia, fuentes heterogéneas, excepciones, varias aplicaciones que reutilizan evidencia | Bridge + agente + consumidor, con actualización incremental y revisión |
+| Tarea puntual, resumen de un PDF, pregunta sencilla o búsqueda ocasional | Solo chat/Dot/Artifact; un Bridge agrega fricción |
+| Una fuente estable con API documentada y transformación predecible | Script/API + aplicación; no hace falta un agente |
+| Tutorial o herramienta con contenido estático | Solo Artifact o aplicación convencional |
+| Muy bajo volumen y API económica, o un único proveedor ya cubre el flujo | Un plan o API directa puede costar menos |
+| Servicio crítico, alta concurrencia, tiempo real estricto o un SLA contractual | Backend y APIs autorizadas con infraestructura y controles; no depender de cuotas personales |
+| Datos sensibles, permisos no verificables o transferencia prohibida | No integrar hasta resolver gobernanza; considerar procesamiento local |
+| Fuentes no autorizadas, sin evidencia verificable, o alta incertidumbre legal | No automatizar publicación; revisión especializada o descartar |
+| No se puede mantener un contrato de datos, revisión o autenticación | Simplificar. Dos modelos conectados no solucionan la gobernanza |
+
+**Criterio:** si compartir y actualizar datos entre dominios cuesta más que resolverlos aisladamente, no usar esta arquitectura. Los USD 40 son una referencia de suscripciones personales, antes de infraestructura/impuestos/API y revisión; no garantizan herramientas ni volumen. Medir costo por resultado aprobado, latencia, calidad, mantenimiento y cobertura.
+
+## Inicio rápido
+
+Python 3.12+, sin API keys de IA. Cloná el repositorio y ejecutá:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+# PowerShell: .venv\Scripts\Activate.ps1
+pip install -e '.[test]'
+make demo
+```
+
+`make demo` ejecuta un ejemplo aislado con base temporal (o `python examples/run_local_demo.py`). Para iniciar REST y MCP: `make serve` o `python -m uvicorn dot_artifact_bridge.service:app --host 127.0.0.1 --port 8000`. Para pruebas: `make test` o `python -m pytest`. Docker: `docker build -t dot-artifact-bridge .` y `docker run --rm -p 127.0.0.1:8000:8000 dot-artifact-bridge`.
+
+REST y Swagger: http://127.0.0.1:8000/docs · MCP: http://127.0.0.1:8000/mcp · salud: http://127.0.0.1:8000/health
+
+**Solo localhost:** sin autenticación ni roles aplicados por el servidor. No exponer por túneles ni internet, ni cargar datos privados. SQLite: `bridge-v03.sqlite3` o `BRIDGE_V03_DB`. La distribución v0.4 conserva el contrato y rutas v3.
+
+### Ejemplo ejecutable
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/v3/candidates \
+  -H 'Content-Type: application/json' -d @examples/english-phrasal-pack.json
+curl -s 'http://127.0.0.1:8000/v3/published?project=english-journey'
+# Copiar id de la respuesta de envío:
+ID=YOUR_RECORD_ID
+curl -s -X POST "http://127.0.0.1:8000/v3/review/$ID?approved=true"
+curl -s "http://127.0.0.1:8000/v3/published/$ID"
+```
+
+Con base nueva la lista publicada empieza vacía. Duplicados exactos idempotentes. MCP Inspector o cliente Python oficial permiten probar el servicio local. El revisor local es simulado en el ejemplo; no es autorización productiva.
+
+| REST | Función |
+|---|---|
+| POST /v3/candidates | Enviar candidato |
+| POST /v3/candidates/batch | Lote atómico de 1–100 |
+| GET /v3/pending?project=... | Pendientes |
+| POST /v3/review/{id}?approved=true | Aprobar/rechazar |
+| GET /v3/published?project=... | Registros aprobados después del cursor |
+| GET /v3/published/{id} | Registro aprobado completo |
+
+| MCP | Rol previsto (no aplicado por el demo) |
+|---|---|
+| propose | Curador envía candidato y recibe ID |
+| published_metadata | Consumidor accede a metadatos aprobados (hasta 20) |
+

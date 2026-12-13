@@ -195,7 +195,9 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(calls[0],calls[1])
         self.assertEqual(calls[0]["data"],{"project":"english-journey","record_id":summary,"publication_seq":2})
         self.assertEqual(tool("get_publication",id=summary)["publication_seq"],2)
-        self.assertEqual(rpc("events/unsubscribe",params)["result"],{})
+        short = dict(params, delivery={"url":params["delivery"]["url"]})
+        self.assertIn("error",rpc("events/subscribe",short))
+        self.assertEqual(rpc("events/unsubscribe",short)["result"],{})
         self.assertEqual(rpc("events/unsubscribe",params)["result"],{})
         rpc("events/subscribe",params)
         with psycopg.connect(ADMIN) as db:

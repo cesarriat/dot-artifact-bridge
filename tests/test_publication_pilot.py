@@ -6,7 +6,7 @@ import unittest
 
 from dot_artifact_bridge.events import EVENT_NAME
 from dot_artifact_bridge.pilot_mcp import PROJECT, open_store, submit
-from dot_artifact_bridge.publication_pilot import PublicationPilot
+from dot_artifact_bridge.publication_pilot import ConnectedReviewStore, PublicationPilot, SubscriptionRequired
 
 PARAMS = {"name": EVENT_NAME, "arguments": {"project": PROJECT},
           "delivery": {"mode": "webhook", "url": "https://callback.example.org/demo",
@@ -57,6 +57,26 @@ class Publications(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.pilot.store.review(self.feedback, True, "human")
         self.assertFalse(self.pilot.tick())
+
+    def test_connected_review_requires_one_live_destination(self):
+        store = ConnectedReviewStore(self.pilot.path)
+        with self.pilot.db() as db:
+            db.execute("UPDATE subscriptions SET expires=0")
+        with self.assertRaises(SubscriptionRequired):
+            store.review(self.feedback, True, "human")
+        self.assertEqual(self.pilot.status()["events"], 0)
+        self.assertEqual(store.pending(PROJECT)[0]["id"], self.feedback)
+        self.rpc("events/subscribe", PARAMS)
+        other = {"url": "https://callback.example.org/other"}
+        self.rpc("events/subscribe", {**PARAMS, "delivery": {**PARAMS["delivery"], **other}})
+        with self.assertRaises(SubscriptionRequired):
+            store.review(self.feedback, True, "human")
+        self.assertEqual(self.pilot.status()["deliveries"], [])
+        self.assertEqual(self.rpc("events/unsubscribe", {**PARAMS, "delivery": other})["result"], {})
+        self.assertEqual(store.review(self.feedback, True, "human")["publication_seq"], 2)
+        self.assertTrue(self.pilot.tick())
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(self.sent[0]["data"]["record_id"], self.feedback)
 
     def test_rejection(self):
         self.pilot.store.review(self.feedback, False, "human")

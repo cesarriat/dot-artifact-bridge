@@ -6,7 +6,7 @@ from dot_artifact_bridge.protocol import SQLiteStore, import_rows, export_rows
 
 with TemporaryDirectory() as directory:
     store = SQLiteStore(Path(directory) / 'demo.db')
-    fixture = Path(__file__).with_name('english-phrasal-pack.json').read_text()
+    fixture = Path(__file__).with_name('english-phrasal-pack.json').read_text(encoding="utf-8")
     candidate, = import_rows(store, [json.dumps(json.loads(fixture))], 'demo-dot')
     assert not store.published('english-journey')
     print('1. Pending; learner sees 0 records')
