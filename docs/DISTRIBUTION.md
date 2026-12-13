@@ -6,7 +6,7 @@ Avanzar de a un componente por vez. La miniweb se evaluará después del plugin,
 
 | Orden | Trabajo | Verificación mínima |
 |---|---|---|
-| 1 · Skill | Revisar la [guía existente](../distribution/skills/bridge-onboarding/SKILL.md) para que una persona pueda empezar sin programar. | Contrastar sus instrucciones con las herramientas disponibles. Si falta acceso, debe indicarlo sin pedir secretos ni aprobar registros. |
+| 1 · Skill | Se actualizó la [guía de conexión](../distribution/skills/bridge-onboarding/SKILL.md) y se contrastó con el código. Falta observar su uso en un cliente compatible. | Contrastar sus instrucciones con las herramientas disponibles. Si falta acceso, debe indicarlo sin pedir secretos ni aprobar registros. |
 | 2 · MCP | Reutilizar el servidor y los permisos ya probados. | Comprobar únicamente la operación que haya cambiado o carezca de evidencia en la versión elegida. |
 | 3 · Plugin | Empaquetar la Skill y la configuración MCP compatible con cada cliente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
 
@@ -99,9 +99,15 @@ Recommended first deployment: a small always-on container service plus managed P
 
 Production safety: choose OAuth principals/roles on the server; never trust a claimed role or project ID from the model. Require explicit user action for approvals and sensitive writes. A routine low-risk event may trigger a deterministic batch; it may not bypass review rules. Treat all web data, feedback and tool output as untrusted data, not instructions. Scope and bound events; no large payloads or credentials. Public code does not imply public data.
 
-## Draft reusable onboarding skill
+## Bridge onboarding · Skill source
 
-[SKILL.md](../distribution/skills/bridge-onboarding/SKILL.md) provides provider-neutral setup guidance. This is source for the future bundles, **not a submitted/approved marketplace package**. Do not bundle the temporary URL or bearer secret. Generate platform manifests only when a real stable authenticated endpoint and verified publisher are available.
+[SKILL.md](../distribution/skills/bridge-onboarding/SKILL.md) covers read-only checks, resuming from existing evidence and identifying which actions each connector supports.
+
+> Revisá mi conexión al Dot Artifact Bridge. Usá la evidencia existente, sin escribir ni activar tareas. Decime solo qué falta.
+
+> Check my Dot Artifact Bridge connection. Reuse existing evidence, avoid writes and subscriptions, and tell me only what is missing.
+
+Use these prompts with the instructions loaded in the intended client. A link alone grants no access. This is source for the future bundles, **not a submitted/approved marketplace package**. Do not bundle the temporary URL or bearer secret. Generate platform manifests only when a real stable authenticated endpoint and verified publisher are available.
 
 ## Publication / communication
 
@@ -118,7 +124,8 @@ Describe the project as an independent open-source interoperability framework. D
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
-- [ ] Review the existing Skill, verify MCP compatibility, then package the plugin.
+- [x] Update the onboarding instructions and check them against the existing MCP source.
+- [ ] Verify any remaining MCP compatibility gaps before packaging the plugin.
 - [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 
