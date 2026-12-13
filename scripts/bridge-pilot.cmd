@@ -18,7 +18,7 @@ py -3.12 -m venv .venv-bridge || goto fail
 ".venv-bridge\Scripts\python.exe" -m pip install -e ".[test]"
 goto done
 :test
-".venv-bridge\Scripts\python.exe" -m pytest -q
+".venv-bridge\Scripts\python.exe" -I scripts\test_pilot.py
 goto done
 :consumer
 ".venv-bridge\Scripts\python.exe" -m dot_artifact_bridge.pilot_http --directory "%DATA%"

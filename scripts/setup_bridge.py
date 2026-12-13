@@ -26,7 +26,7 @@ def write(path, data):
 def generate(home, python, runner):
     catalog = home / "catalog"
     plugin = catalog / NAME
-    entry = {"name": NAME, "version": VERSION,
+    entry = {"author": {"name": "César Riat"}, "name": NAME, "version": VERSION,
              "description": "Local synthetic Dot Artifact Bridge with supervised review"}
     server = {"command": str(python), "args": ["-I", str(runner), "serve"]}
     write(plugin / ".mcp.json", {"mcpServers": {"bridge-local": server}})
@@ -41,6 +41,7 @@ def generate(home, python, runner):
         "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
         "category": "Productivity"}]})
     write(catalog / ".claude-plugin/marketplace.json", {"name": MARKET,
+        "metadata": {"description": "Local MCP server and onboarding for synthetic data"},
         "owner": {"name": "César Riat"}, "plugins": [{"name": NAME, "source": "./" + NAME}]})
     return catalog
 
@@ -77,7 +78,16 @@ def main():
     if os.name != "nt":
         os.umask(0o077)
     home = home.resolve()
-    home.mkdir(mode=0o700, parents=True, exist_ok=True)
+    try:
+        home.mkdir(mode=0o700, parents=True)
+        fresh = True
+    except FileExistsError:
+        fresh = False
+    if os.name == "nt":
+        powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-File",
+                        str(ROOT / "scripts/private_home.ps1"), str(home), *(["-Fresh"] if fresh else [])],
+                       check=True, timeout=20)
     if os.name != "nt" and (home.stat().st_mode & 0o077 or home.stat().st_uid != os.getuid()):
         parser.error("Directory must be private and owned by the current user")
     marker = home / ".bridge-local"

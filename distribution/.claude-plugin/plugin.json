@@ -1,5 +1,8 @@
 {
   "name": "bridge-onboarding",
   "version": "0.2.0",
-  "description": "Guide a local Bridge installation or resume a verified connection."
+  "description": "Guide a local Bridge installation or resume a verified connection.",
+  "author": {
+    "name": "César Riat"
+  }
 }

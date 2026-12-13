@@ -9,5 +9,8 @@
       "source": "./distribution",
       "description": "Check an existing Dot Artifact Bridge connection and resume from the last verified step."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Guided setup for Dot Artifact Bridge"
+  }
 }

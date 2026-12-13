@@ -34,6 +34,14 @@ The first session scored **2 out of 10**. After a reviewer approved the summary,
 
 Setup prepares a synthetic database, a local MCP server and a plugin with the Skill. **Already running a server?** Use only the Skill or guidance plugin. [Installation guide](docs/INSTALL.md).
 
+**Claude Code from the extracted directory**
+
+```sh
+python -I scripts/setup_bridge.py --client claude
+```
+
+Installs `bridge-local@cesarriat-local` with one local MCP server. The GitHub catalog offers `bridge-onboarding` for guidance only. [Steps and permissions](deploy/setup-plan.json).
+
 **Verified scope.** Codex CLI on Linux discovered five local tools. Windows and Claude Code installation are unverified. A cloud Dot and Artifact each require a separately authorized connection. [Private pilot](docs/PUBLICATION-PILOT.md).
 
 **Organizations.** Use an organization-controlled service with identity, project permissions and audit logs. The [enterprise architecture](docs/CONNECTED.md) is under evaluation. Keep real data out of the pilot.

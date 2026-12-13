@@ -34,6 +34,14 @@ En la primera sesión acertamos **2 de 10**. Tras aprobar el resumen, el Dot cre
 
 El instalador prepara una base de prueba, el servidor MCP local y un plugin con la Skill. **Si ya tenés servidor**, podés usar solamente la Skill o el plugin de orientación. [Guía de instalación](docs/INSTALL.md).
 
+**Claude Code desde la carpeta extraída**
+
+```sh
+python -I scripts/setup_bridge.py --client claude
+```
+
+Instala `bridge-local@cesarriat-local` con un MCP local. El catálogo de GitHub ofrece `bridge-onboarding` para orientación, sin servidor. [Pasos y permisos](deploy/setup-plan.json).
+
 **Alcance verificado.** Codex CLI en Linux descubrió las cinco herramientas locales. Falta confirmar la instalación en Windows y Claude Code. Conectar un Dot y un Artifact en la nube requiere autorizar cada conexión por separado. [Piloto privado](docs/PUBLICATION-PILOT.md).
 
 **Empresas.** Usá una instancia de la organización con identidad, permisos por proyecto y auditoría. La [arquitectura empresarial](docs/CONNECTED.md) está en evaluación. Conservá los datos reales fuera del piloto.

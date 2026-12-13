@@ -71,3 +71,18 @@ claude plugin install bridge-onboarding@cesarriat-bridge
 ```
 
 GitHub distribution only. [OpenAI package reference](https://developers.openai.com/plugins/build/plugins) · [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference)
+
+## Qué se probó / Test scope
+
+| Package | Evidence | Open check |
+|---|---|---|
+| `bridge-onboarding@cesarriat-bridge` | Reported by the operator at `9f376cc` with Claude Code 2.1.346 in an isolated profile. Installed 0.1.0, one Skill, zero MCP servers. | No signed-in session or 0.2.0 validation in that report. |
+| `bridge-local@cesarriat-local` | Separate installer, local stdio server and one Skill. Codex CLI discovered five tools on Linux. | Claude Code client discovery and Windows installation. |
+
+**Prueba mínima de Claude Code** · Usá un perfil temporal aislado y una ruta nueva para `--home`. Desde el ZIP local extraído ejecutá `python -I scripts/setup_bridge.py --client claude --home RUTA_NUEVA`. Revisá `claude plugin list` y `claude plugin details bridge-local@cesarriat-local`. En una sesión autorizada, solo consultá `server_info`. Si no hay sesión, informá únicamente lo que verificaste. No abras túneles.
+
+**Local permissions** · Use a new path. Windows setup uses PowerShell to restrict a newly created directory to the current user and verifies its ACL on reuse. If policy blocks scripts or an existing directory is shared, stop and choose an approved environment. Do not bypass policy. Unix setup requires owner-only permissions.
+
+[Setup plan](../deploy/setup-plan.json) · Execute only the authorized step. Null commands describe manual boundaries. The plan is not an unattended runner. Use **Dot Artifact Bridge** as the connector display name for a new private test. Keep existing connections unchanged.
+
+The older `skills/dot-artifact-bridge` belongs to the earlier kit. Use `bridge-onboarding` for new installations. The legacy Windows command `scripts\\bridge-pilot.cmd test` runs the pilot subset with a 120-second deadline. Run `python -m pytest -q` in a development checkout for the complete suite.

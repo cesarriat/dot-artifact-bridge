@@ -9,3 +9,19 @@ __pycache__/
 dist/
 build/
 .venv-bridge/
+
+# Private runtime, tunnel material and local evidence
+*.dpapi
+*.log
+logs/
+*.key
+*.pem
+.env.*
+!.env.example
+datos-*/
+pilot-v07/
+.bridge-local
+**/local-02/
+**/respaldo-*/
+eventos-callback-hosts.txt
+profile.local.yaml

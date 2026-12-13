@@ -44,10 +44,10 @@ def build(check=False):
             raise ValueError("Wrong plugin source")
     bundles = {
         "bridge-onboarding.zip": {f"{NAME}/SKILL.md": skill, f"{NAME}/LICENSE": license_text},
-        "bridge-onboarding-plugin.zip": {"plugin.json": manifest, skill_path: skill, "LICENSE": license_text},
+        "bridge-onboarding-plugin.zip": {"plugin.json": manifest, ".claude-plugin/plugin.json": claude, skill_path: skill, "LICENSE": license_text},
     }
     from setup_bridge import MODULES
-    files = ["LICENSE", "pyproject.toml", "setup-windows.cmd", "docs/INSTALL.md",
+    files = ["deploy/setup-plan.json", "scripts/private_home.ps1", "LICENSE", "pyproject.toml", "setup-windows.cmd", "docs/INSTALL.md",
              "scripts/setup_bridge.py", "scripts/local_runtime.py", "distribution/" + skill_path]
     files.extend(f"src/dot_artifact_bridge/{name}.py" for name in MODULES)
     bundles["bridge-local.zip"] = {"bridge-local/" + name: content(ROOT / name) for name in files}
