@@ -8,7 +8,7 @@
 
 Un Dot prepara ejercicios de inglés. Practicás en un Artifact de Claude y, con tu permiso, el resultado vuelve al Dot para preparar la próxima práctica. El Bridge guarda las propuestas y separa la revisión humana de la publicación.
 
-**[Descargar Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Descargar plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Cómo instalar](docs/INSTALL.md)**
+**[Instalar Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip) · [Descargar Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Plugin de orientación](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Cómo instalar](docs/INSTALL.md)**
 
 ![Diagrama animado del intercambio](assets/bridge-flow-es.gif)
 
@@ -28,14 +28,13 @@ En la primera sesión acertamos **2 de 10**. Tras aprobar el resumen, el Dot cre
 
 ## Inicio rápido
 
-**Uso personal.** Elegí una sola descarga. La Skill contiene instrucciones para tu IA. El plugin incluye esa misma Skill y permite instalarla desde un catálogo compatible. Los dos usan el conector MCP que autorices.
+**Si empezás de cero**, [descargá Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extraé el ZIP completo y abrí `setup-windows.cmd` en Windows. Elegí Codex CLI, Claude Code o solo preparar. Requiere Python 3.12+, acceso a paquetes de Python y el cliente elegido. También podés pasarle este pedido a tu asistente local.
 
-1. Abrí la [guía de instalación](docs/INSTALL.md) o pasale el enlace de este repositorio a tu asistente con acceso local.
-2. Pedile lo siguiente.
+> Revisá https://github.com/cesarriat/dot-artifact-bridge y docs/INSTALL.md. Si ya tengo una conexión operativa, conservala. Si necesito una instalación nueva, instalá Bridge Local para este cliente. Verificá el acceso en modo lectura, sin abrir túneles ni aprobar registros.
 
-   > Usá Bridge Onboarding. Revisá en modo lectura si este cliente tiene acceso a mi Bridge. Si falta algo, indicame un solo paso. No escribas datos ni crees tareas.
+El instalador prepara una base de prueba, el servidor MCP local y un plugin con la Skill. **Si ya tenés servidor**, podés usar solamente la Skill o el plugin de orientación. [Guía de instalación](docs/INSTALL.md).
 
-3. Si ya tenés acceso, retomá tu proyecto. Si falta el servidor, consultá el [piloto privado](docs/PUBLICATION-PILOT.md). La descarga por sí sola no instala un servidor ni concede permisos.
+**Alcance verificado.** Codex CLI en Linux descubrió las cinco herramientas locales. Falta confirmar la instalación en Windows y Claude Code. Conectar un Dot y un Artifact en la nube requiere autorizar cada conexión por separado. [Piloto privado](docs/PUBLICATION-PILOT.md).
 
 **Empresas.** Usá una instancia de la organización con identidad, permisos por proyecto y auditoría. La [arquitectura empresarial](docs/CONNECTED.md) está en evaluación. Conservá los datos reales fuera del piloto.
 

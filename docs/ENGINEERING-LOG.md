@@ -126,3 +126,9 @@ Local validation used temporary data and simulated delivery. The tests cover exp
 Los dos catálogos del repositorio apuntan a la misma Skill. Los paquetes de [instalación](INSTALL.md) se generan con `python scripts/package_onboarding.py`. Para comprobar que coinciden con la fuente, ejecutar `python scripts/package_onboarding.py --check`.
 
 Confirmed local marketplace discovery, installation and enabled status using Codex CLI 0.172.0-alpha.2 with an isolated profile. The installed instructions matched the source byte for byte. No Claude Code installation, hosted directory submission, user account changes or live MCP delivery were tested. The private approval-triggered notification remains an independent check.
+
+## 2026-12-13 — Bridge Local 0.2.0 · Instalación asistida
+
+[Bridge Local](INSTALL.md) complementa el catálogo de orientación. El instalador crea un entorno virtual, genera un catálogo con rutas locales y prueba el servidor sintético por stdio. Los adaptadores opcionales comparten la base del nuevo entorno. El instalador no inicia servicios de red ni cambia credenciales.
+
+Tested the extracted archive with Python 3.12 and isolated Codex CLI on Linux. Installed via an offline wheelhouse built from the available environment. The MCP probe checked server_info and the exact tool set. Codex app-server independently listed all five tools from the installed plugin. Rerunning setup reused the installation. Package checks and refusal to replace unrelated directories passed. Windows, online dependency resolution, Claude Code, cloud account authorization and live approval-triggered delivery remain unverified.

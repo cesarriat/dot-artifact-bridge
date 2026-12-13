@@ -1,11 +1,22 @@
 ---
 name: bridge-onboarding
-description: Check or resume a Dot Artifact Bridge connection for ChatGPT Dot, Claude or an Artifact. Use for setup, missing tools, publication readback, pending feedback and event status. Activar al pedir conectar el Bridge, revisar acceso o retomar el último paso.
+description: Install, check or resume a Dot Artifact Bridge connection for ChatGPT Dot, Claude or an Artifact. Use for setup, missing tools, publication readback, pending feedback and event status. Activar al pedir instalar o conectar el Bridge, revisar acceso o retomar el último paso.
 ---
 
 # Dot Artifact Bridge
 
 Reply in the user's language. Keep the first answer short. Name the current client, what the evidence proves, and at most one next action. Say when the user has nothing to do.
+
+## Assisted local installation / Instalación local asistida
+
+Use this path only for an explicit installation request. For status, diagnosis or an existing authorized connector, skip to the next section. Never replace a working server, reuse a private pilot folder or silently enable networking.
+
+1. Identify the target client and the machine that runs it. Only a local agent with file and terminal access can install there. A cloud sandbox is a separate machine. If the user wants a Dot or a hosted Artifact, explain the independent provider authorization and network requirements first. If an existing connection meets the request, use it.
+2. Use an approved checkout of https://github.com/cesarriat/dot-artifact-bridge or extract its downloads/bridge-local.zip into a new directory. Check the source and record the revision or archive checksum. Keep the installer and modules together. The standalone Skill and orientation plugin do not contain the runtime.
+3. Locate Python 3.12+ and the target CLI. Tell the user the setup creates a private virtual environment, downloads pinned direct dependencies, starts a local synthetic SQLite MCP over stdio, and adds one local plugin if selected. No administrator access or API key is required. Respect local installation permissions.
+4. From the extracted root run `python -I scripts/setup_bridge.py --client codex` for Codex CLI, or replace codex with claude for Claude Code. On Windows use `py -3.12` in place of python. Use `--client prepare` when only the runtime is requested. Use the same private home for retries. Never point it to an older database. If a missing prerequisite blocks setup, report only that dependency. Do not reset a user profile.
+5. Setup performs a read-only server check. Verify plugin discovery in the requested client. If its five local tools are visible and setup succeeded, stop. Do not create a pack or subscription. If only the server check passed, report client verification pending. A registration receipt alone does not prove current availability.
+6. Distinguish bridge-local (stdio v0.5 fixed synthetic tools) from the optional v0.7 notification process. The same runtime can start events and consumer separately using the [operator instructions](https://github.com/cesarriat/dot-artifact-bridge/blob/main/docs/INSTALL.md). Never open a tunnel, provide an admin key, approve a record or start those processes as part of a local install.
 
 ## Start at the first unresolved step
 

@@ -4,11 +4,11 @@
 
 **Decisión de integración.** El conector privado de datos usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
 
-**Distribución actual.** [Bridge Onboarding](INSTALL.md) está disponible en GitHub como Skill y plugin de instrucciones. Usa el MCP que el usuario ya autorizó. La publicación del paquete es independiente de la prueba de entrega.
+**Distribución actual.** [Bridge Local](INSTALL.md) instala el servidor sintético y genera un plugin MCP local para el equipo. Para conexiones existentes se mantienen la Skill y el plugin de orientación. Se validó la detección de herramientas en Codex CLI sobre Linux. Windows, Claude Code y la vinculación a servicios en la nube quedan por verificar.
 
 **Siguiente prueba del conector privado.** Confirmar credencial restringida antes de reconectar. En una única sesión observar la guía desde el cliente, aprobar un resumen mediante `approve-notify` y comprobar el aviso espontáneo del Dot. Comparar ID del evento, ID del resumen y secuencia. Si ya hay un resumen pendiente válido en ese piloto, retomarlo. No repetir Sheets, el intercambio v0.5 ni la emisión manual v0.6.
 
-**English.** Target SQLite v0.7 for the private connector. Check least privilege, then verify one human approval triggers a matching Dot response. Keep PostgreSQL v0.9 as a separate hosted candidate. The [onboarding package](INSTALL.md) is available on GitHub independently of the private data connector.
+**English.** Target SQLite v0.7 for the private connector. Check least privilege, then verify one human approval triggers a matching Dot response. Keep PostgreSQL v0.9 as a separate hosted candidate. The [local installer](INSTALL.md) prepares a separate synthetic stdio MCP plugin. Cloud connections still require provider setup.
 
 Avanzar de a un componente por vez. La miniweb se evaluará después del plugin, únicamente si queda un problema concreto de instalación.
 
@@ -16,7 +16,7 @@ Avanzar de a un componente por vez. La miniweb se evaluará después del plugin,
 |---|---|---|
 | 1 · Skill | Se actualizó la [guía de conexión](../distribution/skills/bridge-onboarding/SKILL.md) y se contrastó con el código. Falta observar su uso en un cliente compatible. | Observar la lectura del estado en la misma sesión del piloto. |
 | 2 · MCP | Usar el piloto de publicaciones v0.7 y verificar el permiso mínimo del túnel. | Comprobar únicamente la operación que haya cambiado o carezca de evidencia en la versión elegida. |
-| 3 · Plugin | Plugin de orientación empaquetado. La integración MCP pública queda pendiente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
+| 3 · Plugin | Plugin local con MCP preparado. La integración remota pública queda pendiente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
 
 Usar la [bitácora](ENGINEERING-LOG.md) antes de pedir otra prueba. Si falla un paso, corregir y reintentar solo ese paso. Reservar las intervenciones humanas para permisos o decisiones necesarias. La aprobación que dispara una notificación en vivo sigue pendiente como prueba de automatización independiente.
 

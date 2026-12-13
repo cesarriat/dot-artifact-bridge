@@ -8,7 +8,7 @@
 
 A Dot prepares English exercises. You practice in a Claude Artifact and choose whether to send your results back for the next lesson. The Bridge stores proposals and keeps human review separate from publication.
 
-**[Download Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Download plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Installation](docs/INSTALL.md)**
+**[Install Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip) · [Download Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Guidance plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Installation](docs/INSTALL.md)**
 
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
@@ -28,14 +28,13 @@ The first session scored **2 out of 10**. After a reviewer approved the summary,
 
 ## Quick start
 
-**Individuals.** Choose one download. The Skill gives your assistant instructions. The plugin includes the same Skill for installation through a compatible catalog. Both use a separately authorized MCP connector.
+**Starting from scratch**, [download Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extract the entire ZIP and open `setup-windows.cmd` on Windows. Choose Codex CLI, Claude Code or prepare only. You need Python 3.12+, access to Python packages and the selected client. Alternatively, ask your local assistant to do this.
 
-1. Open the [installation guide](docs/INSTALL.md) or share this repository link with an assistant that has local access.
-2. Ask it to check access.
+> Inspect https://github.com/cesarriat/dot-artifact-bridge and docs/INSTALL.md. Keep any working connection. If a fresh installation is needed, install Bridge Local for this client. Verify read access without opening tunnels or approving records.
 
-   > Use Bridge Onboarding. Check whether this client can read my Bridge. If anything is missing, give me one next step. Do not write data or create tasks.
+Setup prepares a synthetic database, a local MCP server and a plugin with the Skill. **Already running a server?** Use only the Skill or guidance plugin. [Installation guide](docs/INSTALL.md).
 
-3. If connected, resume your project. If you need a server, see the [private pilot](docs/PUBLICATION-PILOT.md). Downloading the package does not install a server or grant permissions.
+**Verified scope.** Codex CLI on Linux discovered five local tools. Windows and Claude Code installation are unverified. A cloud Dot and Artifact each require a separately authorized connection. [Private pilot](docs/PUBLICATION-PILOT.md).
 
 **Organizations.** Use an organization-controlled service with identity, project permissions and audit logs. The [enterprise architecture](docs/CONNECTED.md) is under evaluation. Keep real data out of the pilot.
 

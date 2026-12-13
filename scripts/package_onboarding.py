@@ -3,7 +3,7 @@ import argparse
 import io
 import json
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "distribution"
@@ -19,7 +19,7 @@ def package(files):
     buf = io.BytesIO()
     with ZipFile(buf, "w") as archive:
         for path, data in sorted(files.items()):
-            archive.writestr(ZipInfo(path), data)
+            archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED)
     return buf.getvalue()
 
 
@@ -46,12 +46,19 @@ def build(check=False):
         "bridge-onboarding.zip": {f"{NAME}/SKILL.md": skill, f"{NAME}/LICENSE": license_text},
         "bridge-onboarding-plugin.zip": {"plugin.json": manifest, skill_path: skill, "LICENSE": license_text},
     }
+    from setup_bridge import MODULES
+    files = ["LICENSE", "pyproject.toml", "setup-windows.cmd", "docs/INSTALL.md",
+             "scripts/setup_bridge.py", "scripts/local_runtime.py", "distribution/" + skill_path]
+    files.extend(f"src/dot_artifact_bridge/{name}.py" for name in MODULES)
+    bundles["bridge-local.zip"] = {"bridge-local/" + name: content(ROOT / name) for name in files}
     for name, files in bundles.items():
         data = package(files)
         target = TARGET / name
         if check:
-            if target.read_bytes() != data:
-                raise SystemExit(f"Rebuild {name}")
+            with ZipFile(target) as saved:
+                if sorted(saved.namelist()) != sorted(files) or any(
+                        saved.read(path) != value for path, value in files.items()):
+                    raise SystemExit(f"Rebuild {name}")
         else:
             TARGET.mkdir(exist_ok=True)
             target.write_bytes(data)

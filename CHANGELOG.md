@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bridge Local 0.2.0 installer, per-machine stdio MCP plugin, isolated runtime check and assisted setup instructions. The standalone onboarding downloads remain available for existing connections.
+
 - Added opt-in `approve-notify` to the SQLite publication pilot. Guard the human review transaction against missing or multiple active subscriptions.
 - Allow webhook cancellation without an explicit mode while keeping subscription validation strict. Read the local exercise fixture as UTF-8 on Windows.
 - Lead with English Journey and move extended examples and cost comparisons into the [guide](docs/GUIDE.md).
