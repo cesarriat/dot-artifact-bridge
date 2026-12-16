@@ -21,10 +21,10 @@ The first session scored **2 out of 10**. After a reviewer approved the summary,
 | [Adaptive exercises](docs/EVIDENCE.md) | Live personal pilot. [How it worked](docs/GUIDE.md). |
 | [Dot → Bridge → Artifact → Dot](docs/CROSS-VENDOR-PILOT.md) | Private MCP exchange with synthetic data and two approvals. |
 | [Automatic Dot notification](assets/evidence/dot-mcp-event-live-2026-12-11.webp) | An operator emitted a test event. The Dot notified the user without polling. |
-| [Approval → event → Dot](docs/PUBLICATION-PILOT.md) | Tested with a simulated receiver. A live approval-triggered Dot response is pending. |
+| [Approval → event → Dot](docs/PUBLICATION-PILOT.md) | The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. |
 | [Team deployment](docs/CONNECTED.md) | PostgreSQL alpha. Tests simulate external identity and webhook services. |
 
-**What the screenshot proves.** An operator sent a signal and the Dot notified the user automatically. The next test changes the trigger. Approving the summary should make the Bridge send the event and the Dot identify that publication without another prompt.
+**Two different triggers.** The screenshot shows the manual v0.6 test signal. In the [v0.7 run](docs/PUBLICATION-PILOT.md), local review triggered delivery automatically. Both publication decisions stayed with the operator.
 
 ## Quick start
 
@@ -95,7 +95,7 @@ flowchart TD
 | **REST** | Processes bulk data without requiring an LLM for every operation. |
 | **Bridge** | Stores data, validates, coordinates and controls permissions. |
 | **Plugin / extension** | Packages capabilities for easy installation by users. |
-| **MCP Events** | Enables Dot workflows to react to compatible events (v0.6 private live pilot verified: signed webhook and autonomous Dot notification). |
+| **MCP Events** | Wakes the Dot when approved feedback is published. [Private pilot report](docs/PUBLICATION-PILOT.md). |
 
 ## Use cases — existing applications and potential integrations
 

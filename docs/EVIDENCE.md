@@ -1,5 +1,13 @@
 # Evidence and QA / Evidencia y pruebas
 
+## 2026-12-16 · [v0.7](PUBLICATION-PILOT.md)
+
+The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt.
+
+El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido.
+
+## Historical results
+
 Original v0.3 record (historical commands are retained for reproducibility at the previous commit; current commands are in README).
 
 # QA v0.3 experimental — 2026-12-08

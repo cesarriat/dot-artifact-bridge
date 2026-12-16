@@ -172,7 +172,8 @@ El [plan vigente](DISTRIBUTION.md) reemplaza estas prioridades históricas.
 - [x] Aprobación humana del feedback y lectura de publicación 2 por Dot; ChatGPT confirmó el registro mediante MCP list/get independiente. Medir calidad y costos por separado.
 - [x] Prototipo sintético MCP Events aislado: suscripción, outbox, entrega firmada y reintentos; seis pruebas offline.
 - [x] Verificar suscripción y notificación autónoma reales del Dot (un evento sintético privado).
-- [ ] Validar en vivo la integración local v0.7 y la renovación y cancelación reales.
+- [x] [Piloto v0.7](PUBLICATION-PILOT.md) con aviso automático tras aprobación, según el operador.
+- [ ] Verificar cancelación y renovación sostenida.
 - [ ] Adaptador de RAG/actualización del Artifact; índice incremental y recuperación del último estado válido.
 
 Documentación oficial: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [conectores Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Confirmar disponibilidad vigente antes de desplegar.

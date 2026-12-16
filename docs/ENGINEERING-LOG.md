@@ -132,3 +132,7 @@ Confirmed local marketplace discovery, installation and enabled status using Cod
 [Bridge Local](INSTALL.md) complementa el catálogo de orientación. El instalador crea un entorno virtual, genera un catálogo con rutas locales y prueba el servidor sintético por stdio. Los adaptadores opcionales comparten la base del nuevo entorno. El instalador no inicia servicios de red ni cambia credenciales.
 
 Tested the extracted archive with Python 3.12 and isolated Codex CLI on Linux. Installed via an offline wheelhouse built from the available environment. The MCP probe checked server_info and the exact tool set. Codex app-server independently listed all five tools from the installed plugin. Rerunning setup reused the installation. Package checks and refusal to replace unrelated directories passed. Windows, online dependency resolution, Claude Code, cloud account authorization and live approval-triggered delivery remain unverified.
+
+## 2026-12-16 — v0.7 · English Journey
+
+El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. El [informe del piloto](PUBLICATION-PILOT.md) registra la primera entrega, el vencimiento y recuperación de la suscripción y la recarga del conector. La prueba responde la pregunta del 13 de diciembre. Quedan pendientes el cierre seguro, los permisos mínimos y la recuperación sostenida.

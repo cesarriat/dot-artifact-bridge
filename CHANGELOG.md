@@ -18,7 +18,7 @@
 
 ## 0.7.0a1 — development
 
-Private synthetic approval-triggered outbox, read-only event lookup and local review CLI. Explicit SQLite close and UTF-8 test reads, Windows launcher and cross-platform CI configuration. [Guide](docs/PUBLICATION-PILOT.md). Live integration pending.
+Private synthetic approval-triggered outbox, read-only event lookup and local review CLI. Explicit SQLite close and UTF-8 test reads, Windows launcher and cross-platform CI configuration. [Guide](docs/PUBLICATION-PILOT.md). 2026-12-16 · The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt.
 
 ## v0.6 — private experiment
 

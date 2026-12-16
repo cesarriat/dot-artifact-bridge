@@ -172,7 +172,8 @@ The [current plan](DISTRIBUTION.md) supersedes these historical priorities.
 - [x] Human approves synthetic feedback; Dot reads publication 2; independent ChatGPT MCP list/get confirms the record. Cost and learning quality are separate future measurements.
 - [x] Isolated synthetic MCP Events prototype: subscription, outbox, signed delivery, retries; six offline tests.
 - [x] Verify actual Dot subscription and autonomous notification (one private synthetic event).
-- [ ] Validate v0.7 integrated delivery, renewal and cancellation live.
+- [x] [Private v0.7](PUBLICATION-PILOT.md) approval and autonomous Dot response reported.
+- [ ] Verify cancellation and sustained renewal.
 - [ ] Artifact's existing RAG or refresh adapter; incremental index and last-good rollback.
 
 Official references: [Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [OpenAI MCP](https://developers.openai.com/api/docs/guides/custom-mcp-server), [MCP Events](https://developers.openai.com/plugins/build/mcp-events), [Claude Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Verify current feature availability before deployment.

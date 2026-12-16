@@ -6,7 +6,25 @@
 
 El piloto privado une la revisión humana y el aviso al Dot. El Artifact propone un resumen sintético. Al aprobarlo con el comando de **esta versión**, SQLite guarda la publicación, el evento y las entregas para las suscripciones vigentes en la misma transacción. Si falla la cola, se revierte todo. El proceso de envío firma cada aviso después de confirmar la transacción. El Dot recibe proyecto, ID y secuencia y puede consultar el registro aprobado.
 
-Probado localmente con un receptor simulado. Falta una entrega real iniciada por la aprobación. El aviso autónomo de v0.6 y el intercambio de v0.5 ya se verificaron por separado. No repetirlos.
+### Resultado en vivo · 16 de diciembre de 2026
+
+El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido.
+
+**Fuente y alcance.** Informe del operador basado en la comparación que hizo Claude entre la respuesta del Dot y los registros locales. Código [7d8a2b4](https://github.com/cesarriat/dot-artifact-bridge/commit/7d8a2b48248ad678b623d22ab6fec70533b526a3), English Journey, SQLite y un espacio privado. Los identificadores abreviados permiten seguir el recorrido. Las bases, los registros originales y las credenciales quedan fuera de GitHub.
+
+| Paso | Resultado observado por el operador |
+|---|---|
+| 1. Propuesta del Dot | El operador aprobó el paquete `27d302b0…` en su equipo. Se publicó con secuencia 1. |
+| 2. Artifact de Claude | Leyó el paquete en vivo y envió el resumen `f4c3cc06…9ef53a`. Mientras estuvo pendiente hubo cero eventos. |
+| 3. Revisión local | A las 00:40:43, el operador aprobó el resumen con `approve-notify`. El Bridge le asignó la secuencia 2. |
+| 4. Entrega | Un evento `bridge.feedback.published`, ID `evt_40657c72…8c9f99`, llegó al primer intento, sin fallas. |
+| 5. Respuesta | El Dot notificó por su cuenta. El ID del evento, el del resumen y la secuencia coincidieron con el registro local. |
+
+La aprobación inició la entrega sin ejecutar un comando de emisión. Ningún agente aprobó registros. La captura de v0.6 documenta el ensayo anterior.
+
+**Incidencias.** En esta sesión la suscripción duraba una hora. Una caída durante la renovación coincidió con su vencimiento y el operador informó que el Dot la renovó automáticamente. Hubo que volver a cargar el conector de Claude. Un caso de recuperación no demuestra disponibilidad continua.
+
+**Seguridad.** El operador informó que la ejecución usó permisos superiores a los previstos. Queda pendiente validar el permiso mínimo. Antes de reconectar, revocar las credenciales expuestas, revisar actividad y configurar credenciales separadas para el túnel y el consumidor. El cierre y la revocación requieren confirmación local.
 
 ### Windows
 
@@ -23,6 +41,9 @@ La carpeta nueva es `%LOCALAPPDATA%\DotArtifactBridge\pilot-v07`. Verificar ante
 Para la prueba conectada, aplicar los pasos de abajo. Para un paquete, usá `scripts\bridge-pilot.cmd approve ID`. Para la prueba conectada del resumen, usá **`scripts\bridge-pilot.cmd approve-notify ID`**. Leé el registro y confirmá con YES. Si hay cero o varias suscripciones activas al publicar, el resumen queda pendiente. Corregí la suscripción y retomá el mismo ID. Una entrega en cola todavía requiere confirmación del Dot. El comando anterior de v0.5 y el REST genérico no implementan esta integración.
 
 ## English
+
+**Live result reported on 2026-12-16, commit 7d8a2b4.** The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. The Claude Artifact read pack 1 and submitted feedback. No event appeared while pending. The first delivery succeeded after local review. The table above preserves abbreviated identifiers from the operator’s comparison. Raw evidence was not independently audited. A one-hour subscription expired and recovered once, and the Claude connector required reloading. Least-privilege operation and sustained availability remain open.
+
 
 Windows operators can run the three commands above in CMD from the checkout root with Python 3.12. On Linux use a private virtual environment, install with `python -m pip install -e ".[test]"` and run `python -m pytest -q`. The equivalent of each wrapper action except consumer is `python -m dot_artifact_bridge.publication_pilot --directory PRIVATE_DIR ACTION [ID]`. Use a new owner-only directory and one worker. No access to real records or prior pilot databases is needed.
 

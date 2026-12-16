@@ -1,14 +1,14 @@
 # Distribution roadmap / Roadmap de distribución
 
-## Prioridad vigente · 13 de diciembre de 2026
+## Prioridad vigente · 16 de diciembre de 2026
 
 **Decisión de integración.** El conector privado de datos usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
 
-**Distribución actual.** [Bridge Local](INSTALL.md) instala el servidor sintético y genera un plugin MCP local para el equipo. Para conexiones existentes se mantienen la Skill y el plugin de orientación. Se validó la detección de herramientas en Codex CLI sobre Linux. Windows, Claude Code y la vinculación a servicios en la nube quedan por verificar.
+**Distribución actual.** [Bridge Local](INSTALL.md) prepara el MCP local. En Linux, Codex descubrió cinco herramientas y el operador informó que Claude Code instaló el plugin. La conexión de los clientes en la nube todavía requiere configuración y permisos por separado.
 
-**Siguiente prueba del conector privado.** Confirmar credencial restringida antes de reconectar. En una única sesión observar la guía desde el cliente, aprobar un resumen mediante `approve-notify` y comprobar el aviso espontáneo del Dot. Comparar ID del evento, ID del resumen y secuencia. Si ya hay un resumen pendiente válido en ese piloto, retomarlo. No repetir Sheets, el intercambio v0.5 ni la emisión manual v0.6.
+**Resultado del [piloto v0.7](PUBLICATION-PILOT.md).** El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. La prioridad es cerrar accesos temporales, confirmar revocación y facilitar la configuración con permisos mínimos.
 
-**English.** Target SQLite v0.7 for the private connector. Check least privilege, then verify one human approval triggers a matching Dot response. Keep PostgreSQL v0.9 as a separate hosted candidate. The [local installer](INSTALL.md) prepares a separate synthetic stdio MCP plugin. Cloud connections still require provider setup.
+**English.** The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. Next, verify credential rotation, least privilege and reconnection. Hosted PostgreSQL remains a separate candidate.
 
 Avanzar de a un componente por vez. La miniweb se evaluará después del plugin, únicamente si queda un problema concreto de instalación.
 
@@ -18,7 +18,7 @@ Avanzar de a un componente por vez. La miniweb se evaluará después del plugin,
 | 2 · MCP | Usar el piloto de publicaciones v0.7 y verificar el permiso mínimo del túnel. | Comprobar únicamente la operación que haya cambiado o carezca de evidencia en la versión elegida. |
 | 3 · Plugin | Plugin local con MCP preparado. La integración remota pública queda pendiente. | Verificar que el paquete carga y permite una consulta de lectura autorizada. Registrar por separado la publicación en directorios. |
 
-Usar la [bitácora](ENGINEERING-LOG.md) antes de pedir otra prueba. Si falla un paso, corregir y reintentar solo ese paso. Reservar las intervenciones humanas para permisos o decisiones necesarias. La aprobación que dispara una notificación en vivo sigue pendiente como prueba de automatización independiente.
+Antes de pedir una prueba, consultar la [bitácora](ENGINEERING-LOG.md). Conservar el resultado de v0.7 y verificar solo los cambios pendientes.
 
 **English summary.** Install the Skill or plugin and reuse an authorized MCP connector. Verify only changed or unproven behavior. Revisit a local wizard only if installation friction remains.
 
@@ -80,7 +80,7 @@ A single landing link can guide both installations, but it cannot silently insta
 - Package the shared skill, a stable remote Streamable HTTP MCP URL, metadata, and icon in the supported plugin ZIP format. OpenAI supports skills + MCP and an onboarding skill.
 - Use OAuth 2.1 with per-user identity, least-privilege scopes, HTTPS discovery and supported client registration. A fixed bearer token/API key is **not** supported for public remote plugin submissions. The private Secure MCP Tunnel is for development and does not meet the public endpoint requirement.
 - Verify publisher identity and domain, upload, connect/scan tools, resolve findings, submit for review and publish only after acceptance. OpenAI supports one connected server per plugin. No secret in ZIP or Git.
-- MCP Events: implement real HTTP event discovery/list/subscribe/unsubscribe, callback verification, signed webhooks, scoped persistent subscriptions, durable outbox, retries and SSRF safeguards. Test an actual Dot subscription and delivery, not only a locally signed envelope.
+- MCP Events. Reuse the private pilot findings and validate renewal, cancellation and deduplication in the target deployment.
 - Official: [package](https://developers.openai.com/plugins/build/plugins), [submission](https://developers.openai.com/plugins/deploy/submission), [remote requirements](https://developers.openai.com/plugins/deploy/app-review), [authentication](https://developers.openai.com/plugins/build/auth), [events](https://developers.openai.com/plugins/build/mcp-events).
 
 ## Anthropic: public connector + plugin bundle
@@ -98,7 +98,7 @@ A single landing link can guide both installations, but it cannot silently insta
 | Private synthetic MCP | Dot submission/read; Claude chat read from shared DB | Observed/reported; see engineering log |
 | Artifact feedback | Runtime custom connector import + synthetic feedback + independent readback | Closed: owner-reported runtime and human approval; Dot readback reported and ChatGPT independently confirmed the matching seq 2 record via MCP list/get |
 | Private event transport | Real subscription, signed webhook accepted on first attempt and autonomous Dot notification | **Passed** — [live evidence](EVENT-PILOT.md) | 
-| Publication-trigger integration | A newly approved summary atomically creates a durable event; authorized Dot receives it without manual emission | Local synthetic integration tested with a simulated receiver. Live verification pending |
+| Publication-trigger integration | Local approval triggers delivery and a matching Dot response | [Operator-reported private run](PUBLICATION-PILOT.md), first attempt successful |
 | Stable service | Container, TLS, OAuth, scoped tools/project membership, separated reviewer permissions, per-tenant DB isolation, pagination/limits, quotas, logging without secrets, backups/deletion and security tests | Pending |
 | Usable setup | One landing page, two install/connect flows, explicit consent, self-test and clear approval queue | Designed |
 | Publisher review | Stable public endpoint, metadata, privacy policy/support, compliant manifests and platform review | Pending |
@@ -128,13 +128,14 @@ Describe the project as an independent open-source interoperability framework. D
 - [x] [v0.7 synthetic integration](PUBLICATION-PILOT.md) with atomic review, scoped metadata, retry and rollback tests.
 - [ ] Before reconnecting, verify least-privilege tunnel credentials. Keep secrets out of Git.
 - [x] [Windows and Ubuntu CI](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/48970080183) passed, including the Windows status command.
-- [ ] Validate a single approval-triggered notification live. Check expiry, renewal, cancellation and receiver deduplication.
+- [x] One approval-triggered live notification reported.
+- [ ] Verify cancellation, repeated renewals across outages and receiver deduplication.
 - [ ] Measure latency, queue backlog and recovery under load. Extend to authorized low-risk policies only after independent review.
 - [x] [Private v0.8 alpha](WORKSPACES.md) with PostgreSQL isolation, signed access token checks, review UI and audit.
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
 - [x] Update the onboarding instructions and check them against the existing MCP source.
 - [x] Distribute the instructions-only plugin and Skill on GitHub.
-- [ ] Confirm the private MCP integration in a real approval-triggered run.
+- [ ] Confirm temporary connector shutdown, credential revocation and audit review privately.
 - [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 

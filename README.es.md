@@ -21,10 +21,10 @@ En la primera sesión acertamos **2 de 10**. Tras aprobar el resumen, el Dot cre
 | [Ejercicios adaptativos](docs/EVIDENCE.md) | Piloto personal en vivo. [Cómo se hizo](docs/GUIDE.es.md). |
 | [Dot → Bridge → Artifact → Dot](docs/CROSS-VENDOR-PILOT.md) | Intercambio MCP privado con datos sintéticos y dos aprobaciones. |
 | [Aviso autónomo del Dot](assets/evidence/dot-mcp-event-live-2026-12-11.webp) | El operador emitió un evento de prueba. El Dot avisó sin sondeo. |
-| [Aprobación → evento → Dot](docs/PUBLICATION-PILOT.md) | Probado con receptor simulado. Falta observar la reacción real al aprobar. |
+| [Aprobación → evento → Dot](docs/PUBLICATION-PILOT.md) | El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. |
 | [Edición para equipos](docs/CONNECTED.md) | Alfa con PostgreSQL. Identidad y receptor externos simulados en las pruebas. |
 
-**Qué muestra la captura.** En esa prueba, una persona emitió la señal y el Dot avisó solo. La próxima prueba cambia el origen de la señal. Al aprobar el resumen, el Bridge debe emitir el evento automáticamente y el Dot debe identificar esa publicación sin otro mensaje.
+**Qué muestra la captura.** En v0.6 el operador emitió la señal de prueba a mano. En [v0.7](docs/PUBLICATION-PILOT.md), aprobar el resumen disparó el aviso automáticamente. Las dos aprobaciones siguieron en manos del operador.
 
 ## Inicio rápido
 
@@ -95,7 +95,7 @@ flowchart TD
 | **REST** | Permite procesar datos masivamente sin necesitar un LLM para cada operación. |
 | **Bridge** | Conserva los datos, valida, coordina y controla los permisos. |
 | **Plugin o complemento** | Empaqueta las capacidades para que los usuarios puedan instalarlas fácilmente. |
-| **MCP Events** | Permite activar procesos del Dot cuando sucede un evento compatible (piloto privado v0.6 en vivo verificado: webhook firmado y notificación autónoma). |
+| **MCP Events** | Avisa al Dot cuando se publica un resumen aprobado. [Piloto privado](docs/PUBLICATION-PILOT.md). |
 
 ## Casos de uso — de lo implementado a lo potencial
 
