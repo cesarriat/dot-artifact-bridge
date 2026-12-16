@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.4",
+  "name": "dot-artifact-bridge",
+  "display_name": "Dot Artifact Bridge · Local",
+  "version": "0.1.0",
+  "description": "Local English Journey demo. Read approved examples and submit fictional proposals. Human review stays outside MCP.",
+  "author": {"name": "César Riat"},
+  "license": "MIT",
+  "homepage": "https://github.com/cesarriat/dot-artifact-bridge",
+  "server": {"type": "uv", "entry_point": "src/server.py"},
+  "compatibility": {"platforms": ["win32", "darwin"]},
+  "tools": [
+    {"name": "server_info", "description": "Read local capabilities."},
+    {"name": "list_demo_publications", "description": "List approved examples."},
+    {"name": "get_demo_record", "description": "Read one approved example."},
+    {"name": "propose_demo_pack", "description": "Submit a fixed fictional exercise for review."},
+    {"name": "submit_demo_feedback", "description": "Submit fictional feedback on an approved example."}
+  ]
+}

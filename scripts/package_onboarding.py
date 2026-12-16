@@ -51,6 +51,18 @@ def build(check=False):
              "scripts/setup_bridge.py", "scripts/local_runtime.py", "distribution/" + skill_path]
     files.extend(f"src/dot_artifact_bridge/{name}.py" for name in MODULES)
     bundles["bridge-local.zip"] = {"bridge-local/" + name: content(ROOT / name) for name in files}
+    desktop = {
+        "manifest.json": content(ROOT / "desktop/manifest.json"),
+        "pyproject.toml": content(ROOT / "desktop/pyproject.toml"),
+        "src/server.py": content(ROOT / "desktop/server.py"),
+        "src/windows_home.py": content(ROOT / "scripts/windows_home.py"),
+        "src/SKILL.md": skill,
+        "LICENSE": license_text,
+    }
+    for module in ("__init__", "protocol", "pilot_mcp"):
+        path = f"src/dot_artifact_bridge/{module}.py"
+        desktop[path] = content(ROOT / path)
+    bundles["dot-artifact-bridge.mcpb"] = desktop
     for name, files in bundles.items():
         data = package(files)
         target = TARGET / name

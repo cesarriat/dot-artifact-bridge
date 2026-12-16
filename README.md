@@ -8,7 +8,11 @@
 
 A Dot prepares English exercises. You practice in a Claude Artifact and choose whether to send your results back for the next lesson. The Bridge stores proposals and keeps human review separate from publication.
 
-**[Install Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip) · [Download Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding.zip) · [Guidance plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-onboarding-plugin.zip) · [Installation](docs/INSTALL.md)**
+**[Start here · Choose your app](docs/START.md)**
+
+[Claude Desktop · experimental local extension](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/dot-artifact-bridge.mcpb) · [Claude Code and Codex · plugin + Skill + MCP](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip)
+
+These packages work with local examples. Hosted Dots and Artifacts require separate connections and consent.
 
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
@@ -28,7 +32,7 @@ The first session scored **2 out of 10**. After a reviewer approved the summary,
 
 ## Quick start
 
-**Starting from scratch**, [download Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extract the entire ZIP and open `setup-windows.cmd` on Windows. Choose Codex CLI, Claude Code or prepare only. You need Python 3.12+, access to Python packages and the selected client. Alternatively, ask your local assistant to do this.
+**For Claude Code or Codex**, [download Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extract the entire ZIP and open `setup-windows.cmd` on Windows. Choose Codex CLI, Claude Code or prepare only. You need Python 3.12+, access to Python packages and the selected client. Alternatively, ask your local assistant to do this.
 
 > Inspect https://github.com/cesarriat/dot-artifact-bridge and docs/INSTALL.md. Keep any working connection. If a fresh installation is needed, install Bridge Local for this client. Verify read access without opening tunnels or approving records.
 
