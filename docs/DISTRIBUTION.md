@@ -6,9 +6,9 @@
 
 **Distribución actual.** [Bridge Local](INSTALL.md) prepara el MCP local. En Linux, Codex descubrió cinco herramientas y el operador informó que Claude Code instaló el plugin. La conexión de los clientes en la nube todavía requiere configuración y permisos por separado.
 
-**Resultado del [piloto v0.7](PUBLICATION-PILOT.md).** El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. La prioridad es cerrar accesos temporales, confirmar revocación y facilitar la configuración con permisos mínimos.
+**Resultado del [piloto v0.7](PUBLICATION-PILOT.md).** El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. El operador informó el cierre de los accesos temporales. La prioridad es facilitar la configuración con permisos mínimos.
 
-**English.** The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. Next, verify credential rotation, least privilege and reconnection. Hosted PostgreSQL remains a separate candidate.
+**English.** The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. The operator reported credential revocation and shutdown. Next, check audit history and least-privilege setup. Hosted PostgreSQL remains a separate candidate.
 
 Avanzar de a un componente por vez. La miniweb se evaluará después del plugin, únicamente si queda un problema concreto de instalación.
 
@@ -46,7 +46,7 @@ Cada paso muestra **pendiente, comprobando, verificado, requiere acción o error
 
 **Equipos sin permiso de instalación.** Ofrecer un Artifact como guía de último recurso si la organización lo permite. Usar únicamente conectores ya autorizados o datos sintéticos de ejemplo. Sin conector compatible, mostrar modo demostración. Nunca pedir claves ni eludir políticas. Esta excepción se refiere al instalador. Los Artifacts siguen siendo aplicaciones consumidoras habituales.
 
-**Criterio de salida.** Una instalación limpia debe completar el circuito sin terminal, edición de archivos ni envío de claves al mantenedor. Probar además permiso denegado, reinicio, reintento sin duplicados, revocación y desinstalación. Registrar versión y evidencia depurada. Los pilotos anteriores conservan su evidencia. La prueba nueva que falta une aprobación y notificación en vivo sin emisión manual.
+**Criterio de salida.** Una instalación limpia debe completar el circuito sin terminal, edición de archivos ni envío de claves al mantenedor. Probar además permiso denegado, reinicio, reintento sin duplicados, revocación y desinstalación. Registrar versión y evidencia depurada. Los pilotos anteriores conservan su evidencia. El piloto v0.7 cubrió la notificación automática tras la aprobación. Queda evaluar la instalación completa sin terminal.
 
 ## Optional hosted deployment and directory distribution
 
@@ -135,7 +135,8 @@ Describe the project as an independent open-source interoperability framework. D
 - [x] [v0.9 alpha](CONNECTED.md) adds PKCE panel login, scoped MCP, signed PostgreSQL event delivery and private Compose configuration. Simulated external endpoints in CI.
 - [x] Update the onboarding instructions and check them against the existing MCP source.
 - [x] Distribute the instructions-only plugin and Skill on GitHub.
-- [ ] Confirm temporary connector shutdown, credential revocation and audit review privately.
+- [x] Operator reported temporary connector removal, shutdown and credential revocation.
+- [ ] Review organization activity privately and clean up obsolete local credential copies.
 - [ ] Optional hosted edition — configure real HTTPS and identity services, verify client onboarding and live delivery, apply quotas, monitoring and managed storage.
 - [ ] Prepare provider packages for eligible distribution channels. Obtain publisher reviews before advertising directory availability.
 

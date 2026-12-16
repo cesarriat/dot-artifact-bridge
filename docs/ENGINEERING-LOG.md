@@ -136,3 +136,7 @@ Tested the extracted archive with Python 3.12 and isolated Codex CLI on Linux. I
 ## 2026-12-16 — v0.7 · English Journey
 
 El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. El [informe del piloto](PUBLICATION-PILOT.md) registra la primera entrega, el vencimiento y recuperación de la suscripción y la recarga del conector. La prueba responde la pregunta del 13 de diciembre. Quedan pendientes el cierre seguro, los permisos mínimos y la recuperación sostenida.
+
+## Cierre del piloto privado v0.7
+
+El operador informó que revocó la credencial administrativa y eliminó el conector. Los registros de cierre indican que el servidor y los túneles se detuvieron. Se conservaron las bases y la evidencia. El [informe de cierre](PUBLICATION-PILOT.md) detalla el alcance y los controles pendientes. No hace falta emitir otro evento para verificar el cierre.

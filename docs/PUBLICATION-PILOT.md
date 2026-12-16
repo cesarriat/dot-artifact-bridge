@@ -24,7 +24,11 @@ La aprobación inició la entrega sin ejecutar un comando de emisión. Ningún a
 
 **Incidencias.** En esta sesión la suscripción duraba una hora. Una caída durante la renovación coincidió con su vencimiento y el operador informó que el Dot la renovó automáticamente. Hubo que volver a cargar el conector de Claude. Un caso de recuperación no demuestra disponibilidad continua.
 
-**Seguridad.** El operador informó que la ejecución usó permisos superiores a los previstos. Queda pendiente validar el permiso mínimo. Antes de reconectar, revocar las credenciales expuestas, revisar actividad y configurar credenciales separadas para el túnel y el consumidor. El cierre y la revocación requieren confirmación local.
+**Cierre reportado.** El operador confirmó la revocación de la credencial administrativa y la eliminación del conector temporal. Según el informe de cierre, se eliminó la clave del consumidor y los registros indican que se detuvieron el servidor y ambos túneles. La revisión se basó en registros de cierre, sin inspección en vivo de procesos o puertos de Windows. La revocación externa se consigna por declaración del operador.
+
+**Conservación.** El informe de integridad de v0.7 indica dos registros, dos publicaciones, un evento entregado y cero suscripciones vigentes. Las bases anteriores y los respaldos se conservaron en privado.
+
+**Antes de reconectar.** Revisar la actividad de la organización y retirar las copias locales obsoletas de credenciales revocadas. El ensayo empleó permisos superiores a los previstos. Usar una credencial restringida para el túnel y otra independiente para el consumidor. La operación con privilegios mínimos queda pendiente.
 
 ### Windows
 
