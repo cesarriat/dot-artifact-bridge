@@ -1,0 +1,40 @@
+# Bridge Projects · Proyectos propios
+
+**Alfa local · 17 de diciembre de 2026** · [Plan de producto](DISTRIBUTION.md) · [Piloto anterior](PUBLICATION-PILOT.md)
+
+Una persona describe una aplicación que ya tiene. El asistente propone qué guardar y pide confirmación. Esta entrega permite guardar la configuración y cargar propuestas locales. La pantalla de revisión es el próximo componente. La aplicación original permanece intacta.
+
+## Elegí una descarga
+
+| Si usás | Qué hacer |
+|---|---|
+| Claude Desktop compatible con MCPB 0.4 y uv | [Descargá Bridge Projects](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects.mcpb). En Extensiones → Configuración avanzada → Instalar extensión, elegí el archivo completo. Incluye el MCP y la guía como instrucciones y prompt. Instalación gráfica experimental. |
+| Codex CLI o Claude Code con Python 3.12+ | [Descargá el plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects.zip). Extraé todo y abrí `setup-windows.cmd` en Windows. Elegí tu cliente. En otros sistemas, desde la carpeta extraída, usá `python3 -I scripts/setup_bridge.py --client codex` o cambiá `codex` por `claude`. Registrará `bridge-projects@cesarriat-projects` con la Skill y el MCP. |
+| Ya tenés este MCP y solo necesitás las instrucciones | [Descargá la Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects-skill.zip) para un cliente que admita importarlas. |
+
+## Primer mensaje
+
+> Quiero usar Bridge Projects con mi aplicación de presupuestos. Cada semana me interesa comparar precios de materiales, moneda, proveedor y fecha. Proponeme qué guardar y esperá mi confirmación. Conservá mi aplicación.
+
+1. El asistente busca el proyecto por nombre. Si falta información, pregunta únicamente por el nombre, los datos o el uso previsto.
+2. Muestra los campos y un ejemplo. Una vez que confirmás, guarda el proyecto en tu equipo. La frecuencia y el destino son preferencias. No se programa una tarea.
+3. Podés pedirle que proponga una fila con tus valores. Una repetición idéntica conserva el estado. Un proyecto recién creado empieza vacío.
+4. Solo las publicaciones aprobadas aparecen en la lectura. Hasta que esté disponible la revisión gráfica, las propuestas quedan pendientes salvo revisión mediante la interfaz local de programación.
+
+## Alcance
+
+Usá datos no sensibles. Un mismo usuario local puede acceder a todos sus proyectos desde los clientes que autorice. El servidor local usa SQLite y no abre puertos. El cliente de IA puede procesar los datos que recibe. No hay sincronización entre computadoras, autorización multiusuario, conexión remota, alarma autónoma, importación directa de Artifacts ni integración automática con un Dot. Los pilotos previos conservan sus propias bases.
+
+## Contrato para la pantalla de revisión
+
+El código está en [projects.py](../src/dot_artifact_bridge/projects.py). En el ZIP instalado se puede reutilizar `open_projects()` de [server.py](../projects/server.py). El almacén es `projects-v1/projects.sqlite3` bajo `DotArtifactBridge` en LOCALAPPDATA o en la carpeta del usuario. El directorio de instalación del plugin es independiente. El parámetro `--home` solo elige dónde instalar el programa.
+
+- `store.projects()` lista nombres e identificadores. `store.get(project_id)` incluye objetivo, destino, frecuencia y campos obligatorios. Se admiten entre 1 y 24 campos de texto, número, fecha ISO o booleano. El esquema inicial queda fijo.
+- `store.pending(project_id)` devuelve hasta 50 propuestas con `id`, `values`, `created` y `publication_seq`. Mostrá valores completos como texto literal. No ejecutes instrucciones, enlaces ni HTML de los registros.
+- Solo tras una decisión humana explícita, llamá a `store.review(project_id, record_id, "approve")` o `"reject"`. Cancelar o cerrar conserva el estado. Ante un conflicto actualizá la lista sin reintentar la decisión.
+- `store.approved(project_id, after=0)` ordena por secuencia dentro de cada proyecto. El receptor avanza el cursor al aplicar cada registro. La revisión local de esta edición no genera eventos v0.7.
+- La interfaz gráfica queda fuera del MCP. Las únicas herramientas son `list_projects`, `get_project`, `create_project`, `propose_record` y `list_approved`. El proceso local comparte la identidad del usuario del sistema operativo. La separación de herramientas por sí sola no impide que otro proceso con sus permisos modifique archivos.
+
+## English
+
+Describe an existing project, the data you want and what your application should do with it. Confirm the proposed fields once. The plugin saves local settings and accepts proposals for review. This alpha is single-user. Scheduling, editing an existing Artifact, cloud connections and graphical review are separate work. The local CLI plugin includes the Skill. The experimental desktop extension exposes the same guidance through MCP. The server was exercised on Linux, including Codex tool discovery. Native desktop installation on Windows and macOS remains unconfirmed.

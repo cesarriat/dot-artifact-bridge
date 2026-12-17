@@ -1,4 +1,4 @@
-"""Install a private, synthetic Bridge and build a machine-local MCP plugin."""
+"""Install the selected local Bridge package without configuring cloud access."""
 import argparse
 import json
 import os
@@ -10,9 +10,10 @@ import sys
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "bridge-local"
-MARKET = "cesarriat-local"
-VERSION = "0.2.0"
+PROJECTS = (ROOT / "BRIDGE_PROJECTS").is_file()
+NAME = "bridge-projects" if PROJECTS else "bridge-local"
+MARKET = "cesarriat-projects" if PROJECTS else "cesarriat-local"
+VERSION = "0.1.0" if PROJECTS else "0.2.0"
 MODULES = ("__init__", "protocol", "events", "event_pilot", "publication_pilot", "pilot_mcp", "pilot_http")
 
 
@@ -27,21 +28,21 @@ def generate(home, python, runner):
     catalog = home / "catalog"
     plugin = catalog / NAME
     entry = {"author": {"name": "César Riat"}, "name": NAME, "version": VERSION,
-             "description": "Local synthetic Dot Artifact Bridge with supervised review"}
+             "description": "Local Dot Artifact Bridge with supervised review"}
     server = {"command": str(python), "args": ["-I", str(runner), "serve"]}
-    write(plugin / ".mcp.json", {"mcpServers": {"bridge-local": server}})
+    write(plugin / ".mcp.json", {"mcpServers": {NAME: server}})
     write(plugin / ".claude-plugin/plugin.json", entry)
     write(plugin / ".codex-plugin/plugin.json", {**entry, "mcpServers": "./.mcp.json"})
-    skill = "skills/bridge-onboarding/SKILL.md"
+    skill = "skills/bridge-projects/SKILL.md" if PROJECTS else "skills/bridge-onboarding/SKILL.md"
     (plugin / skill).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "distribution" / skill, plugin / skill)
+    shutil.copyfile(ROOT / ("projects" if PROJECTS else "distribution") / skill, plugin / skill)
     shutil.copyfile(ROOT / "LICENSE", plugin / "LICENSE")
     write(catalog / ".agents/plugins/marketplace.json", {"name": MARKET, "plugins": [{
         "name": NAME, "source": {"source": "local", "path": "./" + NAME},
         "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
         "category": "Productivity"}]})
     write(catalog / ".claude-plugin/marketplace.json", {"name": MARKET,
-        "metadata": {"description": "Local MCP server and onboarding for synthetic data"},
+        "metadata": {"description": "Local MCP server and onboarding"},
         "owner": {"name": "César Riat"}, "plugins": [{"name": NAME, "source": "./" + NAME}]})
     return catalog
 
@@ -72,7 +73,7 @@ def main():
         parser.error("Python 3.12+ required")
     import tomllib
     base = Path(os.environ.get("LOCALAPPDATA") or Path.home())
-    home = (args.home or base / "DotArtifactBridge" / "local-02").expanduser().absolute()
+    home = (args.home or base / "DotArtifactBridge" / ("projects-runtime" if PROJECTS else "local-02")).expanduser().absolute()
     if home.is_symlink() or getattr(home, "is_junction", lambda: False)():
         parser.error("Use a private directory, not a link")
     if os.name != "nt":
@@ -109,12 +110,18 @@ def main():
         write(receipt, deps)
     target = home / "dot_artifact_bridge"
     target.mkdir(exist_ok=True)
-    for name in MODULES:
+    for name in (("__init__", "projects") if PROJECTS else MODULES):
         shutil.copyfile(ROOT / "src/dot_artifact_bridge" / (name + ".py"), target / (name + ".py"))
     runner = home / "bridge.py"
-    shutil.copyfile(ROOT / "scripts/local_runtime.py", runner)
+    if PROJECTS:
+        shutil.copyfile(ROOT / "projects/server.py", runner)
+        shutil.copyfile(ROOT / "scripts/windows_home.py", home / "windows_home.py")
+        shutil.copyfile(ROOT / "projects/skills/bridge-projects/SKILL.md", home / "SKILL.md")
+    else:
+        shutil.copyfile(ROOT / "scripts/local_runtime.py", runner)
     catalog = generate(home, python, runner)
-    subprocess.run([str(python), "-I", str(runner), "check"], timeout=45, check=True)
+    if not PROJECTS:
+        subprocess.run([str(python), "-I", str(runner), "check"], timeout=45, check=True)
     print("Local catalog:", catalog, flush=True)
     if args.client != "prepare":
         register(args.client, catalog)

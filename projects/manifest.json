@@ -1,0 +1,18 @@
+{
+  "manifest_version": "0.4",
+  "name": "bridge-projects",
+  "display_name": "Bridge Projects",
+  "version": "0.1.0",
+  "description": "Configure personal projects, submit structured proposals and read approved records locally.",
+  "author": {"name": "César Riat"},
+  "license": "MIT",
+  "server": {"type": "uv", "entry_point": "src/server.py"},
+  "compatibility": {"platforms": ["win32", "darwin"]},
+  "tools": [
+    {"name":"list_projects","description":"List local projects."},
+    {"name":"get_project","description":"Read a project configuration."},
+    {"name":"create_project","description":"Save a new local project."},
+    {"name":"propose_record","description":"Propose an item for local review."},
+    {"name":"list_approved","description":"Read publications for a project."}
+  ]
+}

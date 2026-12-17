@@ -8,11 +8,9 @@
 
 Un Dot prepara ejercicios de inglés. Practicás en un Artifact de Claude y, con tu permiso, el resultado vuelve al Dot para preparar la próxima práctica. El Bridge guarda las propuestas y separa la revisión humana de la publicación.
 
-**[Empezá acá · Elegí tu aplicación](docs/START.md)**
+**[Tengo un proyecto propio](docs/PROJECTS.md) · [Quiero ver la demo de inglés](docs/START.md) · [Próximos pasos](docs/DISTRIBUTION.md)**
 
-[Claude Desktop · extensión local experimental](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/dot-artifact-bridge.mcpb) · [Claude Code y Codex · plugin + Skill + MCP](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip)
-
-Los paquetes funcionan con ejemplos locales. Conectar el Dot y el Artifact en la nube requiere autorizaciones independientes.
+Bridge Projects permite configurar campos por conversación y guardar propuestas en tu equipo. La revisión gráfica y la conexión automática con un Dot y un Artifact siguen pendientes.
 
 ![Diagrama animado del intercambio](assets/bridge-flow-es.gif)
 
@@ -30,7 +28,9 @@ En la primera sesión acertamos **2 de 10**. Tras aprobar el resumen, el Dot cre
 
 **Qué muestra la captura.** En v0.6 el operador emitió la señal de prueba a mano. En [v0.7](docs/PUBLICATION-PILOT.md), aprobar el resumen disparó el aviso automáticamente. Las dos aprobaciones siguieron en manos del operador.
 
-## Inicio rápido
+## Inicio rápido · demo de inglés
+
+Para un proyecto propio, [empezá con Bridge Projects](docs/PROJECTS.md).
 
 **Si usás Claude Code o Codex**, [descargá Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extraé el ZIP completo y abrí `setup-windows.cmd` en Windows. Elegí Codex CLI, Claude Code o solo preparar. Requiere Python 3.12+, acceso a paquetes de Python y el cliente elegido. También podés pasarle este pedido a tu asistente local.
 

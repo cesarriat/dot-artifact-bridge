@@ -1,6 +1,25 @@
 # Distribution roadmap / Roadmap de distribución
 
-## Prioridad vigente · 16 de diciembre de 2026
+## Ruta vigente · 17 de diciembre de 2026
+
+**Objetivo.** Una persona llega con una aplicación existente, describe el intercambio y elige qué publicar. La guía debe pedir únicamente información que falte. [Descargas, ejemplo y contrato para la interfaz](PROJECTS.md).
+
+| Orden | Entrega | Alcance y responsable |
+|---|---|---|
+| 1 | MCP multiproyecto | Implementado en alfa local. ChatGPT mantiene el contrato, propuestas, deduplicación y lectura por proyecto. |
+| 2 | Skill conversacional | Empaquetada. Se reutiliza el proyecto o se propone un esquema y se espera confirmación. |
+| 3 | Revisión gráfica local | Próxima tarea propuesta para Claude. Ventana nativa, acceso directo «Revisar propuestas», selección por proyecto, detalle, aprobar, rechazar y cancelar. Sin terminal ni servicio web. |
+| 4 | ChatGPT Desktop | ChatGPT se ocupa del paquete de escritorio y de reducir dependencias. Distinguir configuración compartida de Codex del acceso del Dot. Conservar una ruta alternativa para equipos sin instalación. |
+| 5 | Claude Desktop | Extensión experimental disponible. Pendientes compatibilidad del instalador y distribución con dependencias resueltas. Incorporar tres ejemplos opcionales en un espacio separado, sin aprobar propuestas del usuario. |
+| 6 | Artifact existente | Generar una propuesta de adaptación según el esquema. Preservar diseño, contenido y permisos. Trabajar sobre una copia antes de cambiar el original con autorización. |
+| 7 | Conexiones externas | Reutilizar conectores autorizados cuando alcancen. Para avisos automáticos, configurar transporte HTTP, permisos mínimos, renovación y cierre. Mantener credenciales fuera del chat. |
+| 8 | Distribución pública | GitHub primero. Directorios sujetos a requisitos y revisión de cada proveedor. Documentar instalación, actualización y desinstalación por cliente. |
+
+**Fuera de esta etapa.** Miniweb y arquitectura empresarial. El proyecto MIT queda como punto de entrada. Integraciones a medida, despliegue, seguridad y soporte son servicios de consultoría posibles.
+
+**Decisiones de compatibilidad.** [MCP local](https://developers.openai.com/codex/mcp), [acceso del Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [distribución de escritorio](https://developers.openai.com/plugins/deploy/desktop-only), [MCP Events](https://developers.openai.com/plugins/build/mcp-events) y [conectores de Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them). Un proceso local por STDIO no proporciona por sí solo una suscripción HTTP ni vincula dos cuentas.
+
+## Antecedentes y pilotos · 16 de diciembre de 2026
 
 **Decisión de integración.** El conector privado de datos usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
 

@@ -63,6 +63,22 @@ def build(check=False):
         path = f"src/dot_artifact_bridge/{module}.py"
         desktop[path] = content(ROOT / path)
     bundles["dot-artifact-bridge.mcpb"] = desktop
+    guide = content(ROOT / "projects/skills/bridge-projects/SKILL.md")
+    bundles["bridge-projects-skill.zip"] = {"bridge-projects/SKILL.md": guide, "bridge-projects/LICENSE": license_text}
+    project_files = ["LICENSE", "scripts/setup_bridge.py", "scripts/windows_home.py",
+                     "projects/server.py", "projects/skills/bridge-projects/SKILL.md",
+                     "src/dot_artifact_bridge/__init__.py", "src/dot_artifact_bridge/projects.py"]
+    install = {name: content(ROOT / name) for name in project_files}
+    install["BRIDGE_PROJECTS"] = b"0.1.0\n"
+    install["pyproject.toml"] = content(ROOT / "projects/pyproject.toml")
+    install["setup-windows.cmd"] = content(ROOT / "setup-windows.cmd").replace(
+        b"synthetic local MCP / MCP local de prueba", b"Bridge Projects / Proyectos locales")
+    bundles["bridge-projects.zip"] = {"bridge-projects/" + path: data for path, data in install.items()}
+    bundles["bridge-projects.mcpb"] = {
+        "manifest.json": content(ROOT / "projects/manifest.json"), "LICENSE": license_text,
+        "pyproject.toml": install["pyproject.toml"], "src/server.py": install["projects/server.py"],
+        "src/windows_home.py": install["scripts/windows_home.py"], "src/SKILL.md": guide,
+        **{path: data for path, data in install.items() if path.startswith("src/")}}
     for name, files in bundles.items():
         data = package(files)
         target = TARGET / name

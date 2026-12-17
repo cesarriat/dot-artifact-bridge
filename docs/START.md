@@ -1,6 +1,8 @@
 # Dot Artifact Bridge · Empezá acá / Start here
 
-[English](#english)
+[English](#english) · [Proyecto propio / My project](PROJECTS.md)
+
+Esta página corresponde al ejemplo de inglés.
 
 ## Español
 
