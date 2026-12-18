@@ -2,20 +2,31 @@
 
 ## Ruta vigente · 17 de diciembre de 2026
 
-**Objetivo.** Una persona llega con una aplicación existente, describe el intercambio y elige qué publicar. La guía debe pedir únicamente información que falte. [Descargas, ejemplo y contrato para la interfaz](PROJECTS.md).
+El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con su aplicación, describe lo que quiere intercambiar y conserva el control sobre cada publicación.
 
-| Orden | Entrega | Alcance y responsable |
+| Orden | Entrega | Estado y criterio de cierre |
 |---|---|---|
-| 1 | MCP multiproyecto | Implementado en alfa local. ChatGPT mantiene el contrato, propuestas, deduplicación y lectura por proyecto. |
-| 2 | Skill conversacional | Empaquetada. Se reutiliza el proyecto o se propone un esquema y se espera confirmación. |
-| 3 | Revisión gráfica local | Próxima tarea propuesta para Claude. Ventana nativa, acceso directo «Revisar propuestas», selección por proyecto, detalle, aprobar, rechazar y cancelar. Sin terminal ni servicio web. |
-| 4 | ChatGPT Desktop | ChatGPT se ocupa del paquete de escritorio y de reducir dependencias. Distinguir configuración compartida de Codex del acceso del Dot. Conservar una ruta alternativa para equipos sin instalación. |
-| 5 | Claude Desktop | Extensión experimental disponible. Pendientes compatibilidad del instalador y distribución con dependencias resueltas. Incorporar tres ejemplos opcionales en un espacio separado, sin aprobar propuestas del usuario. |
-| 6 | Artifact existente | Generar una propuesta de adaptación según el esquema. Preservar diseño, contenido y permisos. Trabajar sobre una copia antes de cambiar el original con autorización. |
-| 7 | Conexiones externas | Reutilizar conectores autorizados cuando alcancen. Para avisos automáticos, configurar transporte HTTP, permisos mínimos, renovación y cierre. Mantener credenciales fuera del chat. |
-| 8 | Distribución pública | GitHub primero. Directorios sujetos a requisitos y revisión de cada proveedor. Documentar instalación, actualización y desinstalación por cliente. |
+| 1 | Descarga pública | [Revisar propuestas 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/review-ui-v0.1.0). Windows y Mac Apple Silicon descargados sin sesión y comparados con los originales en [Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50204337988). Sin firma digital. |
+| 2 | Entrada desde cualquier chat | Guía única con rutas según cliente, instalación previa y objetivo. |
+| 3 | Skill | Instrucciones de detección incluidas en la Skill, el plugin y la extensión. El comportamiento conversacional depende del cliente. |
+| 4 | Instalación conjunta | Pendiente. Claude prepara el instalador local. Reusar proyectos, detectar componentes y ofrecer solo los faltantes. ChatGPT mantiene los paquetes y la distribución. |
+| 5 | Conectores | Pendiente para proyectos propios. Ver el alcance debajo. |
+| 6 | Portada | Después del instalador, simplificar los README y mantener ejemplos, economía y enlaces técnicos. |
+| 7 | Directorios | Según compatibilidad y revisión de cada proveedor. La descarga directa permanece disponible. |
 
-**Fuera de esta etapa.** Miniweb y arquitectura empresarial. El proyecto MIT queda como punto de entrada. Integraciones a medida, despliegue, seguridad y soporte son servicios de consultoría posibles.
+## 5. Automatizar conectores para proyectos propios
+
+**Punto de partida.** El [piloto privado v0.7](PUBLICATION-PILOT.md) ya completó propuesta del Dot, aprobación local, lectura y respuesta del Artifact, aprobación del resumen y aviso autónomo al Dot. Conservar esa evidencia sintética. No repetir los pilotos de Sheets, eco ni evento manual. Bridge Projects guarda sus propios esquemas en una base diferente. La ventana actual publica localmente sin emitir eventos v0.7.
+
+**Objetivo.** Desde cualquiera de los dos chats, conectar un proyecto elegido y su destino con el mínimo de pasos humanos. Una instalación local, una suscripción y una importación son estados distintos.
+
+1. **Inventario de solo lectura.** Detectar por separado herramientas del Dot, del Artifact y de los clientes locales. Clasificar cada capacidad como disponible, ausente o desconocida. Reutilizar permisos vigentes y omitir pasos resueltos. Ante falta de acceso, indicar el componente exacto.
+2. **Vinculación.** Elegir proyecto y destino. Preparar el mapeo de campos sobre una copia del Artifact, conservando el original. Reutilizar el transporte autorizado compatible. Si hace falta acceso remoto, pedir consentimiento antes de exponer un servicio. Credenciales de mínimo privilegio en el equipo del usuario. Rechazar claves de administración. Ningún secreto en chat, repositorio o registros.
+3. **Permisos y entrega.** Dot propone, el consumidor lee solo lo aprobado de su proyecto y puede proponer respuestas pendientes. La revisión queda fuera del MCP. Adaptar la cola transaccional de v0.7 al contrato de Projects. Enviar solo identificadores y secuencia después de aprobar. Validar destino y firma, renovar suscripciones y deduplicar por evento y proyecto. Reintentos limitados. Ante desconexión conservar el cursor hasta aplicar con éxito.
+4. **Salida segura.** Mostrar estado por componente y último recibo sin datos privados. Permitir desconectar, cancelar suscripción y revocar credenciales temporales sin borrar proyectos.
+5. **Cierre de esta etapa.** Automatizar pruebas de aislamiento de dos proyectos, rechazo sin evento, reintentos sin duplicados y reanudación. Solo queda por demostrar la vinculación desde la nueva instalación con un proyecto elegido. Registrar por separado los resultados locales y los de cada cliente remoto. Evitar pedir al usuario demostraciones ya archivadas.
+
+**Responsables.** ChatGPT mantiene contrato, paquetes, guía y automatización de entrega. Claude prepara integración de escritorio y adaptador de destino en etapas separadas. El usuario elige destino, autoriza accesos y decide sobre sus propuestas. Miniweb, arquitectura empresarial y servicios de consultoría quedan para después.
 
 **Decisiones de compatibilidad.** [MCP local](https://developers.openai.com/codex/mcp), [acceso del Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [distribución de escritorio](https://developers.openai.com/plugins/deploy/desktop-only), [MCP Events](https://developers.openai.com/plugins/build/mcp-events) y [conectores de Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them). Un proceso local por STDIO no proporciona por sí solo una suscripción HTTP ni vincula dos cuentas.
 

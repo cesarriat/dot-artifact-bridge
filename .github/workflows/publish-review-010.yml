@@ -1,39 +1,20 @@
-name: Publish review UI 0.1.0
-on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/publish-review-010.yml']
-permissions:
-  contents: write
+name: Check public review UI 0.1.0 downloads
+on: workflow_dispatch
+permissions: {}
 jobs:
-  publish:
-    if: github.repository == 'cesarriat/dot-artifact-bridge' && github.event.before == '54078438b80610365b4b18cbdd323c58e397080d'
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify and publish the existing review UI draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-          R: repos/${{ github.repository }}
-          TAG: review-ui-v0.1.0
+      - name: Check anonymous downloads against published checksums
         run: |
           set -euo pipefail
-          test "$(gh api "$R/git/ref/tags/$TAG" --jq .object.sha)" = "26b99b239547b5ed1d48b0d700acc8360696f30d"
-          gh api "$R/releases?per_page=100" | jq -e --arg t "$TAG" '[.[]|select(.tag_name==$t and .draft)] | select(length==1) | .[0]' > draft.json
-          id=$(jq -r .id draft.json)
+          base=https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0
           win=RevisarPropuestas-0.1.0-Windows.exe
           mac=RevisarPropuestas-0.1.0-macOS.dmg
-          diff <(printf '%s\n' "$win" "$mac" SHA256SUMS.txt | sort) <(jq -r '.assets[].name' draft.json | sort)
           for name in "$win" "$mac" SHA256SUMS.txt; do
-            aid=$(jq -er --arg n "$name" '.assets[]|select(.name==$n and .state=="uploaded")|.id' draft.json)
-            gh api -H "Accept: application/octet-stream" "$R/releases/assets/$aid" > "$name"
+            curl -fsSL --retry 3 "$base/$name" -o "$name"
             test -s "$name"
           done
           sha256sum "$win" "$mac" | sort > expected
           diff expected <(sort SHA256SUMS.txt)
-          gh api --method PATCH "$R/releases/$id" -F draft=false -f make_latest=false --jq .html_url
-          for name in "$win" "$mac" SHA256SUMS.txt; do
-            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name" -o public-copy
-            cmp "$name" public-copy
-            echo "Anonymous download OK $name"
-          done

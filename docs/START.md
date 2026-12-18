@@ -1,14 +1,16 @@
 # Dot Artifact Bridge · Empezá acá / Start here
 
+[Empezá desde cualquier chat / Start from any chat](../START-HERE.md)
+
 [English](#english) · [Proyecto propio / My project](PROJECTS.md)
 
 ## Si ya tenés un proyecto propio
 
 Seguí la [guía de Bridge Projects](PROJECTS.md) para conectar el asistente. Si ya lo conectaste, instalá la ventana en el mismo equipo y abrí **Pendientes** en tu proyecto.
 
-**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 
-Iniciá sesión en GitHub para descargar el ZIP de prueba. Extraelo y abrí el `.exe` en Windows o el `.dmg` en Mac. Los instaladores incluyen Python y todavía carecen de firma digital. Si caduca la descarga, consultá [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+Descarga directa sin cuenta de GitHub. Abrí el `.exe` en Windows o el `.dmg` en Mac. Ambos incluyen Python y carecen de firma digital. [Sumas SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/SHA256SUMS.txt).
 
 La ventana trabaja con Bridge Projects. El ejemplo de inglés de abajo usa otra base local.
 
@@ -44,9 +46,9 @@ La extensión ofrece la guía como prompt MCP si el cliente lo admite. La instal
 
 Start with [Bridge Projects](PROJECTS.md). If it is already connected, install the review app on the same computer and select your project. The English demo below uses a separate database.
 
-**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 
-Sign in to GitHub, unzip the test download and open the Windows `.exe` or Mac `.dmg`. Both installers include Python and are unsigned. If the download expires, check [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+Download directly without a GitHub account. Open the Windows `.exe` or Mac `.dmg`. Both include Python and are unsigned. [SHA-256 checksums](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/SHA256SUMS.txt).
 
 ### English demo
 

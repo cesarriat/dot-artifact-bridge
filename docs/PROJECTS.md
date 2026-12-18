@@ -1,5 +1,7 @@
 # Bridge Projects · Proyectos propios
 
+[Empezá desde cualquier chat / Start from any chat](../START-HERE.md)
+
 **Alfa local · 17 de diciembre de 2026** · [Plan de producto](DISTRIBUTION.md) · [Piloto anterior](PUBLICATION-PILOT.md)
 
 Una persona describe una aplicación que ya tiene. El asistente propone qué guardar y pide confirmación. Esta entrega permite guardar la configuración y cargar propuestas locales. La ventana **Revisar propuestas** permite decidir qué datos publicar en tu equipo. La aplicación original permanece intacta.
@@ -14,9 +16,9 @@ Una persona describe una aplicación que ya tiene. El asistente propone qué gua
 
 ## Instalá la ventana en la misma computadora
 
-**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 
-Iniciá sesión en GitHub para descargar el ZIP de prueba. Extraelo y abrí el `.exe` en Windows o el `.dmg` en Mac. Los instaladores incluyen Python y todavía carecen de firma digital. Si caduca la descarga, consultá [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+Descarga directa sin cuenta de GitHub. Abrí el `.exe` en Windows o el `.dmg` en Mac. Ambos incluyen Python y carecen de firma digital. [Sumas SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/SHA256SUMS.txt).
 
 ## Primer mensaje
 
@@ -44,9 +46,9 @@ El código está en [projects.py](../src/dot_artifact_bridge/projects.py). En el
 
 ## English
 
-**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 
-Sign in to GitHub, unzip the test download and open the Windows `.exe` or Mac `.dmg`. Both installers include Python and are unsigned. If the download expires, check [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+Download directly without a GitHub account. Open the Windows `.exe` or Mac `.dmg`. Both include Python and are unsigned. [SHA-256 checksums](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/SHA256SUMS.txt).
 
 Open **Revisar propuestas** on the same computer. Select your project and a pending item, then confirm approval or rejection. Cancel leaves it pending. Only approved records appear in the published list.
 
