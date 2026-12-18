@@ -1,0 +1,40 @@
+name: Publish Bridge Projects 0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-bridge-projects-010.yml']
+permissions: {}
+jobs:
+  publish-reviewed:
+    if: github.repository == 'cesarriat/dot-artifact-bridge' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '1f741c5acac57a9c15a176b4ebeb6d310ff9016d'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 6
+    steps:
+      - name: Verify and publish approved Windows draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/cesarriat/dot-artifact-bridge
+          TAG: bridge-projects-v0.1.0
+        run: |
+          set -euo pipefail
+          test "$(gh api "$R/git/ref/tags/$TAG" --jq .object.sha)" = "1f741c5acac57a9c15a176b4ebeb6d310ff9016d"
+          gh api "$R/releases?per_page=100" | jq -e --arg t "$TAG" '[.[]|select(.tag_name==$t and .draft)] | select(length==1) | .[0]' > draft.json
+          id=$(jq -r .id draft.json)
+          win=BridgeProjects-0.1.0-Windows.exe
+          diff <(printf '%s\n' "$win" SHA256SUMS.txt | sort) <(jq -r '.assets[].name' draft.json | sort)
+          for name in "$win" SHA256SUMS.txt; do
+            aid=$(jq -er --arg n "$name" '.assets[]|select(.name==$n and .state=="uploaded")|.id' draft.json)
+            gh api -H "Accept: application/octet-stream" "$R/releases/assets/$aid" > "$name"
+            test -s "$name"
+          done
+          sha256sum "$win" | tee expected
+          diff expected SHA256SUMS.txt
+          gh api --method PATCH "$R/releases/$id" -F draft=false -f make_latest=false -f body="Instalador local sin firma para Windows de 64 bits. Incluye servidor MCP, Skill y Revisar propuestas. Elegí una aplicación local compatible y reiniciala después de conectar. La conexión de Dots y Artifacts en la nube requiere configuración adicional." --jq .html_url
+          for name in "$win" SHA256SUMS.txt; do
+            curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name" -o public-copy
+            cmp "$name" public-copy
+            echo "Anonymous download OK $name"
+          done
+
