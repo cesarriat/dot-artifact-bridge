@@ -2,13 +2,11 @@
 
 Entrega de Claude para el punto 4 del [plan](../docs/DISTRIBUTION.md): instalador unificado local para Windows. Base: commit `9218ca0`.
 
-## Pasos
+## Integración completada · 18 de diciembre de 2026
 
-1. Copiá la carpeta `installer/` completa en la raíz del repositorio.
-2. Mové `installer/packaging/github-workflow.yml` a `.github/workflows/installer.yml`.
-3. Subí los cambios. El workflow corre las pruebas en Linux y Windows y arma el instalador en Windows. El artefacto `bridge-projects-windows` trae `BridgeProjects-0.1.0-Windows.exe` y `SHA256SUMS.txt`.
-4. Para publicar, creá la etiqueta `bridge-projects-v0.1.0`. El workflow arma un **borrador** de Release. Revisalo y publicalo a mano.
-5. Con el Release publicado, en `START-HERE.md`, `docs/START.md` y `docs/PROJECTS.md` agregá la descarga única para Windows como primera opción. Las rutas anteriores (extensión `.mcpb`, plugin con Python y Revisar propuestas por separado) pueden quedar como alternativas o para Mac. El README raíz es parte del punto 6.
+- [Workflow](../.github/workflows/installer.yml) y [ejecución de la versión 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50214390895). Windows y Linux pasaron 33 pruebas cada uno tras corregir la copia de la guía con saltos de línea CRLF.
+- En Windows se instaló el ejecutable en una carpeta temporal, se ejecutó la prueba interna con cinco herramientas y se desinstaló. Los clientes de IA se simularon. La prueba no incluye cuentas ni permisos de servicios externos.
+- [Descargas públicas](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/bridge-projects-v0.1.0), [verificación de descarga sin sesión](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50214755974) y [guía](../START-HERE.md). Para futuras versiones, las etiquetas `bridge-projects-vX.Y.Z` generan borradores.
 
 ## Qué reutiliza y qué no se modificó
 
@@ -26,7 +24,7 @@ Entrega de Claude para el punto 4 del [plan](../docs/DISTRIBUTION.md): instalado
 
 ## Pendiente
 
-- **Primer armado e instalación en Windows.** Corre en GitHub Actions. No se pudo compilar Inno Setup ni ejecutar el `.exe` en este entorno.
+- **Clientes reales.** La instalación en el entorno temporal de Windows no acredita acceso en una sesión con cuenta real.
 - **Firma digital.** Sin certificado de firma de código, Windows muestra una advertencia al instalar.
 - **Claude Desktop.** Lee su configuración al iniciar; por eso hay que cerrarlo antes de conectar y volver a abrirlo después. Hay reportes de que una actualización de Claude Desktop puede reescribir ese archivo. En ese caso Bridge Projects muestra «Lista para conectar» y se vuelve a conectar con un clic.
 - **Mac:** fuera de esta etapa.

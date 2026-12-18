@@ -8,13 +8,25 @@ Una persona describe una aplicación que ya tiene. El asistente propone qué gua
 
 ## Elegí una descarga
 
+### Windows de 64 bits · Instalación local recomendada
+
+[Descargar Bridge Projects 0.1.0 para Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe) · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt)
+
+1. Abrí el instalador. Incluye el servidor MCP, la Skill, Python y **Revisar propuestas**. La descarga es pública. Windows puede mostrar una advertencia porque el archivo carece de firma digital.
+2. En **Bridge Projects**, elegí la aplicación que querés configurar y tocá **Conectar**. Si usás Claude Desktop, cerralo primero. Volvé a abrir la aplicación elegida.
+3. Describí el proyecto en tu asistente local. Para aprobar o rechazar, abrí **Revisar propuestas** desde el escritorio.
+
+Si ya tenés el proyecto, pedí que lo busque. Una conexión local no habilita automáticamente un Dot de ChatGPT ni un Artifact de Claude.
+
+### Alternativas y componentes por separado
+
 | Si usás | Qué hacer |
 |---|---|
 | Claude Desktop compatible con MCPB 0.4 y uv | [Descargá Bridge Projects](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects.mcpb). En Extensiones → Configuración avanzada → Instalar extensión, elegí el archivo completo. Incluye el MCP y la guía como instrucciones y prompt. Instalación gráfica experimental. |
 | Codex CLI o Claude Code con Python 3.12+ | [Descargá el plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects.zip). Extraé todo y abrí `setup-windows.cmd` en Windows. Elegí tu cliente. En otros sistemas, desde la carpeta extraída, usá `python3 -I scripts/setup_bridge.py --client codex` o cambiá `codex` por `claude`. Registrará `bridge-projects@cesarriat-projects` con la Skill y el MCP. |
 | Ya tenés este MCP y solo necesitás las instrucciones | [Descargá la Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects-skill.zip) para un cliente que admita importarlas. |
 
-## Instalá la ventana en la misma computadora
+## Ventana por separado para otras instalaciones
 
 **Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 
@@ -45,6 +57,14 @@ El código está en [projects.py](../src/dot_artifact_bridge/projects.py). En el
 - La interfaz gráfica queda fuera del MCP. Las únicas herramientas son `list_projects`, `get_project`, `create_project`, `propose_record` y `list_approved`. El proceso local comparte la identidad del usuario del sistema operativo. La separación de herramientas por sí sola no impide que otro proceso con sus permisos modifique archivos.
 
 ## English
+
+### Windows 64-bit · Recommended local setup
+
+[Download Bridge Projects 0.1.0 for Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe) · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt)
+
+This unsigned installer includes Python, the MCP server, the Skill and **Revisar propuestas**. Choose a local app, close Claude Desktop if applicable, select **Connect** and reopen the app. Use the review shortcut to approve or reject proposals. Cloud Dots and Artifacts need separate connectors.
+
+### Separate packages
 
 **Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-Windows.exe) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/download/review-ui-v0.1.0/RevisarPropuestas-0.1.0-macOS.dmg)
 

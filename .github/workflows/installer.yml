@@ -86,7 +86,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/bridge-projects-v') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '35eb7f2e79190ee87fee088394940ad442997186')
+    if: startsWith(github.ref, 'refs/tags/bridge-projects-v')
     needs: [test-linux, windows]
     runs-on: ubuntu-latest
     permissions:
@@ -102,13 +102,7 @@ jobs:
         run: |
           cd release
           sha256sum BridgeProjects-*-Windows.exe > SHA256SUMS.txt
-          tag="$GITHUB_REF_NAME"
-          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-            tag=bridge-projects-v0.1.0
-            test -s BridgeProjects-0.1.0-Windows.exe
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
-          fi
-          gh release create "$tag" --verify-tag BridgeProjects-*-Windows.exe SHA256SUMS.txt \
+          gh release create "${GITHUB_REF_NAME}" --verify-tag BridgeProjects-*-Windows.exe SHA256SUMS.txt \
             --repo "${GITHUB_REPOSITORY}" --draft \
-            --title "Bridge Projects ${tag#bridge-projects-v} para Windows" \
+            --title "Bridge Projects ${GITHUB_REF_NAME#bridge-projects-v} para Windows" \
             --notes "Instalador único: servidor MCP local, guía y Revisar propuestas. Sin Python ni comandos."

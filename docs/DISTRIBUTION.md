@@ -1,6 +1,6 @@
 # Distribution roadmap / Roadmap de distribución
 
-## Ruta vigente · 17 de diciembre de 2026
+## Ruta vigente · 18 de diciembre de 2026
 
 El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con su aplicación, describe lo que quiere intercambiar y conserva el control sobre cada publicación.
 
@@ -9,7 +9,7 @@ El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con s
 | 1 | Descarga pública | [Revisar propuestas 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/review-ui-v0.1.0). Windows y Mac Apple Silicon descargados sin sesión y comparados con los originales en [Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50204337988). Sin firma digital. |
 | 2 | Entrada desde cualquier chat | Guía única con rutas según cliente, instalación previa y objetivo. |
 | 3 | Skill | Instrucciones de detección incluidas en la Skill, el plugin y la extensión. El comportamiento conversacional depende del cliente. |
-| 4 | Instalación conjunta | Pendiente. Claude prepara el instalador local. Reusar proyectos, detectar componentes y ofrecer solo los faltantes. ChatGPT mantiene los paquetes y la distribución. |
+| 4 | Instalación conjunta | [Windows x64 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/bridge-projects-v0.1.0) · [33 pruebas por sistema y ciclo de instalación en Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50214390895). Clientes simulados. Pendientes firma digital, instalador conjunto para Mac y conexión en clientes reales desde este paquete. |
 | 5 | Conectores | Pendiente para proyectos propios. Ver el alcance debajo. |
 | 6 | Portada | Después del instalador, simplificar los README y mantener ejemplos, economía y enlaces técnicos. |
 | 7 | Directorios | Según compatibilidad y revisión de cada proveedor. La descarga directa permanece disponible. |
