@@ -1,3 +1,4 @@
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -57,7 +58,7 @@ class Backend(unittest.TestCase):
     def test_integrity_errors_are_reported(self):
         pid = self.store.create("Obra", "Comparar", FIELDS, "Planilla")["id"]
         self.store.propose(pid, ROW)
-        with sqlite3.connect(self.store.path) as db:
+        with closing(sqlite3.connect(self.store.path)) as db, db:
             db.execute("UPDATE proposals SET body=?", ('{"producto":"Otro"}',))
         self.assertEqual(self.service.projects()[0]["pending"], None)
         with self.assertRaises(BackendError) as caught:

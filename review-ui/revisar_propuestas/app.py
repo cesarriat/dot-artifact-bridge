@@ -212,6 +212,9 @@ class ConfirmDialog(tk.Toplevel):
         self.deiconify()
         self.grab_set()
         self.cancel_button.focus_set()
+        if self.tk.call("tk", "windowingsystem") == "win32":
+            # Windows can move focus back to the dialog during activation.
+            self.after_idle(self.cancel_button.focus_force)
 
     def accept(self):
         self.result = True

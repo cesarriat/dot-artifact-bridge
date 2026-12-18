@@ -127,6 +127,9 @@ class Window(unittest.TestCase):
 
     def test_real_dialog_defaults_to_cancel(self):
         from revisar_propuestas.app import ConfirmDialog
+        # Windows only activates a transient dialog when its parent is visible.
+        self.root.deiconify()
+        self.root.update()
         rid = self.pending()[0]
         dialog = ConfirmDialog(self.app, "approve", self.app.project, self.app.pending_rows[rid])
         dialog.update()
