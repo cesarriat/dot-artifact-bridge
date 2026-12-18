@@ -1,0 +1,114 @@
+# Prueba y arma el instalador único de Bridge Projects para Windows.
+# Con una etiqueta bridge-projects-vX.Y.Z prepara un borrador de Release con el .exe y su suma SHA-256.
+name: installer
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "installer/**"
+      - "review-ui/**"
+      - "projects/server.py"
+      - "projects/skills/bridge-projects/SKILL.md"
+      - "src/dot_artifact_bridge/projects.py"
+      - "src/dot_artifact_bridge/__init__.py"
+      - "scripts/windows_home.py"
+      - "downloads/bridge-projects-skill.zip"
+      - ".github/workflows/installer.yml"
+  push:
+    branches: [main]
+    tags: ["bridge-projects-v*"]
+    paths:
+      - "installer/**"
+      - "review-ui/**"
+      - "projects/server.py"
+      - "projects/skills/bridge-projects/SKILL.md"
+      - "src/dot_artifact_bridge/projects.py"
+      - "src/dot_artifact_bridge/__init__.py"
+      - "scripts/windows_home.py"
+      - "downloads/bridge-projects-skill.zip"
+      - ".github/workflows/installer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "pyinstaller==6.22.3" "pytest>=8" "mcp==1.29.0"
+      - name: Pruebas y armado de control (pantalla virtual)
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb python3-tk
+          xvfb-run -a python -m pytest -q installer/tests
+          xvfb-run -a python installer/packaging/build.py --no-installer
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "pyinstaller==6.22.3" "pytest>=8" "mcp==1.29.0"
+      - name: Pruebas
+        run: python -m pytest -q installer/tests
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Armar, probar y empaquetar
+        run: python installer/packaging/build.py
+      - name: Install, run and remove on a disposable Windows runner
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $setup = (Get-Item 'installer/dist/release/BridgeProjects-*-Windows.exe').FullName
+          $target = Join-Path $env:RUNNER_TEMP 'Bridge Projects'
+          $report = Join-Path $env:RUNNER_TEMP 'installed-test.txt'
+          $quiet = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART')
+          $install = Start-Process -FilePath $setup -ArgumentList ($quiet + ('/DIR="' + $target + '"')) -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Install failed $($install.ExitCode)" }
+          $test = Start-Process -FilePath "$target\BridgeProjects.exe" -ArgumentList ('--selftest --selftest-out "' + $report + '"') -Wait -PassThru
+          Get-Content $report
+          if ($test.ExitCode -ne 0 -or !(Select-String -Path $report -Pattern '^SELFTEST OK')) { throw 'Installed selftest failed' }
+          $uninstall = Start-Process -FilePath "$target\unins000.exe" -ArgumentList $quiet -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$target\BridgeProjects.exe")) { throw 'Uninstall failed' }
+          Write-Output 'Install and uninstall OK'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridge-projects-windows
+          path: installer/dist/release/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/bridge-projects-v') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9218ca0a4370e5ad6d98fdb4fa18119c02994618')
+    needs: [test-linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bridge-projects-windows
+          path: release
+      - name: Borrador de Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          sha256sum BridgeProjects-*-Windows.exe > SHA256SUMS.txt
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            tag=bridge-projects-v0.1.0
+            test -s BridgeProjects-0.1.0-Windows.exe
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+          fi
+          gh release create "$tag" --verify-tag BridgeProjects-*-Windows.exe SHA256SUMS.txt \
+            --repo "${GITHUB_REPOSITORY}" --draft \
+            --title "Bridge Projects ${tag#bridge-projects-v} para Windows" \
+            --notes "Instalador único: servidor MCP local, guía y Revisar propuestas. Sin Python ni comandos."
