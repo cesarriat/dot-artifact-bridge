@@ -211,7 +211,7 @@ def skill_add(folder, source):
         raise ConfigError("conflict")
     folder.mkdir(parents=True, exist_ok=True)
     (folder / SKILL_MARKER).write_text("Instalado por Bridge Projects. Se borra al desinstalar.\n", encoding="utf-8")
-    _atomic_write(folder / "SKILL.md", Path(source).read_text(encoding="utf-8"))
+    _atomic_write(folder / "SKILL.md", Path(source).read_bytes().decode("utf-8"))
     return True
 
 

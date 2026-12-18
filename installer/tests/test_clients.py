@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import tomllib
+import tempfile
 import unittest
 
 from helpers import Machine  # noqa: F401  (también ajusta sys.path)
@@ -9,6 +10,18 @@ from bridge_setup import SERVER_NAME, configs, state
 from bridge_setup.center import Center
 
 OTHER = {"command": "C:\\tools\\other.exe", "args": ["--x"]}
+
+
+class SkillCopy(unittest.TestCase):
+    def test_exact_line_endings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "guide.md"
+            dest = Path(tmp) / "installed"
+            for newline in (b"\r\n", b"\n"):
+                src.write_bytes(b"---" + newline + b"name: example" + newline)
+                configs.skill_add(dest, src)
+                self.assertEqual((dest / "SKILL.md").read_bytes(), src.read_bytes())
+                self.assertEqual(configs.skill_state(dest, src), "connected")
 
 
 class Base(unittest.TestCase):
