@@ -1,0 +1,90 @@
+# Arma y prueba «Revisar propuestas» en Windows y macOS y publica los instalables como artefactos.
+# Con una etiqueta review-ui-vX.Y.Z, además los adjunta a un borrador de Release.
+name: review-ui
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "review-ui/**"
+      - "projects/server.py"
+      - "src/dot_artifact_bridge/projects.py"
+      - "src/dot_artifact_bridge/__init__.py"
+      - "scripts/windows_home.py"
+      - ".github/workflows/review-ui.yml"
+  push:
+    branches: [main]
+    tags: ["review-ui-v*"]
+    paths:
+      - "review-ui/**"
+      - "projects/server.py"
+      - "src/dot_artifact_bridge/projects.py"
+      - "src/dot_artifact_bridge/__init__.py"
+      - "scripts/windows_home.py"
+      - ".github/workflows/review-ui.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias de armado
+        run: python -m pip install "pyinstaller==6.22.3" "pytest>=8" "mcp==1.29.0"
+      - name: Pruebas (Linux con pantalla virtual)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb python3-tk
+          xvfb-run -a python -m pytest -q review-ui/tests
+      - name: Pruebas
+        if: runner.os != 'Linux'
+        run: python -m pytest -q review-ui/tests
+      - name: Inno Setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Armar y probar la app (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python review-ui/packaging/build.py
+      - name: Armar y probar la app
+        if: runner.os != 'Linux'
+        run: python review-ui/packaging/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revisar-propuestas-${{ runner.os }}
+          path: review-ui/dist/release/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/review-ui-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          pattern: revisar-propuestas-*
+          merge-multiple: false
+      - name: Borrador de Release (Windows y macOS)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir upload
+          cp release/revisar-propuestas-Windows/*.exe upload/
+          cp release/revisar-propuestas-macOS/*.dmg upload/
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+          gh release create "${GITHUB_REF_NAME}" upload/* --repo "${GITHUB_REPOSITORY}" --draft \
+            --title "Revisar propuestas ${GITHUB_REF_NAME#review-ui-v}" \
+            --notes "Instaladores de la ventana de revisión local de Bridge Projects."
