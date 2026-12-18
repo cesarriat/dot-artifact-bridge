@@ -66,12 +66,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    # Bootstrap this draft once, only on the integration commit's direct successor.
-    if: >-
-      startsWith(github.ref, 'refs/tags/review-ui-v') ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-       github.event.before == 'b3139dcb8c118a0d43dad7f244accedb9cddeddd' &&
-       github.event.head_commit.message == 'Stage review-ui-v0.1.0 draft after cross-platform builds')
+    if: startsWith(github.ref, 'refs/tags/review-ui-v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -90,13 +85,6 @@ jobs:
           cp release/revisar-propuestas-Windows/*.exe upload/
           cp release/revisar-propuestas-macOS/*.dmg upload/
           (cd upload && sha256sum * > SHA256SUMS.txt)
-          tag="$GITHUB_REF_NAME"
-          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-            tag=review-ui-v0.1.0
-            test -s upload/RevisarPropuestas-0.1.0-Windows.exe
-            test -s upload/RevisarPropuestas-0.1.0-macOS.dmg
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
-          fi
-          gh release create "$tag" --verify-tag upload/* --repo "${GITHUB_REPOSITORY}" --draft \
-            --title "Revisar propuestas ${tag#review-ui-v}" \
+          gh release create "${GITHUB_REF_NAME}" upload/* --verify-tag --repo "${GITHUB_REPOSITORY}" --draft \
+            --title "Revisar propuestas ${GITHUB_REF_NAME#review-ui-v}" \
             --notes "Instaladores de la ventana de revisión local de Bridge Projects."

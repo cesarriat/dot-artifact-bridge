@@ -2,7 +2,7 @@
 
 **Alfa local · 17 de diciembre de 2026** · [Plan de producto](DISTRIBUTION.md) · [Piloto anterior](PUBLICATION-PILOT.md)
 
-Una persona describe una aplicación que ya tiene. El asistente propone qué guardar y pide confirmación. Esta entrega permite guardar la configuración y cargar propuestas locales. La pantalla de revisión es el próximo componente. La aplicación original permanece intacta.
+Una persona describe una aplicación que ya tiene. El asistente propone qué guardar y pide confirmación. Esta entrega permite guardar la configuración y cargar propuestas locales. La ventana **Revisar propuestas** permite decidir qué datos publicar en tu equipo. La aplicación original permanece intacta.
 
 ## Elegí una descarga
 
@@ -12,6 +12,12 @@ Una persona describe una aplicación que ya tiene. El asistente propone qué gua
 | Codex CLI o Claude Code con Python 3.12+ | [Descargá el plugin](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects.zip). Extraé todo y abrí `setup-windows.cmd` en Windows. Elegí tu cliente. En otros sistemas, desde la carpeta extraída, usá `python3 -I scripts/setup_bridge.py --client codex` o cambiá `codex` por `claude`. Registrará `bridge-projects@cesarriat-projects` con la Skill y el MCP. |
 | Ya tenés este MCP y solo necesitás las instrucciones | [Descargá la Skill](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-projects-skill.zip) para un cliente que admita importarlas. |
 
+## Instalá la ventana en la misma computadora
+
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+
+Iniciá sesión en GitHub para descargar el ZIP de prueba. Extraelo y abrí el `.exe` en Windows o el `.dmg` en Mac. Los instaladores incluyen Python y todavía carecen de firma digital. Si caduca la descarga, consultá [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+
 ## Primer mensaje
 
 > Quiero usar Bridge Projects con mi aplicación de presupuestos. Cada semana me interesa comparar precios de materiales, moneda, proveedor y fecha. Proponeme qué guardar y esperá mi confirmación. Conservá mi aplicación.
@@ -19,7 +25,8 @@ Una persona describe una aplicación que ya tiene. El asistente propone qué gua
 1. El asistente busca el proyecto por nombre. Si falta información, pregunta únicamente por el nombre, los datos o el uso previsto.
 2. Muestra los campos y un ejemplo. Una vez que confirmás, guarda el proyecto en tu equipo. La frecuencia y el destino son preferencias. No se programa una tarea.
 3. Podés pedirle que proponga una fila con tus valores. Una repetición idéntica conserva el estado. Un proyecto recién creado empieza vacío.
-4. Solo las publicaciones aprobadas aparecen en la lectura. Hasta que esté disponible la revisión gráfica, las propuestas quedan pendientes salvo revisión mediante la interfaz local de programación.
+4. Abrí **Revisar propuestas**, elegí el proyecto y seleccioná una fila en **Pendientes**. Revisá los valores y confirmá **Aprobar** o **Rechazar**. **Cancelar** deja la propuesta pendiente.
+5. En **Publicadas** vas a ver lo que aprobaste. Pedile al asistente que lea los datos publicados de ese proyecto.
 
 ## Alcance
 
@@ -37,4 +44,10 @@ El código está en [projects.py](../src/dot_artifact_bridge/projects.py). En el
 
 ## English
 
-Describe an existing project, the data you want and what your application should do with it. Confirm the proposed fields once. The plugin saves local settings and accepts proposals for review. This alpha is single-user. Scheduling, editing an existing Artifact, cloud connections and graphical review are separate work. The local CLI plugin includes the Skill. The experimental desktop extension exposes the same guidance through MCP. The server was exercised on Linux, including Codex tool discovery. Native desktop installation on Windows and macOS remains unconfirmed.
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+
+Sign in to GitHub, unzip the test download and open the Windows `.exe` or Mac `.dmg`. Both installers include Python and are unsigned. If the download expires, check [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+
+Open **Revisar propuestas** on the same computer. Select your project and a pending item, then confirm approval or rejection. Cancel leaves it pending. Only approved records appear in the published list.
+
+Describe an existing project, the data you want and what your application should do with it. Confirm the proposed fields once. The plugin saves local settings and accepts proposals for review. This alpha is single-user. Scheduling, editing an existing Artifact, and cloud connections are separate work. The local CLI plugin includes the Skill. The experimental desktop extension exposes the same guidance through MCP. The server was exercised on Linux, including Codex tool discovery. Native desktop installation on Windows and macOS remains unconfirmed.

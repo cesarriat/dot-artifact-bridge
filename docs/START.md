@@ -2,7 +2,15 @@
 
 [English](#english) · [Proyecto propio / My project](PROJECTS.md)
 
-Esta página corresponde al ejemplo de inglés.
+## Si ya tenés un proyecto propio
+
+Seguí la [guía de Bridge Projects](PROJECTS.md) para conectar el asistente. Si ya lo conectaste, instalá la ventana en el mismo equipo y abrí **Pendientes** en tu proyecto.
+
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+
+Iniciá sesión en GitHub para descargar el ZIP de prueba. Extraelo y abrí el `.exe` en Windows o el `.dmg` en Mac. Los instaladores incluyen Python y todavía carecen de firma digital. Si caduca la descarga, consultá [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+
+La ventana trabaja con Bridge Projects. El ejemplo de inglés de abajo usa otra base local.
 
 ## Español
 
@@ -31,6 +39,16 @@ Las dos instalaciones locales usan la misma carpeta predeterminada de Bridge Loc
 La extensión ofrece la guía como prompt MCP si el cliente lo admite. La instalación de una Skill independiente es opcional. Ningún paquete inicia túneles ni pide claves. Para un Dot o un Artifact alojado hace falta conectar y autorizar cada servicio por separado. [Cómo funcionó el piloto](PUBLICATION-PILOT.md).
 
 ## English
+
+### Your own project
+
+Start with [Bridge Projects](PROJECTS.md). If it is already connected, install the review app on the same computer and select your project. The English demo below uses a separate database.
+
+**Revisar propuestas 0.1.0** · [Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17185721697) · [macOS · Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50203044070/artifacts/17184337651)
+
+Sign in to GitHub, unzip the test download and open the Windows `.exe` or Mac `.dmg`. Both installers include Python and are unsigned. If the download expires, check [Releases](https://github.com/cesarriat/dot-artifact-bridge/releases).
+
+### English demo
 
 - **Claude Desktop** · [Download the experimental extension](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/dot-artifact-bridge.mcpb). Keep it intact. Open Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension. Select the file and review permissions. Requires MCPB 0.4 with uv support. The host may fetch Python and dependencies. Ask “Show my approved local English exercises without submitting anything.”
 - **Claude Code or Codex** · [Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip) registers the plugin, Skill and server together. [Installation details](INSTALL.md).
