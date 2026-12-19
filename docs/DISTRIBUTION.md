@@ -1,5 +1,7 @@
 # Distribution roadmap / Roadmap de distribución
 
+[Estado actual y siguiente tarea](../STATUS.md) · Este documento detalla el plan técnico y los antecedentes.
+
 ## Ruta vigente · 18 de diciembre de 2026
 
 El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con su aplicación, describe lo que quiere intercambiar y conserva el control sobre cada publicación.
