@@ -32,6 +32,32 @@ El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con s
 
 **Decisiones de compatibilidad.** [MCP local](https://developers.openai.com/codex/mcp), [acceso del Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [distribución de escritorio](https://developers.openai.com/plugins/deploy/desktop-only), [MCP Events](https://developers.openai.com/plugins/build/mcp-events) y [conectores de Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them). Un proceso local por STDIO no proporciona por sí solo una suscripción HTTP ni vincula dos cuentas.
 
+### Transporte para proyectos
+
+Decisión del 19 de diciembre de 2026. Mantener el uso local por defecto. La instalación no abre puertos. Para conectar servicios remotos se requiere consentimiento explícito, la computadora encendida y el proceso del Bridge disponible.
+
+- **Dot.** La [guía del Dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) describe tareas locales delegadas. Los [plugins locales](https://developers.openai.com/plugins/deploy/desktop-only) requieren conversaciones locales. Ninguna de esas capacidades acredita una suscripción directa del Dot al MCP local. Para el modo avanzado se propone reutilizar el túnel privado de OpenAI con permisos mínimos. El recorrido con clave restringida sigue pendiente.
+- **Artifact.** La [guía de Artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) no confirma acceso directo al MCP local del escritorio. Para uso continuado se propone un conector HTTPS autenticado con dirección estable bajo control del operador. Reservar Quick Tunnel para pruebas temporales. No exponer herramientas de revisión.
+- **Usuario final.** Un cliente de escritorio conectado solo acredita esa sesión. Mostrar por separado Dot y Artifact, con estado desconocido hasta observar cada uno. La ruta automática para ambos sigue en desarrollo. El servicio alojado y la miniweb quedan fuera de esta entrega.
+
+### Cola local de Projects
+
+[Implementación](../src/dot_artifact_bridge/project_relay.py) y [pruebas](../tests/test_project_relay.py). Código fuente independiente del instalador publicado. No hay activación automática. El inventario clasifica listas de herramientas proporcionadas por el cliente. No descubre clientes por sí solo ni comprueba permisos efectivos.
+
+Una vinculación local explícita admite una suscripción por proyecto. Al aprobar desde la ventana existente, SQLite registra el evento en la misma transacción. Se omiten registros anteriores, pendientes y rechazados. El evento nuevo `bridge.project.published` cubre cualquier publicación del proyecto vinculado. El evento de feedback del piloto v0.7 conserva su comportamiento.
+
+El cuerpo firmado lleva identificadores, hora y secuencia, sin valores de la propuesta. El adaptador debe comprobar el destino, imponer un tiempo de espera menor a 60 segundos y proporcionar el envío. Hay cinco intentos como máximo, con espera progresiva. Un fallo persistente bloquea la fila y las siguientes hasta intervención. Un 2xx acredita recepción HTTP. Si se pierde la respuesta, el mismo ID puede llegar de nuevo. El receptor debe deduplicar antes de aplicar y guardar su cursor solo tras una aplicación satisfactoria.
+
+Desconectar elimina la vinculación y su cola local, conserva las publicaciones y no cancela envíos ya iniciados. Faltan la baja remota, la renovación, el receptor y la integración con el instalador. No ejecutar esta primera versión sobre proyectos reales.
+
+**Evidencia local.** Python 3.12 en Linux, con datos sintéticos y envío simulado. Pasaron 12 pruebas de Projects, incluidas 8 nuevas, y 12 pruebas de eventos. La comprobación de paquetes existentes pasó. No se ejecutaron clientes remotos ni se cambió el instalador.
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_*project*.py'
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_*event*.py'
+python scripts/package_onboarding.py --check
+```
+
 ## Antecedentes y pilotos · 16 de diciembre de 2026
 
 **Decisión de integración.** El conector privado de datos usará [v0.7 con SQLite](PUBLICATION-PILOT.md) para un único espacio de trabajo y datos sintéticos. El cliente Dot entra por túnel privado. El Artifact usa su conector autenticado en la misma base. El servidor genérico de la demo queda limitado a localhost. [PostgreSQL v0.9](CONNECTED.md) queda para evaluar la edición alojada con identidad real y HTTPS estable.
