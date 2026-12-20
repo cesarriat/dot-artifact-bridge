@@ -52,10 +52,10 @@ class CenterWindow:
         height = min(int(820 * self.scale), max(root.winfo_screenheight() - 100, 520))
         self.root.geometry(f"{width}x{height}")
         self.root.minsize(min(int(760 * self.scale), width), min(int(520 * self.scale), height))
-        self._build()
-        self.refresh()
         self.waiting = False
         self.away = False
+        self._build()
+        self.refresh()
         if not sync:
             self.root.bind("<FocusOut>", self._focus_out, add="+")
             self.root.bind("<FocusIn>", self._focus_in, add="+")
@@ -234,8 +234,8 @@ class CenterWindow:
         es = self.lang == "es"
         guide = self._card("SEGUÍ EN TU CHAT" if es else "STAY IN YOUR CHAT")
         self._text(guide, style="SurfaceMuted.TLabel").configure(
-            text="Indicá qué ya creaste. Esta ventana no ve tus cuentas ni comprueba el acceso remoto."
-            if es else "Choose what you already created. This window cannot check your accounts or remote access.")
+            text="Dot y Artifact son opcionales. La conexión a Claude Desktop es local."
+            if es else "Dot and Artifact are optional. The Claude Desktop connection is local.")
         self.claude_button = ttk.Button(guide, style="Primary.TButton", command=self._claude_click)
         self.claude_status = self._text(guide, style="SurfaceMuted.TLabel")
         controls = ttk.Frame(guide, style="Surface.TFrame")

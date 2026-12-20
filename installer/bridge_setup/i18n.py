@@ -74,7 +74,7 @@ STRINGS = {
         "conflict_kept": "Ya hay otra conexión llamada «bridge-projects» que no creó este instalador. No la modifico.",
         "config_unreadable": "No pude leer su archivo de configuración, así que no cambié nada. Archivo: {path}",
         "close_claude_desktop": "Claude Desktop está abierto. Cerralo por completo (también desde el ícono junto "
-                                "al reloj) y volvé a tocar el botón.",
+                                "al reloj). Si activaste la espera, dejá Bridge abierto.",
         "cli_failed": "La app respondió con un error y no se cambió nada. {detail}",
         "restart": "Listo. Cerrá y volvé a abrir {app} para que tome el cambio.",
         "done_disconnect": "Se quitó la conexión de {app}. Tus proyectos siguen guardados.",
@@ -169,7 +169,7 @@ STRINGS = {
                          "It is left unchanged.",
         "config_unreadable": "Its settings file could not be read, so nothing was changed. File: {path}",
         "close_claude_desktop": "Claude Desktop is open. Quit it completely (also from the icon next to the clock) "
-                                "and select the button again.",
+                                "and leave Bridge open if waiting.",
         "cli_failed": "The app answered with an error and nothing was changed. {detail}",
         "restart": "Done. Quit and reopen {app} so it picks up the change.",
         "done_disconnect": "The {app} connection was removed. Your projects are still saved.",
