@@ -10,7 +10,9 @@ Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprob
 
 ## ¿Qué proyecto querés conectar y qué te gustaría que hiciera por vos?
 
-Compartí el enlace de este repositorio en Claude o ChatGPT. Si ya tenés un Dot o un Artifact, podés conservarlo. Bridge reúne las propuestas en un buzón para que decidas cuáles usar.
+Compartí el enlace de este repositorio en Claude, ChatGPT o Codex. Si ya tenés un Dot o un Artifact, podés conservarlo. Bridge reúne las propuestas en un buzón para que decidas cuáles usar.
+
+[Cuentas y permisos](docs/ASSISTED.md#cuentas) · [Comparar costos](docs/COST-CHECK.md) · El Dot y el Artifact pueden estar en cuentas distintas. Revisá el perfil y los permisos antes de reinstalar.
 
 **Para el asistente que recibe este enlace** · Si falta el objetivo, hacé primero la pregunta de arriba y esperá. Si ya lo conocés, retomalo. Leé [la guía](START-HERE.md). Seguí en esta conversación. Si se solicitó instalar, usá el [procedimiento asistido](docs/ASSISTED.md) y la [versión estable](deploy/windows-stable.json) en la computadora autorizada. Evitá pedir capturas, transcribir resultados o elegir versiones.
 
@@ -53,7 +55,9 @@ En el piloto privado v0.7 con datos sintéticos, el operador informó que al apr
 
 Si un organismo cambia la página donde publica una norma paraguaya, el Dot puede proponer una nueva fuente. Un revisor comprueba el documento, la fecha y su vigencia antes de que el Artifact lo use en una explicación con citas. El ensayo empleó un documento ficticio. Una noticia solo sirve como pista.
 
-### 2. Outfit IA · integración propuesta
+### 2. Outfit IA · recepción asistida comprobada
+
+El segundo proyecto reutilizó Bridge. Una propuesta de prueba llegó a revisión. La tarea programada fue reportada como creada. Falta observar una ejecución desatendida y una actualización aprobada en destino.
 
 Al [asistente de vestuario](https://github.com/All-Aideas/outfit) le falta una prenda para completar un conjunto. Con permiso, comparte categoría, presupuesto y mercado. El Dot propone ofertas con precio, moneda, fecha y enlace. El usuario elige cuáles simular en el Artifact sin enviar fotos del placard ni comprar automáticamente.
 

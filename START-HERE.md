@@ -4,7 +4,9 @@
 
 Si compartiste solo el enlace, esta es la primera pregunta. Podés responder con tus palabras. Por ejemplo, «Tengo una aplicación de presupuestos y quiero comparar ofertas». Si ya contaste tu objetivo, el asistente debe retomarlo.
 
-**Para Claude y ChatGPT.** Seguí en el chat actual. Un Dot prepara información, Bridge guarda las propuestas en un buzón, la persona decide y el consumidor usa lo aprobado. Consultá lo disponible con permiso de lectura. Resumí en lenguaje común qué está listo y qué falta para Bridge, buzón, Dot, entrada de avisos y Artifact. Hacé una sola pregunta si falta información. El buzón no es una carpeta ni un Artifact.
+**Podés usar cuentas distintas.** [Cuentas y permisos](docs/ASSISTED.md#cuentas) para Claude, ChatGPT y Codex. El Dot busca, Bridge guarda y vos decidís. El Artifact muestra lo aprobado cuando recibe la actualización. En modo asistido, Claude puede trasladar los datos desde el navegador a pedido o mediante una tarea autorizada.
+
+**Para Claude, ChatGPT y Codex.** Seguí en el chat actual. Un Dot prepara información, Bridge guarda las propuestas en un buzón, la persona decide y el consumidor usa lo aprobado. Consultá lo disponible con permiso de lectura. Resumí en lenguaje común qué está listo y qué falta para Bridge, buzón, Dot, entrada de avisos y Artifact. Hacé una sola pregunta si falta información. El buzón no es una carpeta ni un Artifact.
 
 Si hace falta instalar y el usuario ya lo pidió, ejecutá la [instalación asistida](docs/ASSISTED.md) en su Windows autorizado. Elegí la [versión estable](deploy/windows-stable.json) sin preguntarle por versiones. Comprobá primero el estado de seguridad. Nunca sugieras desactivar protecciones, bajar una versión anterior ni enviar capturas. Si el chat no dispone de ejecución local, explicá qué permiso falta. No derives al usuario a otra IA.
 

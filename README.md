@@ -10,7 +10,9 @@ One AI proposes a change, you review it, and another application can use what yo
 
 ## What project do you want to connect, and what should it do for you?
 
-Share this repository link with Claude or ChatGPT. Keep your existing Dot or Artifact. Bridge collects proposals in an inbox for your review. [Español](README.es.md).
+Share this repository link with Claude, ChatGPT or Codex. Keep your existing Dot or Artifact. Bridge collects proposals in an inbox for your review. [Español](README.es.md).
+
+[Accounts and permissions](docs/ASSISTED.md#cuentas) · [Cost comparison](docs/COST-CHECK.md) · The Dot and Artifact can belong to different accounts. Check the authorized browser profile and permissions before reinstalling.
 
 **For assistants receiving this URL** · Ask the question above in the user's language first, unless the goal is known. Follow [START-HERE](START-HERE.md) in the same chat. When asked to install, handle [setup](docs/ASSISTED.md) on the authorized PC using the [stable release](deploy/windows-stable.json). Never ask for screenshots, pasted logs or version choices. Respect Windows security blocks.
 
@@ -53,7 +55,9 @@ In the private v0.7 pilot with synthetic data, the operator reported that approv
 
 When a Paraguayan agency moves a legal document, the Dot can propose a new source. A reviewer checks the document, date and legal status before the Artifact uses it in a cited explanation. The pilot used a fictional document. A news story is only a lead.
 
-### 2. Outfit IA · proposed integration
+### 2. Outfit IA · assisted delivery observed
+
+A second project reused Bridge. A test proposal reached human review. Scheduling was reported. Unattended delivery and an approved update at the destination remain to be observed.
 
 The [wardrobe assistant](https://github.com/All-Aideas/outfit) identifies a missing garment. With permission it shares the category, budget and market. The Dot proposes offers with price, currency, timestamp and link. The user chooses which options to preview in the Artifact without uploading wardrobe photos or buying anything automatically.
 

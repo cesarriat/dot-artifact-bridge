@@ -4,9 +4,19 @@
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
+## Segundo proyecto · 20 de diciembre de 2026
+
+- [x] Según el operador, se reconocieron la instalación y el Artifact existente. Se agregó un segundo buzón sin reinstalar. Una propuesta sintética llegó a la confirmación de revisión local. La captura muestra una decisión pendiente.
+- [x] El operador informó la creación de una tarea de traslado por navegador para el segundo proyecto. El primer proyecto continúa en modo asistido según el último informe.
+- [ ] En la siguiente ejecución ordinaria, consultar el historial antes de pedir otra prueba. Distinguir entrada por horario, decisión humana y lectura efectiva del cambio en destino. No aprobar datos sintéticos para demostrar el flujo.
+- [x] [Cuentas y permisos](docs/ASSISTED.md#cuentas) compartidos por los tres asistentes. [Comparación económica](docs/COST-CHECK.md). La guía no modifica el instalador ni otorga permisos.
+- [ ] Firma pendiente de decisión del titular. [Referencia visual de Windows](docs/ASSISTED.md#firma-de-windows-pendiente-de-autorización-del-titular). No desactivar protecciones.
+
+El [fallo de comparación del paquete](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50680940046) se corrigió normalizando los finales de línea al comparar texto en Windows. [Ejecución posterior exitosa](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50681067314).
+
 ## Resultado de uso asistido · 20 de diciembre de 2026
 
-Historial aportado por el operador. Actualización 0.1.0 → 0.1.5 en Windows con datos conservados. Smart App Control bloqueó el instalador sin firma. El usuario desactivó esa protección en su equipo. **No reproducir esa acción**. La configuración del cliente no bastó. Un complemento local permitió consultar Bridge en Claude. Buzón de ocho campos, una publicación real aprobada y cero pendientes al cierre. Claude leyó el aviso del Dot desde el navegador y lo propuso. El Artifact no se modificó. Quedan pendientes la tarea de traslado programada y la conexión directa entre ambos servicios.
+Historial aportado por el operador. Actualización 0.1.0 → 0.1.5 en Windows con datos conservados. Smart App Control bloqueó el instalador sin firma. El usuario desactivó esa protección en su equipo. **No reproducir esa acción**. La configuración del cliente no bastó. Un complemento local permitió consultar Bridge en Claude. Buzón de ocho campos, una publicación real aprobada y cero pendientes al cierre. Claude leyó el aviso del Dot desde el navegador y lo propuso. El Artifact no se modificó. Para este primer buzón quedan pendientes la tarea de traslado programada y la conexión directa entre ambos servicios.
 
 **Reanudar sin reinstalar.** [Instalación asistida](docs/ASSISTED.md), [plantilla](templates/arandu-vigia.json) y complemento reconstruido según el historial. La [prueba en Windows Server](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50681067314) instaló la 0.1.5 pública, verificó reutilización y comprobó el ejecutable del complemento y sus seis herramientas. Probó decisiones simuladas ante protección activa o desconocida. Falta la firma digital, Windows 11 con protección activa y la importación del paquete reconstruido en una sesión de Claude. El ejecutable publicado no cambió. El asistente usa la versión fijada en el manifiesto estable, que se debe actualizar con cada release.
 
