@@ -1,6 +1,6 @@
 """Bridge Projects para Windows: instalación local, estado y conexiones con las apps de IA."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 APP_NAME = "Bridge Projects"
 APP_ID = "CesarRiat.DotArtifactBridge.BridgeProjects"
 SERVER_NAME = "bridge-projects"  # nombre de la conexión MCP en cada app

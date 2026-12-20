@@ -15,6 +15,13 @@ Cambiá el ejemplo por tu objetivo. Si tu chat no abre enlaces, adjuntá esta gu
 3. Pegá el mensaje de Claude. Por ejemplo, «Para mi Artifact de eventos, prepará un ejemplo ficticio con nombre, fecha y fuente. Identificá qué acceso tenés al proyecto. No guardes ni apruebes datos».
 4. Volvé a Claude con los campos y el estado del acceso. El siguiente paso es comparar el ejemplo con una copia del Artifact. El intercambio manual de un ejemplo todavía no activa una sincronización.
 
+### Cómo saber si ya funciona con tu Artifact
+
+- **Configurado.** El cliente aparece en Bridge Projects. Esto solo indica que existe la configuración local.
+- **Acceso comprobado.** El Dot identifica el proyecto real y puede proponer registros. La copia del Artifact, desde su propia interfaz, puede consultar las publicaciones de ese mismo proyecto. Un chat de Claude o una sesión de Codex por separado no acreditan esos permisos.
+- **Intercambio real.** El Dot deja pendiente un elemento que te sirva. Revisalo y aprobalo si corresponde. La copia del Artifact debe mostrarlo una sola vez con el mismo ID y secuencia. Si ya existe ese registro, reutilizalo.
+- **Si falta acceso**, conservá el borrador y anotá qué lado no ve el proyecto. No instales de nuevo ni uses el conector sintético. El instalador local por sí solo no agrega un conector remoto.
+
 ## ¿Qué tenés hoy?
 
 El proyecto de Bridge define qué información querés compartir. Un proyecto vacío en esta computadora no dice nada sobre tus cuentas. Para trabajar solo en local podés empezar sin Dot ni Artifact.

@@ -1,4 +1,4 @@
-# Dot Artifact Bridge
+# <img src="review-ui/assets/icon.png" width="48" height="48" alt=""> Dot Artifact Bridge
 
 [![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-blue)](README.es.md)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
