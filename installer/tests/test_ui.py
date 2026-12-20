@@ -46,6 +46,8 @@ class Window(unittest.TestCase):
         self.assertEqual([self.chip(k) for k in ("claude_desktop", "codex", "chatgpt")], ["Conectada"] * 3)
         self.assertIn("Cerrá y volvé a abrir Claude Desktop", self.window.notes["claude_desktop"])
         self.assertFalse(self.window.connect_all.winfo_manager())
+        self.assertIn("Codex → Esta computadora", self.window.prompt)
+        self.assertIn("Claude Desktop", self.window.local_hint.cget("text"))
         self.window.act("claude_desktop", "disconnect")
         self.assertEqual(self.chip("claude_desktop"), "Lista para conectar")
         self.assertNotIn(SERVER_NAME, json.loads(self.desktop.read_text())["mcpServers"])

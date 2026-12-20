@@ -18,7 +18,7 @@ from . import __version__, i18n
 from .center import ORDER
 from .env import REPO
 from revisar_propuestas.app import ASSETS
-from .guide import OPTIONS, route
+from .guide import OPTIONS, local_hint, route
 from .inventory import server_health
 
 CHIPS = {
@@ -183,7 +183,10 @@ class CenterWindow:
     def _guide(self, event=None):
         self.choices = [combo.current() for combo in self.inputs]
         count = self.snapshot["projects"]["projects"] if self.snapshot else None
-        title, step, self.prompt = route(count, *self.choices, self.lang)
+        states = ({k: v.state for k, v in self.snapshot["clients"].items()}
+                  if self.snapshot else None)
+        title, step, self.prompt = route(count, *self.choices, self.lang, states)
+        self.local_hint.configure(text=local_hint(states, self.lang))
         self.hint.configure(text=f"{title} · {step}")
         self.copy_button.configure(text="Copiar para ChatGPT, Dot o Claude" if self.lang == "es"
                                    else "Copy for ChatGPT, Dot or Claude")
@@ -219,9 +222,7 @@ class CenterWindow:
         self.hint = self._text(guide)
         self.copy_button = ttk.Button(guide, style="Primary.TButton", command=self._copy_guide)
         self.copy_button.pack(anchor="w", pady=(self.px(6), 0))
-        self._text(guide, style="SurfaceMuted.TLabel", pady=(self.px(5), 0)).configure(
-            text="Para instalar con ayuda, te sugerimos Claude Desktop. También podés seguir en tu chat actual."
-            if es else "For setup help, we suggest Claude Desktop. You can also stay in your current chat.")
+        self.local_hint = self._text(guide, style="SurfaceMuted.TLabel", pady=(self.px(5), 0))
         self._guide()
         pc = self._card(self.t("section_pc"))
         self.rows = {}
@@ -287,6 +288,8 @@ class CenterWindow:
     def _show_snapshot(self, snapshot):
         self.busy = False
         if isinstance(snapshot, Exception):
+            self.snapshot = None
+            self._guide()
             self.status.configure(text=safe_text(f"{type(snapshot).__name__}: {snapshot}", 200),
                                   style="StatusError.TLabel")
             return

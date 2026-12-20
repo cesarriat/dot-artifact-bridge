@@ -27,3 +27,23 @@ class GuideTest(unittest.TestCase):
         self.assertIn("Empezá por", route(0, 2, 2, "es")[1])
         self.assertIn("sin verificar", route(None, 0, 0, "es")[0])
         self.assertNotEqual(route(None, 0, 0, "es"), route(0, 0, 0, "es"))
+
+    def test_configured_clients_are_hints_only(self):
+        for lang in OPTIONS:
+            for dot, art in itertools.product(range(3), repeat=2):
+                prompt = route(0, dot, art, lang, {"codex":"connected", "claude_desktop":"ready",
+                                                 "secret": "connected"})[2]
+                self.assertIn("Codex →", prompt)
+                self.assertIn("list_projects", prompt)
+                self.assertNotIn("Claude Desktop", prompt)
+                self.assertNotIn("secret", prompt)
+                self.assertNotIn("Codex →", route(0, dot, art, lang, {"codex":"ready"})[2])
+
+    def test_no_blind_handoff(self):
+        for state in ["conflict", "error", "blocked", "previous", "update"]:
+            prompt = route(None, 1, 1, "es", {"codex":state})[2]
+            self.assertIn("No reinstales", prompt)
+            self.assertNotIn("Codex →", prompt)
+        prompt = route(None, 1, 1, "es", {"claude_desktop":"connected"})[2]
+        self.assertIn("Claude Desktop", prompt)
+        self.assertNotIn("Codex →", prompt)
