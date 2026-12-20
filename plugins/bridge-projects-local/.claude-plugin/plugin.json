@@ -1,0 +1,8 @@
+{
+  "name": "bridge-projects-local",
+  "version": "0.1.1",
+  "description": "Connect Claude to the installed Windows Bridge Projects server. Local access only.",
+  "author": {
+    "name": "César Riat"
+  }
+}

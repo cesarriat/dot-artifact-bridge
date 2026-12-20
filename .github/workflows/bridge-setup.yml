@@ -1,0 +1,40 @@
+name: Verify assisted Windows setup
+on:
+  push:
+    paths: ['scripts/Install-Bridge.ps1', 'deploy/windows-stable.json', 'downloads/bridge-projects-local.plugin', 'plugins/bridge-projects-local/**', '.github/workflows/bridge-setup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package and check upgrade, refusal and reuse
+        shell: pwsh
+        run: |
+          . ./scripts/Install-Bridge.ps1
+          if ((Get-BridgePlan '0.1.0' '0.1.5' On $false) -ne 'blocked_unsigned') { throw 'SAC' }
+          if ((Get-BridgePlan $null '0.1.5' Unknown $false) -ne 'security_unknown') { throw 'Unknown' }
+          if ((Get-BridgePlan '0.1.10' '0.1.5' On $false) -ne 'reuse') { throw 'Downgrade' }
+          if ((Get-BridgePlan '0.1.0' '0.1.5' Off $false) -ne 'install') { throw 'Upgrade' }
+          $dir = Join-Path $env:RUNNER_TEMP 'bridge-plugin'
+          [IO.Compression.ZipFile]::ExtractToDirectory("$pwd/downloads/bridge-projects-local.plugin",$dir)
+          foreach ($file in '.claude-plugin/plugin.json','.mcp.json') {
+            if ((Get-FileHash "$dir/$file").Hash -ne (Get-FileHash "plugins/bridge-projects-local/$file").Hash) { throw 'Plugin drift' }
+          }
+          $plan = ./scripts/Install-Bridge.ps1 | ConvertFrom-Json
+          $plan
+          if ($plan.action -ne 'install') { throw 'Runner unavailable for clean install' }
+          $result = ./scripts/Install-Bridge.ps1 -Apply | ConvertFrom-Json
+          $result
+          if ($result.action -ne 'installed') { throw 'Install failed' }
+          if ((./scripts/Install-Bridge.ps1 -Apply | ConvertFrom-Json).action -ne 'reuse') { throw 'Reinstall' }
+          $spec = (Get-Content "$dir/.mcp.json" -Raw | ConvertFrom-Json).'bridge-projects-local'
+          $exe = $spec.command.Replace('${LOCALAPPDATA}', $env:LOCALAPPDATA)
+          $status = & $exe --status | ConvertFrom-Json
+          $status
+          if ($status.version -ne $result.target) { throw 'Runtime mismatch' }
+          $check = & $exe --check | ConvertFrom-Json
+          if ($check.tools -notcontains 'bridge_status' -or $check.tools.Count -ne 6) { throw 'Tool mismatch' }

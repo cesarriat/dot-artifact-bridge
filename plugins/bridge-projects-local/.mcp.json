@@ -1,0 +1,7 @@
+{
+  "bridge-projects-local": {
+    "type": "stdio",
+    "command": "${LOCALAPPDATA}\\Programs\\Bridge Projects\\bridge-projects-mcp.exe",
+    "args": []
+  }
+}
