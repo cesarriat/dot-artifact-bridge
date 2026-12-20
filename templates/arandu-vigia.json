@@ -1,0 +1,16 @@
+{
+  "name": "Arandu Legal",
+  "goal": "Revisar novedades normativas y cambios de acceso a fuentes oficiales de Paraguay.",
+  "fields": {
+    "tipo_aviso": "text",
+    "fuente": "text",
+    "titulo": "text",
+    "fecha": "date",
+    "enlace": "text",
+    "detalle": "text",
+    "impacto": "text",
+    "confirmado": "boolean"
+  },
+  "destination": "Arandu Legal",
+  "cadence": "daily"
+}

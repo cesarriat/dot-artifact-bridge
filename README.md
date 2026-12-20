@@ -8,19 +8,17 @@
 
 One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
-## Start in Claude Desktop
+## What project do you want to connect, and what should it do for you?
 
-Already connected? Ask **“How is Bridge?”** The Windows app includes a read-only status tool. Stay in this chat. If you need help getting started, share the [guide](START-HERE.md) once.
+Share this repository link with Claude or ChatGPT. Keep your existing Dot or Artifact. Bridge collects proposals in an inbox for your review. [Español](README.es.md).
 
-```text
-Help me connect a Dot to an Artifact in this chat.
-Read https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
-Use bridge_status if available. Reuse my project and ask only for missing information.
-Complete authorized steps and check results directly. Do not request screenshots, keys or copied output.
-Explain missing access. Keep me in this client and skip past pilots.
-```
+**For assistants receiving this URL** · Ask the question above in the user's language first, unless the goal is known. Follow [START-HERE](START-HERE.md) in the same chat. When asked to install, handle [setup](docs/ASSISTED.md) on the authorized PC using the [stable release](deploy/windows-stable.json). Never ask for screenshots, pasted logs or version choices. Respect Windows security blocks.
 
-### Windows 0.1.5 · first install or upgrade
+Claude can access the local inbox. Assisted mode requires authorized access to the Dot's browser tab. Direct Dot and Artifact access for personal projects is still pending.
+
+### Windows · manual fallback
+
+The installer is unsigned. Keep Windows protection enabled if it blocks setup. [Permissions and Claude plugin](docs/ASSISTED.md).
 
 **[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
 

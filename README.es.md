@@ -8,19 +8,17 @@
 
 Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprobado. En English Journey, un Dot preparó ejercicios y un Artifact de Claude devolvió los errores del alumno para adaptar la siguiente práctica.
 
-## Empezá en Claude Desktop
+## ¿Qué proyecto querés conectar y qué te gustaría que hiciera por vos?
 
-Si ya lo conectaste, preguntá **«¿Cómo está Bridge?»**. Claude puede consultar el estado local directamente. Podés seguir en esa conversación. Para empezar de cero, compartí la [guía](START-HERE.md) una sola vez.
+Compartí el enlace de este repositorio en Claude o ChatGPT. Si ya tenés un Dot o un Artifact, podés conservarlo. Bridge reúne las propuestas en un buzón para que decidas cuáles usar.
 
-```text
-Quiero conectar un Dot con un Artifact. Seguí conmigo en este chat.
-Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
-Consultá bridge_status si está disponible. Reutilizá mi proyecto y preguntame solo lo que falte.
-Resolvé los pasos autorizados y comprobá el resultado sin pedirme capturas, claves ni copiar respuestas.
-Si falta acceso, explicame cuál. No cambies de asistente ni repitas los pilotos.
-```
+**Para el asistente que recibe este enlace** · Si falta el objetivo, hacé primero la pregunta de arriba y esperá. Si ya lo conocés, retomalo. Leé [la guía](START-HERE.md). Seguí en esta conversación. Si se solicitó instalar, usá el [procedimiento asistido](docs/ASSISTED.md) y la [versión estable](deploy/windows-stable.json) en la computadora autorizada. Evitá pedir capturas, transcribir resultados o elegir versiones.
 
-### Windows 0.1.5 · primera instalación o actualización
+**Alcance actual** · Claude puede trabajar con el buzón local. En modo asistido necesita acceso autorizado a la pestaña del Dot. La conexión directa Dot ↔ Artifact para proyectos propios sigue pendiente.
+
+### Windows · descarga manual alternativa
+
+El instalador está sin firmar. Si Windows lo bloquea, mantené la protección activa. [Permisos y complemento de Claude](docs/ASSISTED.md).
 
 **[Descargar Bridge Projects para Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt) · [Guía para tu proyecto](START-HERE.md) · [Estado](STATUS.md)
 

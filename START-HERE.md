@@ -1,22 +1,20 @@
 # Bridge Projects · Empezá con tu proyecto
 
-## Primero, seguí en el chat actual
+## ¿Qué proyecto querés conectar y qué te gustaría que hiciera por vos?
 
-Si Claude Desktop ya tiene Bridge, preguntá **«¿Cómo está Bridge?»**. Para una sesión nueva podés compartir esta guía.
+Si compartiste solo el enlace, esta es la primera pregunta. Podés responder con tus palabras. Por ejemplo, «Tengo una aplicación de presupuestos y quiero comparar ofertas». Si ya contaste tu objetivo, el asistente debe retomarlo.
 
-```text
-Quiero conectar un Dot con un Artifact. Seguí conmigo en este chat.
-Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
-Consultá bridge_status si está disponible. Reutilizá mi proyecto y preguntame solo lo que falte.
-Resolvé los pasos autorizados y comprobá el resultado sin pedirme capturas, claves ni copiar respuestas.
-Si falta acceso, explicame cuál. No cambies de asistente ni repitas los pilotos.
-```
+**Para Claude y ChatGPT.** Seguí en el chat actual. Un Dot prepara información, Bridge guarda las propuestas en un buzón, la persona decide y el consumidor usa lo aprobado. Consultá lo disponible con permiso de lectura. Resumí en lenguaje común qué está listo y qué falta para Bridge, buzón, Dot, entrada de avisos y Artifact. Hacé una sola pregunta si falta información. El buzón no es una carpeta ni un Artifact.
+
+Si hace falta instalar y el usuario ya lo pidió, ejecutá la [instalación asistida](docs/ASSISTED.md) en su Windows autorizado. Elegí la [versión estable](deploy/windows-stable.json) sin preguntarle por versiones. Comprobá primero el estado de seguridad. Nunca sugieras desactivar protecciones, bajar una versión anterior ni enviar capturas. Si el chat no dispone de ejecución local, explicá qué permiso falta. No derives al usuario a otra IA.
+
+**Si Bridge ya está instalado y el chat no lo ve**, revisá el [complemento local para Claude](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects-local.plugin). Usalo solo si falta y el cliente admite plugins locales en Windows. Inicia el servidor instalado en la ubicación estándar. La conexión se confirma cuando el chat recibe respuesta de `bridge_status`.
 
 ### Diagnóstico del asistente · Windows 0.1.5
 
 1. Si existe `bridge_status`, llamala. Informá la versión del proceso, el estado de configuración local y los contadores. Un contador desconocido no equivale a cero. No pidas capturas, registros, claves ni transcribir respuestas.
 2. Si falta esa herramienta, usá `list_projects` cuando esté disponible. Si tenés acceso autorizado a la máquina Windows, consultá la versión del ejecutable de Bridge Projects instalado por ese usuario. Desde la versión 0.1.5, `bridge-projects-mcp.exe --status` devuelve el diagnóstico en JSON. No ejecutes binarios de rutas desconocidas. No confundas una terminal remota con la computadora del usuario.
-3. Compará versiones numéricamente. Si ya tiene 0.1.5 o una posterior, conservá la instalación. Si es anterior, usá el instalador público enlazado abajo, verificá SHA-256 y actualizá en la misma cuenta con autorización. Si no podés identificar la versión, informá ese límite. No instales por deducción ni uses descargas antiguas.
+3. Ejecutá el procedimiento de [instalación asistida](docs/ASSISTED.md) únicamente si corresponde. Respetá el bloqueo de Windows y conservá los datos.
 4. Si Claude Desktop no está configurado, usá **Conectar Claude Desktop**. El programa espera el cierre de Claude mientras la ventana de Bridge siga abierta. Solo el usuario sale de Claude y lo vuelve a abrir. En la sesión reabierta, consultá el estado directamente. Una ventana web sin conexión a la computadora no puede hacer esta consulta.
 5. Si el objetivo requiere un Dot y un Artifact conectados al mismo proyecto en la nube, explicá desde el inicio que el instalador resuelve solo la parte local. Si el acceso remoto falta, evitá instalaciones innecesarias. Conservá el trabajo y detallá qué permiso o conector falta.
 
@@ -88,7 +86,7 @@ El proyecto de Bridge define qué información querés compartir. Un proyecto va
 
 [Descargar Bridge Projects 0.1.5 para Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe) · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt)
 
-1. Abrí el instalador. Incluye el servidor MCP, la Skill, Python y **Revisar propuestas**. La descarga es pública. Windows puede mostrar una advertencia porque el archivo carece de firma digital.
+1. La descarga manual queda como alternativa cuando no hay un asistente con permisos de ejecución. El instalador carece de firma digital. Si Windows bloquea el archivo, conservá la protección y detené la instalación.
 2. Si usás Claude Desktop, tocá **Conectar Claude Desktop** una vez. Si está abierto, salí desde el ícono junto al reloj y dejá Bridge abierto. Cuando indique que está configurado, reabrí Claude y preguntá «¿Cómo está Bridge?».
 3. Describí el proyecto en tu asistente local. Para aprobar o rechazar, abrí **Revisar propuestas** desde el escritorio.
 
@@ -97,7 +95,7 @@ Si ya tenés el proyecto, pedí que lo busque. Una conexión local no habilita a
 ### Si ya tenés Bridge Projects o elegís otra instalación
 
 - **Ya usás Bridge Projects.** Pedile al asistente que busque tu proyecto por nombre. Si lo encuentra, seguí con ese proyecto.
-- **Usás Claude Desktop.** [Descargá la extensión experimental](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects.mcpb). Conservá el archivo entero. En Configuración → Extensiones → Configuración avanzada → Instalar extensión, elegí el archivo. Requiere compatibilidad con MCPB 0.4 y uv. Incluye las instrucciones y el servidor local.
+- **Alternativa para otro entorno, solo si no usás el instalador de Windows.** [Extensión experimental](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects.mcpb). Conservá el archivo entero. En Configuración → Extensiones → Configuración avanzada → Instalar extensión, elegí el archivo. Requiere compatibilidad con MCPB 0.4 y uv. Incluye las instrucciones y el servidor local.
 - **Usás Claude Code o Codex CLI.** [Descargá el plugin](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects.zip). Requiere Python 3.12 o superior. Extraé la carpeta y en Windows abrí `setup-windows.cmd`. En otros sistemas seguí la [guía de instalación](https://github.com/cesarriat/dot-artifact-bridge/blob/main/docs/PROJECTS.md).
 - **Solo necesitás las instrucciones.** [Descargá la Skill](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects-skill.zip) si tu cliente permite importarla. Por sí sola puede guiarte. Para guardar propuestas necesitás el servidor.
 - **Estás en otro chat, un Dot o un Artifact.** Podés diseñar el proyecto acá. Para guardar datos, el asistente debe tener acceso a Bridge Projects en esa sesión. Instalar la extensión en otra aplicación no le da acceso a este chat.

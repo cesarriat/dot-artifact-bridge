@@ -4,11 +4,17 @@
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
-## Windows 0.1.5 · retomar en Claude
+## Resultado de uso asistido · 20 de diciembre de 2026
+
+Historial aportado por el operador. Actualización 0.1.0 → 0.1.5 en Windows con datos conservados. Smart App Control bloqueó el instalador sin firma. El usuario desactivó esa protección en su equipo. **No reproducir esa acción**. La configuración del cliente no bastó. Un complemento local permitió consultar Bridge en Claude. Buzón de ocho campos, una publicación real aprobada y cero pendientes al cierre. Claude leyó el aviso del Dot desde el navegador y lo propuso. El Artifact no se modificó. Quedan pendientes la tarea de traslado programada y la conexión directa entre ambos servicios.
+
+**Reanudar sin reinstalar.** [Instalación asistida](docs/ASSISTED.md), [plantilla](templates/arandu-vigia.json) y complemento reconstruido según el historial. La [prueba en Windows Server](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50681067314) instaló la 0.1.5 pública, verificó reutilización y comprobó el ejecutable del complemento y sus seis herramientas. Probó decisiones simuladas ante protección activa o desconocida. Falta la firma digital, Windows 11 con protección activa y la importación del paquete reconstruido en una sesión de Claude. El ejecutable publicado no cambió. El asistente usa la versión fijada en el manifiesto estable, que se debe actualizar con cada release.
+
+## Antecedente · Windows 0.1.5
 
 El usuario informó que desde una conversación nueva se le ofreció 0.1.0, lo derivaron a Codex y no logró conectar su proyecto. [Guía vigente](START-HERE.md). Seguir en Claude y consultar `bridge_status` para conocer versión, configuración local y contadores. La conexión elegida espera la salida de Claude Desktop mientras Bridge siga abierto. No volver a solicitar capturas ni repetir los pilotos.
 
-[Instalador y pruebas](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50660042348) en entornos de GitHub. Pasaron 42 pruebas y 54 subpruebas por sistema. La descarga pública sin sesión coincidió byte por byte con el ejecutable probado. Instalación y desinstalación de Windows, cliente MCP de prueba y configuración simulada. Pendientes el uso en la sesión real de Claude del usuario y el acceso remoto de Dot y Artifact al mismo proyecto. Evitar presentar la instalación local como solución a ese bloqueo.
+[Instalador y pruebas](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50660042348) en entornos de GitHub. Pasaron 42 pruebas y 54 subpruebas por sistema. La descarga pública sin sesión coincidió byte por byte con el ejecutable probado. Instalación y desinstalación de Windows, cliente MCP de prueba y configuración simulada. El uso asistido posterior se detalla arriba. Sigue pendiente el acceso remoto directo de ambos al mismo proyecto. Evitar presentar la instalación local como solución a ese bloqueo.
 
 ## Qué está hecho y qué demuestra
 
@@ -40,7 +46,7 @@ Al volver a la ventana de Bridge Projects se releen las conexiones y los proyect
 
 ## Próxima sesión
 
-- [ ] **Primera experiencia local, en curso.** La captura de 0.1.0 muestra cinco herramientas y cero proyectos locales. El operador reportó Codex configurado y Claude Desktop abierto. Usar Claude si ahí se inició el recorrido y actualizar solamente si la versión es anterior. Falta una consulta real del proyecto y una publicación leída desde el otro cliente tras revisión humana.
+- [x] **Primera experiencia asistida reportada.** Reutilizar el buzón existente. La prueba no acredita integración autónoma.
 - [x] **Guía de entrada y marca, en código fuente.** [Inicio](START-HERE.md), ambas Skills y sus paquetes contemplan Dot solo, Artifact solo, ambos, ninguno y datos desconocidos. [Guía de Windows](installer/bridge_setup/guide.py) con selecciones declaradas por el usuario, conteo local y mensaje para copiar. [Pruebas](installer/tests/test_guide.py). La versión 0.1.1 usó un diseño preliminar. [Compilación 0.1.1](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50627645867) aprobada en Linux y Windows. En Windows pasaron 36 pruebas y 54 subcasos. Instalación y desinstalación automáticas correctas. [Paquete temporal de Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50627645867/artifacts/17366603103), pendiente de publicación como Release. La recomendación de cliente de esa versión fue reemplazada en 0.1.3. La 0.1.0 instalada no se actualiza sola.
 - [x] **Punto 5 · base local.** [Decisión de transporte, alcance y pruebas](docs/DISTRIBUTION.md#transporte-para-proyectos). La aprobación y el alta en la cola son atómicas para proyectos vinculados. No se abrió ninguna conexión real.
 - [ ] **Punto 5 · siguiente entrega.** Conectar el inventario a cada cliente real. Vincular una copia del Artifact con un proyecto elegido. Integrar la suscripción autorizada, el envío con destino verificado, la deduplicación al recibir y el recibo de aplicación. Agregar desconexión y renovación al instalador. Mantener la aprobación humana fuera del MCP.
