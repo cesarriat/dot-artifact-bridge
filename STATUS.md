@@ -1,6 +1,6 @@
 # Dot Artifact Bridge · Estado para retomar
 
-**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/ad2c3afcade193ee8eb1c5e3a233555e1c5488d5) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
+**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/a765e7ab02e8f075c622e782d4c129897526997c) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
@@ -16,7 +16,8 @@
 
 ## Próxima sesión
 
-- [ ] **César · primera experiencia local.** Si ya instalaste, retomá desde la primera acción que falte. Abrí Bridge Projects, conectá un cliente disponible y reinicialo. En ese cliente pedí que busque tu proyecto. Si no existe, probá con Radar de eventos de IA. Proponé un dato ficticio, decidí en Revisar propuestas y consultá lo publicado. Anotá cliente, tiempo, pasos y primer bloqueo. Una lectura local solo acredita ese cliente.
+- [ ] **Primera experiencia local, en curso.** La captura de 0.1.0 muestra cinco herramientas y cero proyectos locales. El operador reportó Codex configurado y Claude Desktop abierto. Retomar desde la primera aplicación disponible, sin reinstalar. Falta una consulta real del proyecto y una publicación leída desde el otro cliente tras revisión humana.
+- [x] **Guía de entrada y marca, en código fuente.** [Inicio](START-HERE.md), ambas Skills y sus paquetes contemplan Dot solo, Artifact solo, ambos, ninguno y datos desconocidos. [Guía de Windows](installer/bridge_setup/guide.py) con selecciones declaradas por el usuario, conteo local y mensaje para copiar. [Pruebas](installer/tests/test_guide.py). El diseño lila y crema con cierre se usa en las ventanas y los íconos. La versión 0.1.1 requiere compilación y publicación aparte. La 0.1.0 instalada no se actualiza sola.
 - [x] **Punto 5 · base local.** [Decisión de transporte, alcance y pruebas](docs/DISTRIBUTION.md#transporte-para-proyectos). La aprobación y el alta en la cola son atómicas para proyectos vinculados. No se abrió ninguna conexión real.
 - [ ] **Punto 5 · siguiente entrega.** Conectar el inventario a cada cliente real. Vincular una copia del Artifact con un proyecto elegido. Integrar la suscripción autorizada, el envío con destino verificado, la deduplicación al recibir y el recibo de aplicación. Agregar desconexión y renovación al instalador. Mantener la aprobación humana fuera del MCP.
 - [ ] **Seguridad.** Antes de reconectar, confirmar la revocación de credenciales de administración usadas para pruebas. Usar solo una clave restringida. Si el túnel y el complemento privado de v0.7 no se reutilizan, retirarlos de la cuenta con autorización del titular.

@@ -17,6 +17,8 @@ from revisar_propuestas.formatting import safe_text
 from . import __version__, i18n
 from .center import ORDER
 from .env import REPO
+from revisar_propuestas.app import ASSETS
+from .guide import OPTIONS, route
 from .inventory import server_health
 
 CHIPS = {
@@ -41,6 +43,7 @@ class CenterWindow:
         self.scale = max(1.0, root.winfo_fpixels("1i") / 96.0)
         self.queue = queue.Queue()
         self.snapshot = None
+        self.choices = [0, 0]
         self.health = None
         self.notes = {}  # mensaje puntual por app después de una acción
         self.busy = False
@@ -94,13 +97,9 @@ class CenterWindow:
         self.shell.pack(fill="both", expand=True)
         head = tk.Frame(self.shell, bg=p["header"], padx=self.px(20), pady=self.px(12))
         head.pack(fill="x")
-        logo = tk.Canvas(head, width=self.px(36), height=self.px(36), bg=p["header"], highlightthickness=0)
-        q = self.px
-        logo.create_oval(q(2), q(2), q(34), q(34), fill=p["accent"], outline="")
-        logo.create_line(q(10), q(18), q(16), q(18), q(16), q(12), q(26), q(12), fill="#FFFFFF", width=q(3),
-                         capstyle="round", joinstyle="round")
-        logo.create_line(q(16), q(18), q(16), q(25), q(26), q(25), fill="#FFFFFF", width=q(3), capstyle="round",
-                         joinstyle="round")
+        original = tk.PhotoImage(file=str(ASSETS / "icon.png"))
+        self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
+        logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
         logo.pack(side="left")
         titles = tk.Frame(head, bg=p["header"])
         titles.pack(side="left", padx=(self.px(12), 0))
@@ -181,13 +180,49 @@ class CenterWindow:
         bg, fg = CHIPS.get(state, CHIPS["missing"])
         chip.configure(text=self.t(f"state_{state}"), bg=p[bg], fg=p[fg])
 
+    def _guide(self, event=None):
+        self.choices = [combo.current() for combo in self.inputs]
+        count = self.snapshot["projects"]["projects"] if self.snapshot else None
+        title, step, self.prompt = route(count, *self.choices, self.lang)
+        self.hint.configure(text=f"{title} · {step}")
+        self.copy_button.configure(text="Copiar para ChatGPT, Dot o Claude" if self.lang == "es"
+                                   else "Copy for ChatGPT, Dot or Claude")
+
+    def _copy_guide(self):
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(self.prompt)
+        except tk.TclError:
+            messagebox.showinfo("Bridge Projects", self.prompt, parent=self.root)
+            return
+        self.copy_button.configure(text="Copiado · Pegalo en tu chat" if self.lang == "es"
+                                   else "Copied · Paste in your chat")
+
     def _sections(self):
         p = theme.PALETTE
-        if self.welcome:
-            banner = tk.Frame(self.body, bg=p["accent_soft"], padx=self.px(18), pady=self.px(12))
-            banner.pack(fill="x", pady=(0, self.px(6)))
-            tk.Label(banner, text=self.t("welcome"), bg=p["accent_soft"], fg=p["accent_dark"], font=self.fonts["bold"],
-                     justify="left", anchor="w").pack(side="left")
+        es = self.lang == "es"
+        guide = self._card("EMPEZÁ DESDE CUALQUIER CHAT" if es else "START IN ANY CHAT")
+        self._text(guide, style="SurfaceMuted.TLabel").configure(
+            text="Indicá qué ya creaste. Esta ventana no ve tus cuentas ni comprueba el acceso remoto."
+            if es else "Choose what you already created. This window cannot check your accounts or remote access.")
+        controls = ttk.Frame(guide, style="Surface.TFrame")
+        controls.pack(fill="x", pady=self.px(6))
+        self.inputs = []
+        for index, name in enumerate(("Dot", "Artifact")):
+            ttk.Label(controls, text=name, style="Field.TLabel").grid(row=0, column=index*2, padx=(0, 6))
+            combo = ttk.Combobox(controls, state="readonly", values=OPTIONS[self.lang], width=14)
+            combo.current(self.choices[index])
+            combo.grid(row=0, column=index*2+1, sticky="ew", padx=(0, self.px(14)))
+            controls.columnconfigure(index*2+1, weight=1)
+            combo.bind("<<ComboboxSelected>>", self._guide)
+            self.inputs.append(combo)
+        self.hint = self._text(guide)
+        self.copy_button = ttk.Button(guide, style="Primary.TButton", command=self._copy_guide)
+        self.copy_button.pack(anchor="w", pady=(self.px(6), 0))
+        self._text(guide, style="SurfaceMuted.TLabel", pady=(self.px(5), 0)).configure(
+            text="Para instalar con ayuda, te sugerimos Claude Desktop. También podés seguir en tu chat actual."
+            if es else "For setup help, we suggest Claude Desktop. You can also stay in your current chat.")
+        self._guide()
         pc = self._card(self.t("section_pc"))
         self.rows = {}
         for key, title in (("server", self.t("server")), ("projects", self.t("projects")),
@@ -263,6 +298,7 @@ class CenterWindow:
         snapshot = self.snapshot
         if not snapshot:
             return
+        self._guide()
         self._render_projects(snapshot["projects"])
         self._render_previous(snapshot["previous"])
         ready = False

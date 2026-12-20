@@ -311,10 +311,9 @@ class App:
         head = tk.Frame(self.shell, bg=p["header"], padx=20, pady=12)
         head.pack(fill="x")
         q = self.px
-        logo = tk.Canvas(head, width=q(36), height=q(36), bg=p["header"], highlightthickness=0)
-        logo.create_oval(q(2), q(2), q(34), q(34), fill=p["accent"], outline="")
-        logo.create_line(q(11), q(19), q(16), q(24), q(26), q(12), fill="#FFFFFF", width=q(3), capstyle="round",
-                         joinstyle="round")
+        original = tk.PhotoImage(file=str(ASSETS / "icon.png"))
+        self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
+        logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
         logo.pack(side="left")
         titles = tk.Frame(head, bg=p["header"])
         titles.pack(side="left", padx=(12, 0))

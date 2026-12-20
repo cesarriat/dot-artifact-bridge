@@ -57,6 +57,17 @@ class Window(unittest.TestCase):
         self.assertIn("Claude Desktop está abierto", self.window.status.cget("text"))
         self.assertEqual(json.loads(self.desktop.read_text()), {"mcpServers": {}})
 
+    def test_guide_resumes_in_other_language(self):
+        w = self.window
+        w.inputs[0].current(1)
+        w.inputs[1].current(2)
+        w._guide()
+        self.assertIn("Conservá tu Dot", w.hint.cget("text"))
+        w.set_language("en")
+        self.assertEqual(w.choices, [1, 2])
+        self.assertIn("Artifact: Missing", w.prompt)
+        self.assertNotIn("sqlite", w.prompt)
+
     def test_language_switch(self):
         self.window.set_language("en")
         self.assertEqual(self.chip("codex"), "Ready to connect")
