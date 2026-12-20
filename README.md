@@ -8,6 +8,24 @@
 
 One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
+## Step 1 · Copy this message into a new Claude chat
+
+You can start before installing anything. Copy the entire block into Claude or use it in ChatGPT. [Guía y mensaje en español](README.es.md).
+
+```text
+I want to connect a ChatGPT Dot to a Claude Artifact.
+Project repository: https://github.com/cesarriat/dot-artifact-bridge
+Read https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md and check STATUS.md in the repo. Tell me if you cannot open them.
+
+Explain with one example what they could do together. Ask what I want to achieve and what I already have. Let me answer in my own words, including “nothing yet”. If you can see my Artifacts, help me pick one. Otherwise ask only for a name or description. Never assume access.
+
+Guide me one step at a time. Reuse existing work. Check available tools read-only before suggesting installation. If something fails, diagnose it, make only authorized fixes and retest just that step. Avoid duplicate records and repeated pilots. If I need another app, tell me where to go and give me a message to paste. Never ask for keys or approve on my behalf.
+```
+
+**Step 2 · Answer naturally.** For example, “I already have a budgeting Artifact. I want a Dot to find prices and let me decide which ones to use.” The next step depends on your answer.
+
+### Local download if needed
+
 **[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
 
 The public 0.1.0 installer still shows the original purple icon. If Bridge Projects is already installed, open it and connect only the additional app.
@@ -17,6 +35,8 @@ Version 0.1.0 includes the Skill, a local MCP server and the **Review proposals*
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
 ## Quick start
+
+Optional local example. Skip it if you already have a project.
 
 1. Install Bridge Projects. If already installed, open it and reuse your connection.
 2. Choose a supported local client, select **Connect** and reopen the client.

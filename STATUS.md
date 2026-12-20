@@ -20,6 +20,12 @@ El [archivo original del autor](review-ui/assets/bridge-logo.webp) con fondo ver
 
 [Compilación 0.1.2](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281) aprobada en Linux y Windows. En Windows pasaron 36 pruebas, 54 subcasos y la instalación y desinstalación automáticas. [Descarga temporal de Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281/artifacts/17374674119), sin firma y pendiente de Release. La guía incluye [qué verificar con un Artifact existente](START-HERE.md#cómo-saber-si-ya-funciona-con-tu-artifact). No se validó acceso remoto con este instalador.
 
+## Entrada desde un chat nuevo
+
+[README en español](README.es.md) y [README en inglés](README.md) abren con el mensaje para Claude o ChatGPT antes de descargar. [Guía conversacional](START-HERE.md) con detección de acceso, ejemplo de Artifact existente, recuperación y traspaso entre sesiones. Se revisó el texto y los enlaces del repositorio. Queda por observar cómo responde una sesión nueva de Claude con el proyecto elegido por el usuario.
+
+[Compilación de 0.1.4](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50654161814) correcta en Windows y Linux con clientes simulados. Instalación y desinstalación verificadas en el entorno de Windows de GitHub. El ejecutable de Actions requiere iniciar sesión y la descarga pública sigue en 0.1.0.
+
 ## Reanudar entre apps · 0.1.4 en código fuente
 
 Al volver a la ventana de Bridge Projects se releen las conexiones y los proyectos sin instalar, conectar ni aprobar nada. La guía identifica por separado las apps configuradas y las disponibles para sumar. [Recorrido Claude → Codex](START-HERE.md). Prueba de ventana con clientes simulados en installer/tests/test_ui.py. La descarga pública 0.1.0 mantiene el ícono anterior.

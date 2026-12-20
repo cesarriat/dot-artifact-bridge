@@ -1,10 +1,43 @@
 # Bridge Projects · Empezá con tu proyecto
 
-Pegá el enlace de esta guía en ChatGPT o Claude junto con una frase sobre tu aplicación. Podés empezar desde cualquiera de los dos. Para usar las herramientas locales necesitás un cliente compatible en tu computadora.
+## Paso 1 · Abrí un chat nuevo en Claude o ChatGPT
 
-> Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md y guiame en español. Ya tengo una aplicación de presupuestos. Quiero comparar precios de materiales entre proveedores. Detectá qué tengo disponible y ayudame con el siguiente paso sin cambiar mi aplicación.
+```text
+Quiero conectar un Dot de ChatGPT con un Artifact de Claude.
+Repo del proyecto: https://github.com/cesarriat/dot-artifact-bridge
+Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md y consultá STATUS.md en el repo. Si no podés abrirlos, avisame.
 
-Cambiá el ejemplo por tu objetivo. Si tu chat no abre enlaces, adjuntá esta guía. Ninguna descarga requiere una cuenta de GitHub.
+Explicame con un ejemplo qué podrían hacer juntos. Preguntame qué quiero lograr y qué tengo armado. Aceptá una respuesta en mis palabras, incluso “todavía nada”. Si podés ver mis Artifacts, ayudame a elegir el que sirve. Si no, pedime solo su nombre o una descripción. No inventes accesos.
+
+Guiame de a un paso. Reutilizá lo existente. Antes de instalar, revisá en modo lectura qué está disponible. Si algo falla, identificá la causa, corregí lo que esté autorizado y probá solo ese paso. No dupliques datos ni repitas pilotos. Si tengo que cambiar de app, decime dónde ir y dejame el mensaje listo para pegar. No pidas claves ni apruebes por mí.
+```
+
+Si el chat no abre enlaces, adjuntá esta guía. Podés responder hablando o por escrito.
+
+## Cómo acompañar al usuario desde una sesión nueva
+
+**Primera respuesta sugerida**
+
+> Un Dot puede buscar información y un Artifact puede mostrar lo que apruebes. Por ejemplo, podrías pedirle al Dot que busque precios y verlos en tu presupuesto de Claude cuando ambos tengan acceso al mismo proyecto. ¿Qué te gustaría que hicieran juntos? Contame qué tenés armado, aunque sea solo una idea.
+
+Esperá la respuesta antes de proponer descargas. Si ya explicó el objetivo, retomalo sin repetir la pregunta. Si tenés acceso autorizado a una lista de Artifacts, mencioná solo las opciones pertinentes y preguntá cuál usar. Sin acceso, aceptá una descripción. Nunca interpretes «no puedo verlo» como «no existe».
+
+**Ejemplo de conversación**
+
+> **Usuario** — Tengo un Artifact que compara presupuestos. Nunca armé un Dot.
+>
+> **Asistente** — Conservemos tu comparador. ¿Qué datos usás para comparar dos ofertas? Con un ejemplo inventado alcanza.
+>
+> **Usuario** — Proveedor, producto y precio por kilo.
+>
+> **Asistente** — Abrí [Dots en ChatGPT](https://chatgpt.com/dots). Si tu cuenta ofrece crear uno, usá estas instrucciones. «Prepará ofertas con proveedor, producto y precio por kilo. Antes de proponer una, indicá si tenés acceso a mi proyecto de Bridge. Si falta acceso, dejá un borrador en el chat. La aprobación queda a mi cargo». Con eso queda definida la tarea. Falta comprobar si tu Dot y el Artifact pueden acceder al mismo proyecto.
+
+### Si algo falla
+
+- Consultá `list_projects` si está disponible. Una lista vacía confirma que ese perfil respondió. Si falta la herramienta, distinguí una sesión sin acceso de una instalación ausente.
+- Identificá el paso fallido y el error sin secretos. Aplicá solo correcciones autorizadas. Si toca permisos, instalación o archivos del usuario, explicá el cambio y pedí autorización si falta. Repetí únicamente la comprobación afectada. Si sigue fallando, informá el bloqueo concreto.
+- Si una escritura quedó sin respuesta, buscá primero el registro. Si no podés descartar un duplicado, frená antes de reenviar. La decisión de aprobar siempre es humana.
+- Para cambiar de sesión, prepará un mensaje con el enlace a esta guía, objetivo, lo que el usuario declaró, lo comprobado, el bloqueo y la única acción siguiente. Excluí claves, rutas privadas y contenido sensible.
 
 ## Empecé en Claude y ahora quiero sumar Codex
 
@@ -60,10 +93,6 @@ El proyecto de Bridge define qué información querés compartir. Un proyecto va
 | Solo un Artifact | En ChatGPT, pedí un Dot que proponga los campos que necesita una copia de tu Artifact. |
 | Ambos | Conservá los dos. Pedí que comparen los campos y revisen los permisos de cada lado. |
 | No estás seguro | Pedí un chequeo de solo lectura. Si el chat no ve la otra cuenta, te preguntará qué existe. |
-
-**Mensaje para empezar desde cualquier chat**
-
-> Quiero conectar mi proyecto con un Dot y un Artifact. Revisá solo lo que puedas ver desde esta sesión. Indicame qué existe, qué falta y qué no podés comprobar. Preguntame solo lo que falte y dame el siguiente paso con el texto exacto para pegar en el otro chat.
 
 **Si usás Claude Desktop para guiarte**, leé esto antes de cerrarlo. Salí desde el ícono junto al reloj, elegí **Conectar** junto a Claude Desktop en Bridge Projects y volvé a abrir Claude. Pedile que busque tu proyecto. No hace falta dar control completo del equipo. Una configuración local no confirma acceso desde el Dot o el Artifact.
 
