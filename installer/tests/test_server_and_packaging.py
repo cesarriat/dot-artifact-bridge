@@ -19,10 +19,21 @@ class Server(unittest.TestCase):
         self.addCleanup(m.cleanup)
         health = server_health(m.env(install=False))
         self.assertTrue(health["ok"], health)
-        self.assertEqual(health["tools"], ["create_project", "get_project", "list_approved", "list_projects",
+        self.assertEqual(health["tools"], ["bridge_status", "create_project", "get_project", "list_approved", "list_projects",
                                            "propose_record"])
         store = (m.local if os.name == "nt" else m.home) / "DotArtifactBridge" / "projects-v1" / "projects.sqlite3"
         self.assertTrue(store.is_file())
+
+    def test_private_status(self):
+        from bridge_setup.mcp_entry import local_status, __version__
+        m = Machine()
+        self.addCleanup(m.cleanup)
+        path = m.claude_desktop_msix({"private": "never-disclose"})
+        original = path.read_bytes()
+        self.assertEqual(local_status(m.env()), {"version": __version__, "scope": "local",
+            "claude_desktop_config": "ready", "projects": 0, "pending": 0,
+            "remote_dot": "unverified", "remote_artifact": "unverified"})
+        self.assertEqual(path.read_bytes(), original)
 
     def test_check_flag(self):
         m = Machine()

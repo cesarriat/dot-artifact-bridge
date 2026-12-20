@@ -27,10 +27,7 @@ def local_hint(states, lang):
             other = ", ".join(ready)
             line += (f" Para sumar otra app, tocá Conectar solo en su fila ({other}). No hace falta reinstalar."
                      if es else f" To add another app, click Connect only on its row ({other}). No reinstall needed.")
-        if states.get("codex") == "connected":
-            return line + (" Si el chat no puede consultar Bridge, probá Codex → Esta computadora."
-                           if es else " If this chat cannot query Bridge, try Codex → This computer.")
-        return line + (" Si hace falta, usá una de esas apps." if es else " If needed, use one of those apps.")
+        return line + (" Seguí en este chat y usá bridge_status." if es else " Stay here and use bridge_status.")
     if any(states.get(k) in ("previous", "conflict", "error", "blocked", "update") for k in CLIENTS):
         return ("Revisá el estado de la app elegida antes de cambiarla. No reinstales."
                 if es else "Check the selected app’s status before making changes. Do not reinstall.")
@@ -85,10 +82,10 @@ def route(count, dot, artifact, lang, states=None):
               f"Artifact: {art_label}. These are reported facts. Check available tools read-only. "
               "Reuse existing work. Give one step and a handoff prompt if needed.")
     prompt += " " + local_hint(states, lang)
-    prompt += (" Primero comprobá si podés resolver este paso acá. Para consultar el proyecto usá "
+    prompt += (" Usá bridge_status si está disponible. Seguí en este chat sin derivarme a Codex ni pedirme capturas. Para consultar el proyecto usá "
                "list_projects en modo lectura si está disponible. Una terminal en la nube no es mi notebook. "
                "Solo si falta acceso, indicame por qué, dónde continuar y qué pegar. No ejecutes archivos."
-               if es else " First check whether you can do this step here. Use list_projects read-only for "
+               if es else " Use bridge_status if available. Stay here without sending me to Codex or asking for screenshots. Use list_projects read-only for "
                "project lookup if available. A cloud shell is not my computer. Only if needed, explain why, "
                "where to continue and what to paste. Do not execute files.")
     if dot == 2 and artifact == 1:

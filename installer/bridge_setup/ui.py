@@ -54,6 +54,7 @@ class CenterWindow:
         self.root.minsize(min(int(760 * self.scale), width), min(int(520 * self.scale), height))
         self._build()
         self.refresh()
+        self.waiting = False
         self.away = False
         if not sync:
             self.root.bind("<FocusOut>", self._focus_out, add="+")
@@ -231,10 +232,12 @@ class CenterWindow:
     def _sections(self):
         p = theme.PALETTE
         es = self.lang == "es"
-        guide = self._card("EMPEZÁ DESDE CUALQUIER CHAT" if es else "START IN ANY CHAT")
+        guide = self._card("SEGUÍ EN TU CHAT" if es else "STAY IN YOUR CHAT")
         self._text(guide, style="SurfaceMuted.TLabel").configure(
             text="Indicá qué ya creaste. Esta ventana no ve tus cuentas ni comprueba el acceso remoto."
             if es else "Choose what you already created. This window cannot check your accounts or remote access.")
+        self.claude_button = ttk.Button(guide, style="Primary.TButton", command=self._claude_click)
+        self.claude_status = self._text(guide, style="SurfaceMuted.TLabel")
         controls = ttk.Frame(guide, style="Surface.TFrame")
         controls.pack(fill="x", pady=self.px(6))
         self.inputs = []
@@ -248,7 +251,7 @@ class CenterWindow:
             self.inputs.append(combo)
         self.hint = self._text(guide)
         self.copy_button = ttk.Button(guide, style="Primary.TButton", command=self._copy_guide)
-        self.copy_button.pack(anchor="w", pady=(self.px(6), 0))
+        # Keep the optional prompt internally. MCP reports status directly.
         self.local_hint = self._text(guide, style="SurfaceMuted.TLabel", pady=(self.px(5), 0))
         self._guide()
         pc = self._card(self.t("section_pc"))
@@ -329,6 +332,7 @@ class CenterWindow:
         if not snapshot:
             return
         self._guide()
+        self._claude_state()
         self._render_projects(snapshot["projects"])
         self._render_previous(snapshot["previous"])
         ready = False
@@ -362,6 +366,66 @@ class CenterWindow:
         if len(path) > 58:
             path = path[:20] + "…" + path[-36:]
         self.footer.configure(text=self.t("footer", path=safe_text(path), version=__version__))
+
+    def _claude_state(self):
+        es = self.lang == "es"
+        status = self.snapshot["clients"]["claude_desktop"]
+        self.claude_button.pack_forget()
+        if status.state in ("ready", "update"):
+            if self.waiting:
+                label = "Cancelar espera" if es else "Cancel wait"
+                line = ("Salí de Claude desde el ícono del reloj. Dejá Bridge abierto. Se conectará al cerrar Claude."
+                        if es else "Quit Claude from the system tray. Leave Bridge open to connect when Claude exits.")
+            else:
+                label = "Conectar Claude Desktop" if es else "Connect Claude Desktop"
+                line = ("Podés seguir en Claude. Si está abierto, Bridge esperará a que salgas."
+                        if es else "Stay in Claude. If it is running, Bridge will wait for you to quit.")
+            self.claude_button.configure(text=label)
+            self.claude_button.pack(anchor="w", before=self.claude_status, pady=self.px(4))
+        else:
+            self.waiting = False
+            line = ""
+            if status.state == "connected":
+                line = ("Claude Desktop configurado. Abrí Claude y preguntá «¿Cómo está Bridge?». "
+                        "Puede consultar el estado local sin capturas. El acceso del Dot y el Artifact sigue sin confirmar."
+                        if es else "Claude Desktop configured. Open Claude and ask “How is Bridge?”. "
+                        "Local status needs no screenshots. Dot and Artifact access is still unverified.")
+        self.claude_status.configure(text=line)
+
+    def _claude_click(self):
+        if self.waiting:
+            self.waiting = False
+            self._claude_state()
+        elif not self.busy and self.snapshot:
+            self.act("claude_desktop", "connect")
+
+    def _retry_claude(self):
+        if not self.waiting or not self.snapshot:
+            return
+        if self.busy:
+            self.root.after(1500, self._retry_claude)
+            return
+        self.busy = True
+        client = self.center.clients["claude_desktop"]
+        self._run(lambda: (client.status(), client.running()), self._claude_checked)
+
+    def _claude_checked(self, result):
+        self.busy = False
+        if not self.waiting or not self.snapshot:
+            return
+        if isinstance(result, Exception):
+            self.waiting = False
+            self.refresh()
+            return
+        status, running = result
+        if status.state not in ("ready", "update"):
+            self.waiting = False
+            self.refresh()
+        elif running:
+            self.root.after(3000, self._retry_claude)
+        else:
+            self.waiting = False
+            self.act("claude_desktop", "connect")
 
     def _clear(self, frame):
         for child in frame.winfo_children():
@@ -426,6 +490,9 @@ class CenterWindow:
             return
         (_status, message, params), statuses = result
         params = {k: safe_text(v, 300) for k, v in (params or {}).items()}
+        if key == "claude_desktop" and message == "close_claude_desktop" and not self.waiting:
+            self.waiting = True
+            self.root.after(3000, self._retry_claude)
         if message:
             text = self.t(message, app=self.t(key), **params)
             self.notes[key] = text

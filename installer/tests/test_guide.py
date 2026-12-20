@@ -33,7 +33,7 @@ class GuideTest(unittest.TestCase):
             for dot, art in itertools.product(range(3), repeat=2):
                 prompt = route(0, dot, art, lang, {"codex":"connected", "claude_desktop":"ready",
                                                  "secret": "connected"})[2]
-                self.assertIn("Codex →", prompt)
+                self.assertIn("bridge_status", prompt)
                 self.assertIn("list_projects", prompt)
                 self.assertIn("Claude Desktop", prompt)
                 self.assertNotIn("en Claude Desktop", prompt)

@@ -55,7 +55,7 @@ STRINGS = {
         "cd_extension": "Ya tenés la extensión Bridge Projects en Claude Desktop. Se conserva y no se agrega otra conexión.",
         "cd_connected": "Claude Desktop tiene configuración local. Comprobá el acceso en un chat local nuevo.",
         "cd_update": "La conexión apunta a una versión anterior. Cerrá Claude Desktop y tocá Actualizar.",
-        "cd_ready": "Cerrá Claude Desktop por completo y tocá Conectar.",
+        "cd_ready": "Tocá Conectar. Si Claude está abierto, salí desde el ícono del reloj.",
         "cc_missing": "No encontré Claude Code.",
         "cc_no_cli": "Encontré la carpeta de Claude Code pero no su comando. Abrí Claude Code una vez y tocá "
                      "Actualizar estado.",

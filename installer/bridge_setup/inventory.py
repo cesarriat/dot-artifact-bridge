@@ -68,6 +68,9 @@ async def _probe(command, timeout, environ=None):
             async with ClientSession(*streams) as session:
                 await asyncio.wait_for(session.initialize(), timeout)
                 tools = await asyncio.wait_for(session.list_tools(), timeout)
+                status = await asyncio.wait_for(session.call_tool("bridge_status", {}), timeout)
+                if status.isError or (status.structuredContent or {}).get("version") != __version__:
+                    raise RuntimeError("Bridge MCP version mismatch")
                 return sorted(tool.name for tool in tools.tools)
 
 
@@ -78,5 +81,5 @@ def server_health(env, timeout=45):
         tools = asyncio.run(asyncio.wait_for(_probe(command, timeout, env.probe_env), timeout + 5))
     except Exception as error:  # noqa: BLE001
         return {"ok": False, "error": f"{type(error).__name__}: {error}"[:300], "command": command[0]}
-    expected = {"create_project", "get_project", "list_approved", "list_projects", "propose_record"}
+    expected = {"bridge_status", "create_project", "get_project", "list_approved", "list_projects", "propose_record"}
     return {"ok": set(tools) == expected, "tools": tools, "command": command[0]}

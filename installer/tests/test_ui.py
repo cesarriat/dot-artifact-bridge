@@ -46,7 +46,7 @@ class Window(unittest.TestCase):
         self.assertEqual([self.chip(k) for k in ("claude_desktop", "codex", "chatgpt")], ["Conectada"] * 3)
         self.assertIn("Cerrá y volvé a abrir Claude Desktop", self.window.notes["claude_desktop"])
         self.assertFalse(self.window.connect_all.winfo_manager())
-        self.assertIn("Codex → Esta computadora", self.window.prompt)
+        self.assertIn("bridge_status", self.window.prompt)
         self.assertIn("Claude Desktop", self.window.local_hint.cget("text"))
         self.window.act("claude_desktop", "disconnect")
         self.assertEqual(self.chip("claude_desktop"), "Lista para conectar")
@@ -58,6 +58,22 @@ class Window(unittest.TestCase):
         self.assertEqual(self.chip("claude_desktop"), "Lista para conectar")
         self.assertIn("Claude Desktop está abierto", self.window.status.cget("text"))
         self.assertEqual(json.loads(self.desktop.read_text()), {"mcpServers": {}})
+
+    def test_claude_connect_waits_and_can_cancel(self):
+        self.m.processes = [r"C:\Program Files\WindowsApps\Claude_1\app\claude.exe"]
+        w = self.window
+        w._claude_click()
+        self.assertTrue(w.waiting)
+        w._claude_click()
+        self.assertFalse(w.waiting)
+        w._retry_claude()
+        self.assertNotIn(SERVER_NAME, json.loads(self.desktop.read_text())["mcpServers"])
+        w._claude_click()
+        self.m.processes = []
+        w._retry_claude()
+        self.assertEqual(self.chip("claude_desktop"), "Conectada")
+        self.assertEqual(self.chip("codex"), "Lista para conectar")
+        self.assertFalse(w.waiting)
 
     def test_guide_resumes_in_other_language(self):
         w = self.window
@@ -86,7 +102,7 @@ class Window(unittest.TestCase):
         self.assertEqual(self.chip("codex"), "Conectada")
         self.assertEqual(self.chip("claude_desktop"), "Conectada")
         self.assertEqual(self.desktop.read_bytes(), original)
-        self.assertIn("Codex →", w.prompt)
+        self.assertIn("bridge_status", w.prompt)
 
     def test_language_switch(self):
         self.window.set_language("en")
