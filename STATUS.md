@@ -20,6 +20,12 @@ El [archivo original del autor](review-ui/assets/bridge-logo.webp) con fondo ver
 
 [Compilación 0.1.2](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281) aprobada en Linux y Windows. En Windows pasaron 36 pruebas, 54 subcasos y la instalación y desinstalación automáticas. [Descarga temporal de Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281/artifacts/17374674119), sin firma y pendiente de Release. La guía incluye [qué verificar con un Artifact existente](START-HERE.md#cómo-saber-si-ya-funciona-con-tu-artifact). No se validó acceso remoto con este instalador.
 
+## Reanudar entre apps · 0.1.4 en código fuente
+
+Al volver a la ventana de Bridge Projects se releen las conexiones y los proyectos sin instalar, conectar ni aprobar nada. La guía identifica por separado las apps configuradas y las disponibles para sumar. [Recorrido Claude → Codex](START-HERE.md). Prueba de ventana con clientes simulados en installer/tests/test_ui.py. La descarga pública 0.1.0 mantiene el ícono anterior.
+
+[Original del autor](assets/Bridge-Cierre-Petroleo-9f866fb0.webp) con SHA-256 `9f866fb0fbdbbde609781d2345e096ec53fde3a7798a22f74f9ea4382760d934`. [PNG para complemento](assets/Bridge-Cierre-Petroleo-9f866fb0.png) idéntico al recurso de la ventana. El nombre incluye la huella para evitar confundir imágenes homónimas.
+
 ## Guía según acceso · 0.1.3
 
 [Inicio](START-HERE.md), las dos Skills y el [instalador](installer/bridge_setup/guide.py) priorizan resolver el paso en la sesión actual. El mensaje copia solo nombres de clientes conocidos con configuración local, cantidad de proyectos y respuestas declaradas. El asistente debe comprobar su acceso. Si falta acceso local y Codex ya está configurado, puede indicar **Codex → Esta computadora**. No se presupone que una terminal remota esté en la notebook. Cambiar a Claude solo para operaciones que lo requieran. [Pruebas](installer/tests/test_guide.py). Sin cambios en la conexión remota ni en la versión pública.

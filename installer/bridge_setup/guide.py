@@ -18,10 +18,15 @@ def local_hint(states, lang):
     if states is None:
         return "Configuración local sin verificar." if es else "Local setup unknown."
     names = [name for key, name in CLIENTS.items() if states.get(key) == "connected"]
+    ready = [name for key, name in CLIENTS.items() if states.get(key) == "ready"]
     if names:
         label = ", ".join(names)
         line = (f"Configuración local detectada en {label}. Falta verificar acceso en el chat."
                 if es else f"Local settings found for {label}. Chat access still needs checking.")
+        if ready:
+            other = ", ".join(ready)
+            line += (f" Para sumar otra app, tocá Conectar solo en su fila ({other}). No hace falta reinstalar."
+                     if es else f" To add another app, click Connect only on its row ({other}). No reinstall needed.")
         if states.get("codex") == "connected":
             return line + (" Si el chat no puede consultar Bridge, probá Codex → Esta computadora."
                            if es else " If this chat cannot query Bridge, try Codex → This computer.")

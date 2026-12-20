@@ -35,9 +35,18 @@ class GuideTest(unittest.TestCase):
                                                  "secret": "connected"})[2]
                 self.assertIn("Codex →", prompt)
                 self.assertIn("list_projects", prompt)
-                self.assertNotIn("Claude Desktop", prompt)
+                self.assertIn("Claude Desktop", prompt)
+                self.assertNotIn("en Claude Desktop", prompt)
                 self.assertNotIn("secret", prompt)
                 self.assertNotIn("Codex →", route(0, dot, art, lang, {"codex":"ready"})[2])
+
+    def test_claude_first_codex_second(self):
+        states = {"claude_desktop": "connected", "codex": "ready"}
+        prompt = route(1, 2, 1, "es", states)[2]
+        self.assertIn("en Claude Desktop.", prompt)
+        self.assertIn("su fila (Codex)", prompt)
+        self.assertIn("No hace falta reinstalar", prompt)
+        self.assertNotIn("Codex →", prompt)
 
     def test_no_blind_handoff(self):
         for state in ["conflict", "error", "blocked", "previous", "update"]:

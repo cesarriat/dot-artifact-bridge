@@ -70,6 +70,24 @@ class Window(unittest.TestCase):
         self.assertIn("Artifact: Missing", w.prompt)
         self.assertNotIn("sqlite", w.prompt)
 
+    def test_return_from_another_app_preserves_claude_and_detects_codex(self):
+        w = self.window
+        w.act("claude_desktop", "connect")
+        original = self.desktop.read_bytes()
+        w.inputs[0].current(2)
+        w.inputs[1].current(1)
+        w._guide()
+        self.assertIn("Codex", w.prompt)
+        self.center.act("codex", "connect")
+        w.away = True
+        w._focus_in(None)
+        self.assertFalse(w.busy)
+        self.assertEqual(w.choices, [2, 1])
+        self.assertEqual(self.chip("codex"), "Conectada")
+        self.assertEqual(self.chip("claude_desktop"), "Conectada")
+        self.assertEqual(self.desktop.read_bytes(), original)
+        self.assertIn("Codex →", w.prompt)
+
     def test_language_switch(self):
         self.window.set_language("en")
         self.assertEqual(self.chip("codex"), "Ready to connect")

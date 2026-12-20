@@ -1,4 +1,4 @@
-# <img src="review-ui/assets/icon.png" width="48" height="48" alt=""> Dot Artifact Bridge
+# <img src="assets/Bridge-Cierre-Petroleo-9f866fb0.webp" width="96" height="96" alt="Bridge Projects"> Dot Artifact Bridge
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.md)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-green)](LICENSE)
@@ -9,6 +9,8 @@
 Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprobado. En English Journey, un Dot preparó ejercicios y un Artifact de Claude devolvió los errores del alumno para adaptar la siguiente práctica.
 
 **[Descargar Bridge Projects para Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Guía para tu proyecto](START-HERE.md) · [Estado](STATUS.md)
+
+El instalador público 0.1.0 todavía muestra el ícono violeta anterior. Si ya tenés Bridge Projects, abrilo y conectá solo la app que querés sumar.
 
 La versión 0.1.0 incluye la Skill, el servidor MCP local y la ventana **Revisar propuestas**. Se descarga sin cuenta de GitHub y todavía no tiene firma digital. La conexión automática con un Dot y un Artifact para tu proyecto sigue en desarrollo.
 

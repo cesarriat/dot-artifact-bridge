@@ -54,8 +54,35 @@ class CenterWindow:
         self.root.minsize(min(int(760 * self.scale), width), min(int(520 * self.scale), height))
         self._build()
         self.refresh()
+        self.away = False
         if not sync:
+            self.root.bind("<FocusOut>", self._focus_out, add="+")
+            self.root.bind("<FocusIn>", self._focus_in, add="+")
             self.root.after(100, self._poll)
+
+    def _focus_out(self, event):
+        # Moving between controls inside the window is not an app switch.
+        self.root.after_idle(self._check_focus)
+
+    def _check_focus(self):
+        if not self.root.tk.call("focus", "-displayof", self.root._w):
+            self.away = True
+
+    def _focus_in(self, event):
+        if not self.away:
+            return
+        self.away = False
+        if self.busy:
+            return
+        self.busy = True
+        self._run(self.center.snapshot, self._resume)
+
+    def _resume(self, snapshot):
+        if self.snapshot and not isinstance(snapshot, Exception):
+            for key in ORDER:
+                if self.snapshot["clients"][key] != snapshot["clients"][key]:
+                    self.notes.pop(key, None)
+        self._show_snapshot(snapshot)
 
     # ---------- utilidades ----------
     def t(self, key, **values):

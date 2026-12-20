@@ -6,6 +6,15 @@ Pegá el enlace de esta guía en ChatGPT o Claude junto con una frase sobre tu a
 
 Cambiá el ejemplo por tu objetivo. Si tu chat no abre enlaces, adjuntá esta guía. Ninguna descarga requiere una cuenta de GitHub.
 
+## Empecé en Claude y ahora quiero sumar Codex
+
+1. Abrí **Bridge Projects** desde Inicio si ya está instalado. Si el chat no tiene acceso a la notebook, que te lo diga. Que no encuentre una herramienta en esa conversación no demuestra que falte la instalación.
+2. Desde 0.1.4, al volver a la ventana se actualizan las apps y los proyectos. En versiones anteriores tocá **Actualizar estado**. Dejá Claude como está.
+3. En la fila **Codex**, si dice **Conectada**, abrí una conversación local en Codex. Si dice **Lista para conectar**, tocá **Conectar** en esa fila y reiniciá solo Codex. Si no aparece, seguí con Claude si te alcanza o instalá Codex si querés usarlo. Reinstalar Bridge no instala Codex.
+4. Pedile al asistente local que consulte los proyectos disponibles y retome el tuyo. Si falta la herramienta, revisá primero la sesión y la fila de esa app. Para actualizar Bridge podés volver a ejecutar el instalador de la misma versión o una posterior en la misma cuenta y carpeta. Conservá los proyectos y las conexiones anteriores.
+
+El orden también puede ser inverso. El asistente debe distinguir configuración local, acceso efectivo en el chat y acceso remoto del Dot o Artifact.
+
 ## ¿En qué aplicación sigo?
 
 Seguí en el chat actual mientras pueda resolver el paso. El asistente debe decirte qué puede hacer, qué le falta y, si hay que cambiar, dónde pegar el siguiente mensaje.

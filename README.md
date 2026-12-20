@@ -1,4 +1,4 @@
-# <img src="review-ui/assets/icon.png" width="48" height="48" alt=""> Dot Artifact Bridge
+# <img src="assets/Bridge-Cierre-Petroleo-9f866fb0.webp" width="96" height="96" alt="Bridge Projects"> Dot Artifact Bridge
 
 [![Español](https://img.shields.io/badge/Language-Espa%C3%B1ol-blue)](README.es.md)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -9,6 +9,8 @@
 One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
 **[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
+
+The public 0.1.0 installer still shows the original purple icon. If Bridge Projects is already installed, open it and connect only the additional app.
 
 Version 0.1.0 includes the Skill, a local MCP server and the **Review proposals** window. The download requires no GitHub account. The installer is unsigned. Automatic setup for a Dot and an Artifact on your own project is still in development.
 
