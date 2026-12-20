@@ -1,6 +1,6 @@
 # Dot Artifact Bridge · Estado para retomar
 
-**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/ba85601c7107725e1eea484ccadc3f13b0f99733) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
+**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/f2b6aee03db14506029f52fca936045f1815431a) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
@@ -17,6 +17,8 @@
 ## Identidad visual · 0.1.2
 
 El [archivo original del autor](review-ui/assets/bridge-logo.webp) con fondo verde petróleo, nube, cierre y ráfaga naranja es la referencia. El [PNG de 256 px](review-ui/assets/icon.png) pesa 9729 bytes. El instalador de Windows y las ventanas comparten los íconos derivados. Para regenerarlos desde la raíz, usar `node review-ui/assets/make_icons.cjs` con ImageMagick. La versión publicada 0.1.0 no cambia sola.
+
+[Compilación 0.1.2](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281) aprobada en Linux y Windows. En Windows pasaron 36 pruebas, 54 subcasos y la instalación y desinstalación automáticas. [Descarga temporal de Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50649617281/artifacts/17374674119), sin firma y pendiente de Release. La guía incluye [qué verificar con un Artifact existente](START-HERE.md#cómo-saber-si-ya-funciona-con-tu-artifact). No se validó acceso remoto con este instalador.
 
 ## Próxima sesión
 
