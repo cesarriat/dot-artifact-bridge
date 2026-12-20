@@ -46,6 +46,8 @@ Al volver a la ventana de Bridge Projects se releen las conexiones y los proyect
 
 ## Próxima sesión
 
+[Segundo Artifact sin reinstalar](START-HERE.md) · [Criterios de entrada automática, aprobación y aplicación](docs/ASSISTED.md#comprobar-la-automatizacion). Registrar cada etapa por separado. La ausencia de cambios en el destino no demuestra una sincronización automática.
+
 - [x] **Primera experiencia asistida reportada.** Reutilizar el buzón existente. La prueba no acredita integración autónoma.
 - [x] **Guía de entrada y marca, en código fuente.** [Inicio](START-HERE.md), ambas Skills y sus paquetes contemplan Dot solo, Artifact solo, ambos, ninguno y datos desconocidos. [Guía de Windows](installer/bridge_setup/guide.py) con selecciones declaradas por el usuario, conteo local y mensaje para copiar. [Pruebas](installer/tests/test_guide.py). La versión 0.1.1 usó un diseño preliminar. [Compilación 0.1.1](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50627645867) aprobada en Linux y Windows. En Windows pasaron 36 pruebas y 54 subcasos. Instalación y desinstalación automáticas correctas. [Paquete temporal de Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50627645867/artifacts/17366603103), pendiente de publicación como Release. La recomendación de cliente de esa versión fue reemplazada en 0.1.3. La 0.1.0 instalada no se actualiza sola.
 - [x] **Punto 5 · base local.** [Decisión de transporte, alcance y pruebas](docs/DISTRIBUTION.md#transporte-para-proyectos). La aprobación y el alta en la cola son atómicas para proyectos vinculados. No se abrió ninguna conexión real.

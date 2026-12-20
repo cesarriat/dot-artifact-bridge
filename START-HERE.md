@@ -10,6 +10,10 @@ Si hace falta instalar y el usuario ya lo pidió, ejecutá la [instalación asis
 
 **Si Bridge ya está instalado y el chat no lo ve**, revisá el [complemento local para Claude](https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/downloads/bridge-projects-local.plugin). Usalo solo si falta y el cliente admite plugins locales en Windows. Inicia el servidor instalado en la ubicación estándar. La conexión se confirma cuando el chat recibe respuesta de `bridge_status`.
 
+### Si ya usás Bridge con otro Artifact
+
+Conservá la instalación y el complemento que ya funcionan. Identificá la nueva aplicación, qué dato debe recibir y qué Dot se encargará. Buscá su buzón antes de crear uno. Mantené separados los datos de las dos aplicaciones. No repitas los pilotos. [Cómo evaluar el próximo cambio útil](docs/ASSISTED.md#comprobar-la-automatizacion).
+
 ### Diagnóstico del asistente · Windows 0.1.5
 
 1. Si existe `bridge_status`, llamala. Informá la versión del proceso, el estado de configuración local y los contadores. Un contador desconocido no equivale a cero. No pidas capturas, registros, claves ni transcribir respuestas.
