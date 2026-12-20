@@ -8,29 +8,25 @@
 
 Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprobado. En English Journey, un Dot preparó ejercicios y un Artifact de Claude devolvió los errores del alumno para adaptar la siguiente práctica.
 
-## Paso 1 · Copiá este mensaje en un chat nuevo de Claude
+## Empezá en Claude Desktop
 
-Podés empezar sin instalar nada. Usá el botón de copiar del bloque y pegalo en Claude. También funciona como guía si empezás en ChatGPT.
+Si ya lo conectaste, preguntá **«¿Cómo está Bridge?»**. Claude puede consultar el estado local directamente. Podés seguir en esa conversación. Para empezar de cero, compartí la [guía](START-HERE.md) una sola vez.
 
 ```text
-Quiero conectar un Dot de ChatGPT con un Artifact de Claude.
-Repo del proyecto: https://github.com/cesarriat/dot-artifact-bridge
-Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md y consultá STATUS.md en el repo. Si no podés abrirlos, avisame.
-
-Explicame con un ejemplo qué podrían hacer juntos. Preguntame qué quiero lograr y qué tengo armado. Aceptá una respuesta en mis palabras, incluso “todavía nada”. Si podés ver mis Artifacts, ayudame a elegir el que sirve. Si no, pedime solo su nombre o una descripción. No inventes accesos.
-
-Guiame de a un paso. Reutilizá lo existente. Antes de instalar, revisá en modo lectura qué está disponible. Si algo falla, identificá la causa, corregí lo que esté autorizado y probá solo ese paso. No dupliques datos ni repitas pilotos. Si tengo que cambiar de app, decime dónde ir y dejame el mensaje listo para pegar. No pidas claves ni apruebes por mí.
+Quiero conectar un Dot con un Artifact. Seguí conmigo en este chat.
+Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
+Consultá bridge_status si está disponible. Reutilizá mi proyecto y preguntame solo lo que falte.
+Resolvé los pasos autorizados y comprobá el resultado sin pedirme capturas, claves ni copiar respuestas.
+Si falta acceso, explicame cuál. No cambies de asistente ni repitas los pilotos.
 ```
 
-**Paso 2 · Contestá como te salga.** Por ejemplo, «Ya tengo un Artifact de presupuestos. Quiero que un Dot busque precios y que yo decida cuáles incorporar». El asistente te guiará según tu caso.
+### Windows 0.1.5 · primera instalación o actualización
 
-### Descarga local si la necesitás
+**[Descargar Bridge Projects para Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt) · [Guía para tu proyecto](START-HERE.md) · [Estado](STATUS.md)
 
-**[Descargar Bridge Projects para Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Guía para tu proyecto](START-HERE.md) · [Estado](STATUS.md)
+Si tenés una versión anterior, actualizala en la misma cuenta. Tocá **Conectar Claude Desktop** si falta configurarlo. Si Claude está abierto, salí desde el ícono del reloj. Dejá Bridge abierto y reabrí Claude cuando figure configurado.
 
-El instalador público 0.1.0 todavía muestra el ícono violeta anterior. Si ya tenés Bridge Projects, abrilo y conectá solo la app que querés sumar.
-
-La versión 0.1.0 incluye la Skill, el servidor MCP local y la ventana **Revisar propuestas**. Se descarga sin cuenta de GitHub y todavía no tiene firma digital. La conexión automática con un Dot y un Artifact para tu proyecto sigue en desarrollo.
+La versión 0.1.5 incluye la Skill, el servidor MCP local y la ventana **Revisar propuestas**. Se descarga sin cuenta de GitHub y todavía no tiene firma digital. La conexión automática con un Dot y un Artifact para tu proyecto sigue en desarrollo.
 
 ![Diagrama animado del intercambio](assets/bridge-flow-es.gif)
 
@@ -38,7 +34,7 @@ La versión 0.1.0 incluye la Skill, el servidor MCP local y la ventana **Revisar
 
 Ejemplo local opcional. Si ya tenés proyecto, seguí con el tuyo.
 
-1. Instalá Bridge Projects. Si ya está instalado, abrilo y reutilizá tu conexión.
+1. Usá Bridge Projects 0.1.5 o actualizá la versión anterior.
 2. Seleccioná un cliente local compatible, tocá **Conectar** y volvé a abrir ese cliente.
 3. Pedile «Buscá mi proyecto Radar de eventos de IA. Si no existe, crealo con nombre, fecha y fuente. Proponé un evento ficticio de prueba y dejalo pendiente».
 4. En **Revisar propuestas**, aprobá o rechazá el dato. Pedile al mismo cliente que consulte lo publicado.

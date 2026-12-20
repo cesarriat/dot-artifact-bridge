@@ -1,18 +1,24 @@
 # Bridge Projects · Empezá con tu proyecto
 
-## Paso 1 · Abrí un chat nuevo en Claude o ChatGPT
+## Primero, seguí en el chat actual
+
+Si Claude Desktop ya tiene Bridge, preguntá **«¿Cómo está Bridge?»**. Para una sesión nueva podés compartir esta guía.
 
 ```text
-Quiero conectar un Dot de ChatGPT con un Artifact de Claude.
-Repo del proyecto: https://github.com/cesarriat/dot-artifact-bridge
-Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md y consultá STATUS.md en el repo. Si no podés abrirlos, avisame.
-
-Explicame con un ejemplo qué podrían hacer juntos. Preguntame qué quiero lograr y qué tengo armado. Aceptá una respuesta en mis palabras, incluso “todavía nada”. Si podés ver mis Artifacts, ayudame a elegir el que sirve. Si no, pedime solo su nombre o una descripción. No inventes accesos.
-
-Guiame de a un paso. Reutilizá lo existente. Antes de instalar, revisá en modo lectura qué está disponible. Si algo falla, identificá la causa, corregí lo que esté autorizado y probá solo ese paso. No dupliques datos ni repitas pilotos. Si tengo que cambiar de app, decime dónde ir y dejame el mensaje listo para pegar. No pidas claves ni apruebes por mí.
+Quiero conectar un Dot con un Artifact. Seguí conmigo en este chat.
+Leé https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
+Consultá bridge_status si está disponible. Reutilizá mi proyecto y preguntame solo lo que falte.
+Resolvé los pasos autorizados y comprobá el resultado sin pedirme capturas, claves ni copiar respuestas.
+Si falta acceso, explicame cuál. No cambies de asistente ni repitas los pilotos.
 ```
 
-Si el chat no abre enlaces, adjuntá esta guía. Podés responder hablando o por escrito.
+### Diagnóstico del asistente · Windows 0.1.5
+
+1. Si existe `bridge_status`, llamala. Informá la versión del proceso, el estado de configuración local y los contadores. Un contador desconocido no equivale a cero. No pidas capturas, registros, claves ni transcribir respuestas.
+2. Si falta esa herramienta, usá `list_projects` cuando esté disponible. Si tenés acceso autorizado a la máquina Windows, consultá la versión del ejecutable de Bridge Projects instalado por ese usuario. Desde la versión 0.1.5, `bridge-projects-mcp.exe --status` devuelve el diagnóstico en JSON. No ejecutes binarios de rutas desconocidas. No confundas una terminal remota con la computadora del usuario.
+3. Compará versiones numéricamente. Si ya tiene 0.1.5 o una posterior, conservá la instalación. Si es anterior, usá el instalador público enlazado abajo, verificá SHA-256 y actualizá en la misma cuenta con autorización. Si no podés identificar la versión, informá ese límite. No instales por deducción ni uses descargas antiguas.
+4. Si Claude Desktop no está configurado, usá **Conectar Claude Desktop**. El programa espera el cierre de Claude mientras la ventana de Bridge siga abierta. Solo el usuario sale de Claude y lo vuelve a abrir. En la sesión reabierta, consultá el estado directamente. Una ventana web sin conexión a la computadora no puede hacer esta consulta.
+5. Si el objetivo requiere un Dot y un Artifact conectados al mismo proyecto en la nube, explicá desde el inicio que el instalador resuelve solo la parte local. Si el acceso remoto falta, evitá instalaciones innecesarias. Conservá el trabajo y detallá qué permiso o conector falta.
 
 ## Cómo acompañar al usuario desde una sesión nueva
 
@@ -37,16 +43,7 @@ Esperá la respuesta antes de proponer descargas. Si ya explicó el objetivo, re
 - Consultá `list_projects` si está disponible. Una lista vacía confirma que ese perfil respondió. Si falta la herramienta, distinguí una sesión sin acceso de una instalación ausente.
 - Identificá el paso fallido y el error sin secretos. Aplicá solo correcciones autorizadas. Si toca permisos, instalación o archivos del usuario, explicá el cambio y pedí autorización si falta. Repetí únicamente la comprobación afectada. Si sigue fallando, informá el bloqueo concreto.
 - Si una escritura quedó sin respuesta, buscá primero el registro. Si no podés descartar un duplicado, frená antes de reenviar. La decisión de aprobar siempre es humana.
-- Para cambiar de sesión, prepará un mensaje con el enlace a esta guía, objetivo, lo que el usuario declaró, lo comprobado, el bloqueo y la única acción siguiente. Excluí claves, rutas privadas y contenido sensible.
-
-## Empecé en Claude y ahora quiero sumar Codex
-
-1. Abrí **Bridge Projects** desde Inicio si ya está instalado. Si el chat no tiene acceso a la notebook, que te lo diga. Que no encuentre una herramienta en esa conversación no demuestra que falte la instalación.
-2. Desde 0.1.4, al volver a la ventana se actualizan las apps y los proyectos. En versiones anteriores tocá **Actualizar estado**. Dejá Claude como está.
-3. En la fila **Codex**, si dice **Conectada**, abrí una conversación local en Codex. Si dice **Lista para conectar**, tocá **Conectar** en esa fila y reiniciá solo Codex. Si no aparece, seguí con Claude si te alcanza o instalá Codex si querés usarlo. Reinstalar Bridge no instala Codex.
-4. Pedile al asistente local que consulte los proyectos disponibles y retome el tuyo. Si falta la herramienta, revisá primero la sesión y la fila de esa app. Para actualizar Bridge podés volver a ejecutar el instalador de la misma versión o una posterior en la misma cuenta y carpeta. Conservá los proyectos y las conexiones anteriores.
-
-El orden también puede ser inverso. El asistente debe distinguir configuración local, acceso efectivo en el chat y acceso remoto del Dot o Artifact.
+- Conservá el contexto en este chat. No le pidas al usuario trasladar resultados entre aplicaciones.
 
 ## ¿En qué aplicación sigo?
 
@@ -56,24 +53,13 @@ Seguí en el chat actual mientras pueda resolver el paso. El asistente debe deci
 |---|---|
 | Definir el objetivo o los campos | En el chat donde empezaste. |
 | Buscar un proyecto | En cualquier sesión que pueda consultar Bridge Projects. Si devuelve cero, la conexión funciona y ese perfil no tiene proyectos. |
-| Leer archivos o ejecutar una tarea en tu notebook | En una sesión local autorizada. Si ya configuraste Codex, abrí **Esta computadora** y elegí la carpeta de trabajo. Si Claude ya tiene el acceso necesario, seguí ahí. |
+| Trabajar en la notebook | En el cliente local autorizado que ya uses. Si el usuario pide sumar otra app, conectá solo esa fila. |
 | Configurar un Dot o asignarle una tarea | En [Dots de ChatGPT](https://chatgpt.com/dots). Reutilizá el que ya tengas si sirve. |
 | Abrir o modificar un Artifact | En Claude, sobre una copia. Si ya conocés sus campos, podés preparar las instrucciones sin cambiar de chat. |
 
-### Ejemplo · entré por ChatGPT y ya configuré Codex
-
-Si ChatGPT no puede consultar tu proyecto, en **Codex → Esta computadora** pegá lo siguiente.
-
-> Usá list_projects de Bridge Projects en modo lectura. Decime si respondió y cuántos proyectos hay. Si falta la herramienta, indicá el bloqueo exacto. No reinstales ni cambies nada.
-
-Si responde, seguí con el proyecto en esa sesión. Si no aparece la herramienta, revisá la configuración de ese cliente antes de cambiar de aplicación. No hace falta activar control total del equipo.
-
 ### Ejemplo · tengo un Artifact y me falta el Dot
 
-1. Describí en tu chat qué dato necesita el Artifact. Solo si hace falta inspeccionarlo, pedile a Claude los nombres de los campos y un ejemplo ficticio.
-2. Pedí al chat actual un mensaje listo para el Dot. En [ChatGPT](https://chatgpt.com/dots) elegí tu Dot o seguí la configuración disponible en tu cuenta.
-3. Pegá el mensaje. Por ejemplo, «Prepará un evento ficticio con nombre, fecha y fuente. Informame si podés ver el proyecto real. No escribas ni apruebes nada».
-4. Conservá el borrador si falta acceso remoto. Pasá a Claude cuando necesites adaptar una copia del Artifact.
+En Claude, identificá con el usuario qué información necesita el Artifact. Si ya la conocés, conservá sus campos. Prepará la tarea del Dot ahí mismo. Si existe un Dot adecuado, reutilizalo. Solo se necesita entrar en ChatGPT para acciones propias de la cuenta que no se puedan realizar desde la sesión actual. Si falta el transporte remoto, mantené la tarea como borrador. Evitá usar al usuario como mensajero entre aplicaciones.
 
 ### Cómo saber si ya funciona con tu Artifact
 
@@ -94,16 +80,16 @@ El proyecto de Bridge define qué información querés compartir. Un proyecto va
 | Ambos | Conservá los dos. Pedí que comparen los campos y revisen los permisos de cada lado. |
 | No estás seguro | Pedí un chequeo de solo lectura. Si el chat no ve la otra cuenta, te preguntará qué existe. |
 
-**Si usás Claude Desktop para guiarte**, leé esto antes de cerrarlo. Salí desde el ícono junto al reloj, elegí **Conectar** junto a Claude Desktop en Bridge Projects y volvé a abrir Claude. Pedile que busque tu proyecto. No hace falta dar control completo del equipo. Una configuración local no confirma acceso desde el Dot o el Artifact.
+**Si ya usás Claude Desktop**, seguí en Claude. La configuración del cliente no acredita acceso desde un Artifact.
 
 ## Elegí solo lo que te falta
 
 ### Windows de 64 bits · Instalación local recomendada
 
-[Descargar Bridge Projects 0.1.0 para Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe) · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt)
+[Descargar Bridge Projects 0.1.5 para Windows](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe) · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt)
 
 1. Abrí el instalador. Incluye el servidor MCP, la Skill, Python y **Revisar propuestas**. La descarga es pública. Windows puede mostrar una advertencia porque el archivo carece de firma digital.
-2. En **Bridge Projects**, elegí la aplicación que querés configurar y tocá **Conectar**. Si usás Claude Desktop, cerralo primero. Volvé a abrir la aplicación elegida.
+2. Si usás Claude Desktop, tocá **Conectar Claude Desktop** una vez. Si está abierto, salí desde el ícono junto al reloj y dejá Bridge abierto. Cuando indique que está configurado, reabrí Claude y preguntá «¿Cómo está Bridge?».
 3. Describí el proyecto en tu asistente local. Para aprobar o rechazar, abrí **Revisar propuestas** desde el escritorio.
 
 Si ya tenés el proyecto, pedí que lo busque. Una conexión local no habilita automáticamente un Dot de ChatGPT ni un Artifact de Claude.
@@ -131,10 +117,10 @@ Respond in the user's language. First say what this session can actually do, whi
 
 1. Identify the immediate task. Discuss goals, draft a schema or interpret an example in the current chat. For Bridge data, inspect the tools of THIS session. If list_projects is available and a lookup is requested, use it read-only. Match the requested name only, then get_project. An empty result means zero in this profile. An error or missing tool means unknown. A successful lookup proves access here only. Never substitute a demo tool. Never send a working client elsewhere for the same lookup.
 2. For a local file or installation, check if this task runs on the user's intended computer with permission for the selected folder. A cloud terminal, shared file, screenshot or repository checkout is insufficient. If local and authorized, do the smallest relevant read-only check there. If the current client lacks the tool, use evidence about available local clients. A configured client is a candidate, not a verified connection.
-3. If Codex is already configured on the target notebook, use Codex → Esta computadora for local work. If a connected Dot can hand off a local task to an authorized project, offer that route. If Claude Desktop or Claude Code already has the necessary access, stay there. Otherwise ask one short question about the available local client only when needed. Offer the matching installer only for a confirmed missing installation. If installation is prohibited, stay in planning mode.
+3. Stay in the current chat. Never redirect Claude users to Codex for setup. First call bridge_status if available. Read version, configuration and counts directly. For the Windows installer compare with the current release linked in START-HERE.md. If bridge_status is missing, use list_projects read-only when available. Missing tools alone do not prove a missing installation. An authorized local agent can read the installed executable version and use the current bridge-projects-mcp.exe --status. Never request screenshots, pasted logs or secrets. If an update is needed, use only the current public Windows release after verifying its checksum. Never downgrade.
 4. Keep the Bridge project, Dot, Artifact and each runtime's access separate. Use observed, reported, missing or unknown. Ask only about missing facts relevant to this step. Neither a local project count nor installed apps show which cloud objects exist. Local-only work needs neither a Dot nor an Artifact.
 5. Existing Artifact only: preserve it. If fields are known, prepare the Dot prompt here. If only Claude can inspect the original, ask for its fields or a fictitious example, never the whole private file. Configure a Dot at https://chatgpt.com/dots if available. Existing Dot only: preserve it and prepare the private Artifact prompt here. Move to Claude when opening, creating or editing the Artifact. Both: reuse them and map fields on a copy. Neither: agree on the goal and minimum fields here before creating anything.
-6. Switch only if the next operation requires the other app. State the missing capability, destination, exact text to paste, expected result and what to return. Include only known progress and agreed fields, no paths, credentials or private records. Example for a local check: “En esta computadora, usá list_projects de Bridge Projects en modo lectura. Si falta la herramienta, informá el bloqueo. No instales ni modifiques nada. Devolvé solo el estado y la cantidad.” Never claim to have transferred a session without evidence.
-7. For actual remote use, check the Dot and the Artifact runtime separately. A desktop client does not confer remote access. If the connector is missing, identify that gap, keep any draft unsaved and stop. Do not rerun synthetic pilots. Human review stays outside MCP. Before asking the user to quit Claude Desktop, leave restart instructions including the system tray, Connect in Bridge Projects and the exact lookup to resume. Never close the controlling app yourself.
+6. Resolve the issue in this client. If blocked, state the exact missing access. Keep the user in Claude for local setup. Retry only the affected read after a fix. Never repeat writes automatically. Do not imply that you can transfer a conversation or see a remote account.
+7. For actual remote use, check the Dot and the Artifact runtime separately. A desktop client does not confer remote access. If the connector is missing, identify that gap, keep any draft unsaved and stop. Do not rerun synthetic pilots. Human review stays outside MCP. For first setup in Windows choose Connect Claude Desktop. Leave Bridge open while the user quits Claude via the tray. After reopening Claude, use bridge_status. Never close the controlling app yourself.
 
 [Estado y próximas tareas](https://github.com/cesarriat/dot-artifact-bridge/blob/main/STATUS.md) · [Plan de distribución y conectores](https://github.com/cesarriat/dot-artifact-bridge/blob/main/docs/DISTRIBUTION.md)

@@ -8,29 +8,25 @@
 
 One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
-## Step 1 · Copy this message into a new Claude chat
+## Start in Claude Desktop
 
-You can start before installing anything. Copy the entire block into Claude or use it in ChatGPT. [Guía y mensaje en español](README.es.md).
+Already connected? Ask **“How is Bridge?”** The Windows app includes a read-only status tool. Stay in this chat. If you need help getting started, share the [guide](START-HERE.md) once.
 
 ```text
-I want to connect a ChatGPT Dot to a Claude Artifact.
-Project repository: https://github.com/cesarriat/dot-artifact-bridge
-Read https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md and check STATUS.md in the repo. Tell me if you cannot open them.
-
-Explain with one example what they could do together. Ask what I want to achieve and what I already have. Let me answer in my own words, including “nothing yet”. If you can see my Artifacts, help me pick one. Otherwise ask only for a name or description. Never assume access.
-
-Guide me one step at a time. Reuse existing work. Check available tools read-only before suggesting installation. If something fails, diagnose it, make only authorized fixes and retest just that step. Avoid duplicate records and repeated pilots. If I need another app, tell me where to go and give me a message to paste. Never ask for keys or approve on my behalf.
+Help me connect a Dot to an Artifact in this chat.
+Read https://raw.githubusercontent.com/cesarriat/dot-artifact-bridge/main/START-HERE.md
+Use bridge_status if available. Reuse my project and ask only for missing information.
+Complete authorized steps and check results directly. Do not request screenshots, keys or copied output.
+Explain missing access. Keep me in this client and skip past pilots.
 ```
 
-**Step 2 · Answer naturally.** For example, “I already have a budgeting Artifact. I want a Dot to find prices and let me decide which ones to use.” The next step depends on your answer.
+### Windows 0.1.5 · first install or upgrade
 
-### Local download if needed
+**[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/BridgeProjects-0.1.5-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.5/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
 
-**[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
+Upgrade older versions in the same Windows account. If needed, click **Connect Claude Desktop**, quit Claude from the tray and leave Bridge open. Reopen Claude when configured.
 
-The public 0.1.0 installer still shows the original purple icon. If Bridge Projects is already installed, open it and connect only the additional app.
-
-Version 0.1.0 includes the Skill, a local MCP server and the **Review proposals** window. The download requires no GitHub account. The installer is unsigned. Automatic setup for a Dot and an Artifact on your own project is still in development.
+Version 0.1.5 includes the Skill, a local MCP server and the **Review proposals** window. The download requires no GitHub account. The installer is unsigned. Automatic setup for a Dot and an Artifact on your own project is still in development.
 
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
@@ -38,7 +34,7 @@ Version 0.1.0 includes the Skill, a local MCP server and the **Review proposals*
 
 Optional local example. Skip it if you already have a project.
 
-1. Install Bridge Projects. If already installed, open it and reuse your connection.
+1. Use your existing 0.1.5 installation or update an older version.
 2. Choose a supported local client, select **Connect** and reopen the client.
 3. Ask it to “Find my AI Events Radar project. If missing, create it with name, date and source fields. Propose one fictional test event and leave it pending.”
 4. Approve or reject the entry in **Review proposals**. Ask the same client to list published records.
