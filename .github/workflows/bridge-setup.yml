@@ -22,7 +22,7 @@ jobs:
           $dir = Join-Path $env:RUNNER_TEMP 'bridge-plugin'
           [IO.Compression.ZipFile]::ExtractToDirectory("$pwd/downloads/bridge-projects-local.plugin",$dir)
           foreach ($file in '.claude-plugin/plugin.json','.mcp.json') {
-            if ((Get-FileHash "$dir/$file").Hash -ne (Get-FileHash "plugins/bridge-projects-local/$file").Hash) { throw 'Plugin drift' }
+            if ((Get-Content "$dir/$file" -Raw).Replace("`r`n","`n") -cne (Get-Content "plugins/bridge-projects-local/$file" -Raw).Replace("`r`n","`n")) { throw 'Plugin drift' }
           }
           $plan = ./scripts/Install-Bridge.ps1 | ConvertFrom-Json
           $plan

@@ -9,6 +9,7 @@ function Get-BridgePlan($installed, $target, $policy, $signed) {
     return 'install'
 }
 function Get-BridgePolicy {
+    if ((Get-CimInstance Win32_OperatingSystem).ProductType -in @(2,3)) { return 'NotApplicable' }
     if ([Environment]::OSVersion.Version.Build -lt 22000) { return 'NotApplicable' }
     try {
         $value = [string](Get-MpComputerStatus -ErrorAction Stop).SmartAppControlState
