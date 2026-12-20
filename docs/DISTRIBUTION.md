@@ -2,7 +2,7 @@
 
 [Estado actual y siguiente tarea](../STATUS.md) · Este documento detalla el plan técnico y los antecedentes.
 
-## Ruta vigente · 18 de diciembre de 2026
+## Ruta vigente · 20 de diciembre de 2026
 
 El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con su aplicación, describe lo que quiere intercambiar y conserva el control sobre cada publicación.
 
@@ -12,9 +12,9 @@ El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con s
 | 2 | Entrada desde cualquier chat | Guía única con rutas según cliente, instalación previa y objetivo. |
 | 3 | Skill | Instrucciones de detección incluidas en la Skill, el plugin y la extensión. El comportamiento conversacional depende del cliente. |
 | 4 | Instalación conjunta | [Windows x64 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/bridge-projects-v0.1.0) · [33 pruebas por sistema y ciclo de instalación en Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50214390895). Clientes simulados. Pendientes firma digital, instalador conjunto para Mac y conexión en clientes reales desde este paquete. |
-| 5 | Conectores | Pendiente para proyectos propios. Ver el alcance debajo. |
-| 6 | Portada | Después del instalador, simplificar los README y mantener ejemplos, economía y enlaces técnicos. |
-| 7 | Directorios | Según compatibilidad y revisión de cada proveedor. La descarga directa permanece disponible. |
+| 5 | Conectores | En curso. Cola local en código fuente. Falta la vinculación remota desde el instalador. |
+| 6 | Portada | Completada en ambos idiomas. Descarga directa, alcance, casos, economía y enlaces técnicos. |
+| 7 | Directorios | Requisitos revisados. Sin envío ni aprobación documentados. |
 
 ## 5. Automatizar conectores para proyectos propios
 
@@ -57,6 +57,14 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_*project*.py'
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_*event*.py'
 python scripts/package_onboarding.py --check
 ```
+
+### Directorios oficiales
+
+Revisión del 20 de diciembre de 2026. La descarga de GitHub y el catálogo propio de Claude Code se mantienen disponibles de forma independiente.
+
+- **Claude.** El [directorio de conectores](https://claude.com/docs/connectors/building/submission) dejó de aceptar MCPB locales independientes. Preparar una carpeta de plugin con servidor local y Skill de Projects. El [catálogo actual](../.claude-plugin/marketplace.json) ofrece `bridge-onboarding`, que solo guía la instalación. Evitar enviar ese paquete como si incluyera Projects. Revisar manifiesto, licencia, README, instalación y permisos según la [lista oficial](https://claude.com/docs/plugins/pre-submission-checklist). Validar la carpeta con Claude Code y después desde el [portal](https://claude.ai/directory/manage). [La validación precede al envío](https://claude.com/docs/plugins/submit). La aprobación y publicación requieren evidencia independiente.
+- **OpenAI.** La [ruta de escritorio con MCP local](https://developers.openai.com/plugins/deploy/desktop-only) exige ser socio aprobado para enviar el plugin. No consta esa habilitación. Mantener la instalación directa y separar la elegibilidad del funcionamiento del complemento privado.
+- **Registro.** Para cada proveedor guardar versión, carpeta y commit, resultado de validación, fecha de envío, decisión y URL pública cuando corresponda. Una publicación en un directorio tampoco acredita que un Dot y un Artifact compartan acceso al servidor.
 
 ## Antecedentes y pilotos · 16 de diciembre de 2026
 

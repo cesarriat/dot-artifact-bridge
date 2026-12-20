@@ -6,51 +6,48 @@
 [![Comunidad](https://img.shields.io/badge/Comunidad-Comentarios-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Web](https://img.shields.io/badge/Autor-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
-Un Dot prepara ejercicios de inglés. Practicás en un Artifact de Claude y, con tu permiso, el resultado vuelve al Dot para preparar la próxima práctica. El Bridge guarda las propuestas y separa la revisión humana de la publicación.
+Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprobado. En English Journey, un Dot preparó ejercicios y un Artifact de Claude devolvió los errores del alumno para adaptar la siguiente práctica.
 
-**[Tengo un proyecto propio](docs/PROJECTS.md) · [Quiero ver la demo de inglés](docs/START.md) · [Próximos pasos](docs/DISTRIBUTION.md)**
+**[Descargar Bridge Projects para Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Guía para tu proyecto](START-HERE.md) · [Estado](STATUS.md)
 
-Bridge Projects permite configurar campos por conversación y guardar propuestas en tu equipo. La revisión gráfica y la conexión automática con un Dot y un Artifact siguen pendientes.
+La versión 0.1.0 incluye la Skill, el servidor MCP local y la ventana **Revisar propuestas**. Se descarga sin cuenta de GitHub y todavía no tiene firma digital. La conexión automática con un Dot y un Artifact para tu proyecto sigue en desarrollo.
 
 ![Diagrama animado del intercambio](assets/bridge-flow-es.gif)
+
+## Inicio rápido
+
+1. Instalá Bridge Projects. Si ya está instalado, abrilo y reutilizá tu conexión.
+2. Seleccioná un cliente local compatible, tocá **Conectar** y volvé a abrir ese cliente.
+3. Pedile «Buscá mi proyecto Radar de eventos de IA. Si no existe, crealo con nombre, fecha y fuente. Proponé un evento ficticio de prueba y dejalo pendiente».
+4. En **Revisar propuestas**, aprobá o rechazá el dato. Pedile al mismo cliente que consulte lo publicado.
+
+[Otros sistemas y proyectos](docs/PROJECTS.md) · [Demo de inglés](docs/START.md) · [Arquitectura para equipos en fase alfa](docs/CONNECTED.md)
 
 ## English Journey en la práctica
 
 En la primera sesión acertamos **2 de 10**. Tras aprobar el resumen, el Dot creó ocho ejercicios con frases nuevas para los verbos fallados y agregó dos verbos. El Artifact importó el refuerzo.
 
-| Recorrido | Evidencia disponible |
-|---|---|
-| [Ejercicios adaptativos](docs/EVIDENCE.md) | Piloto personal en vivo. [Cómo se hizo](docs/GUIDE.es.md). |
-| [Dot → Bridge → Artifact → Dot](docs/CROSS-VENDOR-PILOT.md) | Intercambio MCP privado con datos sintéticos y dos aprobaciones. |
-| [Aviso autónomo del Dot](assets/evidence/dot-mcp-event-live-2026-12-11.webp) | El operador emitió un evento de prueba. El Dot avisó sin sondeo. |
-| [Aprobación → evento → Dot](docs/PUBLICATION-PILOT.md) | El operador reportó una prueba privada con datos sintéticos. Al aprobar el resumen, el Bridge emitió un evento y el Dot informó el ID del evento, el registro y la secuencia 2 sin otro pedido. |
-| [Edición para equipos](docs/CONNECTED.md) | Alfa con PostgreSQL. Identidad y receptor externos simulados en las pruebas. |
+[Práctica adaptativa](docs/EVIDENCE.md) · [Captura del aviso tras emitir el evento a mano en v0.6](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Aviso automático v0.7](docs/PUBLICATION-PILOT.md)
 
-**Qué muestra la captura.** En v0.6 el operador emitió la señal de prueba a mano. En [v0.7](docs/PUBLICATION-PILOT.md), aprobar el resumen disparó el aviso automáticamente. Las dos aprobaciones siguieron en manos del operador.
+En el piloto privado v0.7 con datos sintéticos, el operador informó que al aprobar el resumen se disparó el aviso al Dot. El instalador público cubre el flujo local.
 
-## Inicio rápido · demo de inglés
+## Casos de uso — de lo implementado a lo potencial
 
-Para un proyecto propio, [empezá con Bridge Projects](docs/PROJECTS.md).
+### 1. Arandu Legal · piloto sintético
 
-**Si usás Claude Code o Codex**, [descargá Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extraé el ZIP completo y abrí `setup-windows.cmd` en Windows. Elegí Codex CLI, Claude Code o solo preparar. Requiere Python 3.12+, acceso a paquetes de Python y el cliente elegido. También podés pasarle este pedido a tu asistente local.
+Si un organismo cambia la página donde publica una norma paraguaya, el Dot puede proponer una nueva fuente. Un revisor comprueba el documento, la fecha y su vigencia antes de que el Artifact lo use en una explicación con citas. El ensayo empleó un documento ficticio. Una noticia solo sirve como pista.
 
-> Revisá https://github.com/cesarriat/dot-artifact-bridge y docs/INSTALL.md. Si ya tengo una conexión operativa, conservala. Si necesito una instalación nueva, instalá Bridge Local para este cliente. Verificá el acceso en modo lectura, sin abrir túneles ni aprobar registros.
+### 2. Outfit IA · integración propuesta
 
-El instalador prepara una base de prueba, el servidor MCP local y un plugin con la Skill. **Si ya tenés servidor**, podés usar solamente la Skill o el plugin de orientación. [Guía de instalación](docs/INSTALL.md).
+Al [asistente de vestuario](https://github.com/All-Aideas/outfit) le falta una prenda para completar un conjunto. Con permiso, comparte categoría, presupuesto y mercado. El Dot propone ofertas con precio, moneda, fecha y enlace. El usuario elige cuáles simular en el Artifact sin enviar fotos del placard ni comprar automáticamente.
 
-**Claude Code desde la carpeta extraída**
+### 3. English Journey · piloto en vivo
 
-```sh
-python -I scripts/setup_bridge.py --client claude
-```
+El alumno acierta *iron out* y *phase out*. Los ocho verbos restantes vuelven en frases nuevas, junto con *flag up* y *step in*. Se conserva el resumen aprobado, sin compartir respuestas personales. Para ampliar el material, usar ejercicios originales y fuentes con derechos de reutilización comprobados.
 
-Instala `bridge-local@cesarriat-local` con un MCP local. El catálogo de GitHub ofrece `bridge-onboarding` para orientación, sin servidor. [Pasos y permisos](deploy/setup-plan.json).
+### 4. Ventas sin documentación · propuesta
 
-**Alcance verificado.** Codex CLI en Linux descubrió las cinco herramientas locales. El autor reportó una instalación en Linux con Claude Code 2.1.346, una Skill y un servidor MCP. Queda verificar la sesión autenticada de Claude y la instalación en Windows. Conectar un Dot y un Artifact en la nube requiere autorizar cada conexión por separado. [Piloto privado](docs/PUBLICATION-PILOT.md).
-
-**Empresas.** Usá una instancia de la organización con identidad, permisos por proyecto y auditoría. La [arquitectura empresarial](docs/CONNECTED.md) está en evaluación. Conservá los datos reales fuera del piloto.
-
-[Captura del aviso real](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Guía técnica y pruebas](docs/GUIDE.es.md) · [Hoja de ruta](docs/DISTRIBUTION.md)
+“¿Cuánto vendimos por sucursal el mes pasado, descontando devoluciones?” El Dot propone un diccionario a partir de esquemas y ejemplos autorizados. Una persona valida qué significa una venta neta. El Artifact genera una consulta SQL parametrizada para revisar. La ejecución requeriría una conexión de solo lectura y límites de filas.
 
 ## El problema
 
@@ -73,6 +70,20 @@ El alumno termina una práctica en Claude. ¿Cómo recibe el Dot los errores exa
 Si ya pagás ambos planes, el costo adicional de suscripción puede ser cero. Si solo tenés Claude Pro, sumar Plus agrega USD 20 al mes en este ejemplo. Frente a USD 100, la diferencia nominal es USD 60 antes de impuestos, infraestructura, mantenimiento y revisión. Las opciones ofrecen capacidades distintas.
 
 **USD 20 es el precio del abono.** No representa un saldo de API ni revela el costo interno por token. Sin datos de costos del proveedor no podemos afirmar que el plan esté subsidiado. Compará costo por tarea aprobada y porcentaje de tareas completadas dentro de cuota. [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Pro y Duet](https://claude.com/pricing) · [Modelo económico](docs/ARCHITECTURE.md#economic-rationale).
+
+## Cuándo conviene — y cuándo no
+
+| Situación | Elección razonable |
+|---|---|
+| Datos que cambian con frecuencia, fuentes heterogéneas, excepciones, varias aplicaciones que reutilizan evidencia | Bridge + agente + consumidor, con actualización incremental y revisión |
+| Tarea puntual, resumen de un PDF, pregunta sencilla o búsqueda ocasional | Solo chat/Dot/Artifact. Un Bridge agrega fricción |
+| Una fuente estable con API documentada y transformación predecible | Script/API + aplicación. No hace falta un agente |
+| Tutorial o herramienta con contenido estático | Solo Artifact o aplicación convencional |
+| Muy bajo volumen y API económica, o un único proveedor ya cubre el flujo | Un plan o API directa puede costar menos |
+| Servicio crítico, alta concurrencia, tiempo real estricto o un SLA contractual | Backend y APIs autorizadas con infraestructura y controles. No depender de cuotas personales |
+| Datos sensibles, permisos no verificables o transferencia prohibida | No integrar hasta resolver gobernanza. Considerar procesamiento local |
+| Fuentes no autorizadas, sin evidencia verificable, o alta incertidumbre legal | No automatizar publicación. Revisión especializada o descartar |
+| No se puede mantener un contrato de datos, revisión o autenticación | Simplificar. Dos modelos conectados no solucionan la gobernanza |
 
 ## Arquitectura multiproyecto: un Bridge, muchas aplicaciones
 
@@ -100,38 +111,6 @@ flowchart TD
 | **Bridge** | Conserva los datos, valida, coordina y controla los permisos. |
 | **Plugin o complemento** | Empaqueta las capacidades para que los usuarios puedan instalarlas fácilmente. |
 | **MCP Events** | Avisa al Dot cuando se publica un resumen aprobado. [Piloto privado](docs/PUBLICATION-PILOT.md). |
-
-## Casos de uso — de lo implementado a lo potencial
-
-### 1. Arandu Legal · piloto sintético
-
-Si un organismo cambia la página donde publica una norma paraguaya, el Dot puede proponer una nueva fuente. Un revisor comprueba el documento, la fecha y su vigencia antes de que el Artifact lo use en una explicación con citas. El ensayo empleó un documento ficticio. Una noticia solo sirve como pista.
-
-### 2. Outfit IA · integración propuesta
-
-Al [asistente de vestuario](https://github.com/All-Aideas/outfit) le falta una prenda para completar un conjunto. Con permiso, comparte categoría, presupuesto y mercado. El Dot propone ofertas con precio, moneda, fecha y enlace. El usuario elige cuáles simular en el Artifact sin enviar fotos del placard ni comprar automáticamente.
-
-### 3. English Journey · piloto en vivo
-
-El alumno acierta *iron out* y *phase out*. Los ocho verbos restantes vuelven en frases nuevas, junto con *flag up* y *step in*. Se conserva el resumen aprobado, sin compartir respuestas personales. Para ampliar el material, usar ejercicios originales y fuentes con derechos de reutilización comprobados.
-
-### 4. Ventas sin documentación · propuesta
-
-“¿Cuánto vendimos por sucursal el mes pasado, descontando devoluciones?” El Dot propone un diccionario a partir de esquemas y ejemplos autorizados. Una persona valida qué significa una venta neta. El Artifact genera una consulta SQL parametrizada para revisar. La ejecución requeriría una conexión de solo lectura y límites de filas.
-
-## Cuándo conviene — y cuándo no
-
-| Situación | Elección razonable |
-|---|---|
-| Datos que cambian con frecuencia, fuentes heterogéneas, excepciones, varias aplicaciones que reutilizan evidencia | Bridge + agente + consumidor, con actualización incremental y revisión |
-| Tarea puntual, resumen de un PDF, pregunta sencilla o búsqueda ocasional | Solo chat/Dot/Artifact. Un Bridge agrega fricción |
-| Una fuente estable con API documentada y transformación predecible | Script/API + aplicación. No hace falta un agente |
-| Tutorial o herramienta con contenido estático | Solo Artifact o aplicación convencional |
-| Muy bajo volumen y API económica, o un único proveedor ya cubre el flujo | Un plan o API directa puede costar menos |
-| Servicio crítico, alta concurrencia, tiempo real estricto o un SLA contractual | Backend y APIs autorizadas con infraestructura y controles. No depender de cuotas personales |
-| Datos sensibles, permisos no verificables o transferencia prohibida | No integrar hasta resolver gobernanza. Considerar procesamiento local |
-| Fuentes no autorizadas, sin evidencia verificable, o alta incertidumbre legal | No automatizar publicación. Revisión especializada o descartar |
-| No se puede mantener un contrato de datos, revisión o autenticación | Simplificar. Dos modelos conectados no solucionan la gobernanza |
 
 ## Documentación y comunidad
 

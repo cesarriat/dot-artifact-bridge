@@ -6,51 +6,48 @@
 [![Feedback](https://img.shields.io/badge/Community-Feedback-orange)](https://github.com/cesarriat/dot-artifact-bridge/issues)
 [![Website](https://img.shields.io/badge/Author-C%C3%A9sar%20Riat-black)](https://cesarriat.com)
 
-A Dot prepares English exercises. You practice in a Claude Artifact and choose whether to send your results back for the next lesson. The Bridge stores proposals and keeps human review separate from publication.
+One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
-**[Use my own project](docs/PROJECTS.md) · [Explore the English demo](docs/START.md) · [Roadmap](docs/DISTRIBUTION.md)**
+**[Download Bridge Projects for Windows x64](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/BridgeProjects-0.1.0-Windows.exe)** · [SHA-256](https://github.com/cesarriat/dot-artifact-bridge/releases/download/bridge-projects-v0.1.0/SHA256SUMS.txt) · [Project guide](START-HERE.md) · [Status](STATUS.md)
 
-Bridge Projects lets you describe fields in conversation and save local proposals. Graphical review and automatic Dot and Artifact setup remain pending.
+Version 0.1.0 includes the Skill, a local MCP server and the **Review proposals** window. The download requires no GitHub account. The installer is unsigned. Automatic setup for a Dot and an Artifact on your own project is still in development.
 
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
+
+## Quick start
+
+1. Install Bridge Projects. If already installed, open it and reuse your connection.
+2. Choose a supported local client, select **Connect** and reopen the client.
+3. Ask it to “Find my AI Events Radar project. If missing, create it with name, date and source fields. Propose one fictional test event and leave it pending.”
+4. Approve or reject the entry in **Review proposals**. Ask the same client to list published records.
+
+[Other platforms and projects](docs/PROJECTS.md) · [English demo](docs/START.md) · [Team architecture in alpha](docs/CONNECTED.md)
 
 ## English Journey in practice
 
 The first session scored **2 out of 10**. After a reviewer approved the summary, the Dot wrote eight new sentences for the missed verbs and added two new verbs. The Artifact imported the follow-up lesson.
 
-| Workflow | Available evidence |
-|---|---|
-| [Adaptive exercises](docs/EVIDENCE.md) | Live personal pilot. [How it worked](docs/GUIDE.md). |
-| [Dot → Bridge → Artifact → Dot](docs/CROSS-VENDOR-PILOT.md) | Private MCP exchange with synthetic data and two approvals. |
-| [Automatic Dot notification](assets/evidence/dot-mcp-event-live-2026-12-11.webp) | An operator emitted a test event. The Dot notified the user without polling. |
-| [Approval → event → Dot](docs/PUBLICATION-PILOT.md) | The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt. |
-| [Team deployment](docs/CONNECTED.md) | PostgreSQL alpha. Tests simulate external identity and webhook services. |
+[Adaptive practice](docs/EVIDENCE.md) · [Manually triggered v0.6 notification](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Automatic v0.7 notification](docs/PUBLICATION-PILOT.md)
 
-**Two different triggers.** The screenshot shows the manual v0.6 test signal. In the [v0.7 run](docs/PUBLICATION-PILOT.md), local review triggered delivery automatically. Both publication decisions stayed with the operator.
+In the private v0.7 pilot with synthetic data, the operator reported that approving the summary triggered the Dot notification. The public installer covers the local workflow.
 
-## Quick start
+## Use cases — existing applications and potential integrations
 
-For your own project, [start with Bridge Projects](docs/PROJECTS.md). The following steps install the English demo.
+### 1. Arandu Legal · synthetic pilot
 
-**For Claude Code or Codex**, [download Bridge Local](https://github.com/cesarriat/dot-artifact-bridge/raw/refs/heads/main/downloads/bridge-local.zip), extract the entire ZIP and open `setup-windows.cmd` on Windows. Choose Codex CLI, Claude Code or prepare only. You need Python 3.12+, access to Python packages and the selected client. Alternatively, ask your local assistant to do this.
+When a Paraguayan agency moves a legal document, the Dot can propose a new source. A reviewer checks the document, date and legal status before the Artifact uses it in a cited explanation. The pilot used a fictional document. A news story is only a lead.
 
-> Inspect https://github.com/cesarriat/dot-artifact-bridge and docs/INSTALL.md. Keep any working connection. If a fresh installation is needed, install Bridge Local for this client. Verify read access without opening tunnels or approving records.
+### 2. Outfit IA · proposed integration
 
-Setup prepares a synthetic database, a local MCP server and a plugin with the Skill. **Already running a server?** Use only the Skill or guidance plugin. [Installation guide](docs/INSTALL.md).
+The [wardrobe assistant](https://github.com/All-Aideas/outfit) identifies a missing garment. With permission it shares the category, budget and market. The Dot proposes offers with price, currency, timestamp and link. The user chooses which options to preview in the Artifact without uploading wardrobe photos or buying anything automatically.
 
-**Claude Code from the extracted directory**
+### 3. English Journey · live pilot
 
-```sh
-python -I scripts/setup_bridge.py --client claude
-```
+The learner gets *iron out* and *phase out* right. The eight missed verbs return in new sentences alongside *flag up* and *step in*. The approved summary travels without personal answers. Further lessons should use original exercises and material with verified reuse rights.
 
-Installs `bridge-local@cesarriat-local` with one local MCP server. The GitHub catalog offers `bridge-onboarding` for guidance only. [Steps and permissions](deploy/setup-plan.json).
+### 4. Undocumented sales system · proposed integration
 
-**Verified scope.** Codex CLI on Linux discovered five local tools. Claude Code 2.1.346 installation was reported on Linux with one Skill and one MCP server. An authenticated Claude session and Windows installation remain unverified. A cloud Dot and Artifact each require a separately authorized connection. [Private pilot](docs/PUBLICATION-PILOT.md).
-
-**Organizations.** Use an organization-controlled service with identity, project permissions and audit logs. The [enterprise architecture](docs/CONNECTED.md) is under evaluation. Keep real data out of the pilot.
-
-[Live notification screenshot](assets/evidence/dot-mcp-event-live-2026-12-11.webp) · [Technical guide and tests](docs/GUIDE.md) · [Roadmap](docs/DISTRIBUTION.md)
+“What were net sales by branch last month after returns?” The Dot proposes a dictionary from authorized schemas and examples. A reviewer confirms the definition of net sales. The Artifact drafts a parameterized SQL query for review. Execution would require read-only access and row limits.
 
 ## The problem
 
@@ -73,6 +70,20 @@ A learner finishes a lesson in Claude. How can a Dot use those exact mistakes in
 If you already subscribe to both plans, incremental subscription spending may be zero. Adding Plus to Pro costs another USD 20 in this example. Compared with USD 100 the nominal gap is USD 60 before tax, infrastructure, maintenance and review. Capabilities differ.
 
 **USD 20 is a subscription price.** It does not represent API credit or reveal internal cost per token. A subsidy cannot be inferred from that price. Compare cost per approved task and the share of tasks completed within quota. [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Pro and Duet](https://claude.com/pricing) · [Cost model](docs/ARCHITECTURE.md#economic-rationale).
+
+## When to use it — and when not to
+
+| Situation | Reasonable choice |
+|---|---|
+| Frequently changing data, heterogeneous sources, exceptions, multiple apps reusing evidence | Bridge + agent + consumer with incremental refresh and review |
+| One-off task, PDF summary, simple question or occasional lookup | Chat/Dot/Artifact alone. A bridge adds friction |
+| Stable documented API and predictable transformation | Script/API + app. No agent needed |
+| Static tutorial or utility | Artifact or conventional app alone |
+| Very low volume and inexpensive API, or a single provider covers the workflow | One plan or direct API may cost less |
+| Mission-critical service, high concurrency, strict real time or contractual SLA | Authorized APIs and a proper backend. Do not rely on personal quotas |
+| Sensitive data, unverifiable permissions or prohibited transfer | Do not integrate until governance is resolved. Consider local processing |
+| Unauthorized sources, unverifiable evidence or substantial legal uncertainty | Do not automate publication. Specialized review or discard |
+| No capacity to maintain data contracts, review or authentication | Simplify. Two connected models do not solve governance |
 
 ## Multi-project architecture: one bridge, many applications
 
@@ -100,38 +111,6 @@ flowchart TD
 | **Bridge** | Stores data, validates, coordinates and controls permissions. |
 | **Plugin / extension** | Packages capabilities for easy installation by users. |
 | **MCP Events** | Wakes the Dot when approved feedback is published. [Private pilot report](docs/PUBLICATION-PILOT.md). |
-
-## Use cases — existing applications and potential integrations
-
-### 1. Arandu Legal · synthetic pilot
-
-When a Paraguayan agency moves a legal document, the Dot can propose a new source. A reviewer checks the document, date and legal status before the Artifact uses it in a cited explanation. The pilot used a fictional document. A news story is only a lead.
-
-### 2. Outfit IA · proposed integration
-
-The [wardrobe assistant](https://github.com/All-Aideas/outfit) identifies a missing garment. With permission it shares the category, budget and market. The Dot proposes offers with price, currency, timestamp and link. The user chooses which options to preview in the Artifact without uploading wardrobe photos or buying anything automatically.
-
-### 3. English Journey · live pilot
-
-The learner gets *iron out* and *phase out* right. The eight missed verbs return in new sentences alongside *flag up* and *step in*. The approved summary travels without personal answers. Further lessons should use original exercises and material with verified reuse rights.
-
-### 4. Undocumented sales system · proposed integration
-
-“What were net sales by branch last month after returns?” The Dot proposes a dictionary from authorized schemas and examples. A reviewer confirms the definition of net sales. The Artifact drafts a parameterized SQL query for review. Execution would require read-only access and row limits.
-
-## When to use it — and when not to
-
-| Situation | Reasonable choice |
-|---|---|
-| Frequently changing data, heterogeneous sources, exceptions, multiple apps reusing evidence | Bridge + agent + consumer with incremental refresh and review |
-| One-off task, PDF summary, simple question or occasional lookup | Chat/Dot/Artifact alone. A bridge adds friction |
-| Stable documented API and predictable transformation | Script/API + app. No agent needed |
-| Static tutorial or utility | Artifact or conventional app alone |
-| Very low volume and inexpensive API, or a single provider covers the workflow | One plan or direct API may cost less |
-| Mission-critical service, high concurrency, strict real time or contractual SLA | Authorized APIs and a proper backend. Do not rely on personal quotas |
-| Sensitive data, unverifiable permissions or prohibited transfer | Do not integrate until governance is resolved. Consider local processing |
-| Unauthorized sources, unverifiable evidence or substantial legal uncertainty | Do not automate publication. Specialized review or discard |
-| No capacity to maintain data contracts, review or authentication | Simplify. Two connected models do not solve governance |
 
 ## Documentation and community
 

@@ -1,6 +1,6 @@
 # Dot Artifact Bridge · Estado para retomar
 
-**Actualizado el 19 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/5324dc81dcced81ebe2dc51e02341ab55d225c6b) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
+**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/ad2c3afcade193ee8eb1c5e3a233555e1c5488d5) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
@@ -25,10 +25,13 @@
 - [ ] **Firma en paralelo.** Evaluar elegibilidad para SignPath y preparar la solicitud con el titular. La solicitud y la firma siguen pendientes. Informar que el instalador actual carece de firma y respetar las políticas de cada equipo.
 - [ ] **Presentación.** Grabar 60–90 segundos de uso real. Identificar por separado el piloto privado, el instalador público y lo que siga pendiente. Preparar el texto de difusión.
 
+## Distribución
+
+- [x] **6 · Portadas.** [Español](README.es.md) e [inglés](README.md) abren con la descarga, el alcance local y un ejemplo. Se conservaron los GIF, los cuatro casos y la comparación económica.
+- [ ] **7 · Directorios oficiales.** [Requisitos revisados](docs/DISTRIBUTION.md#directorios-oficiales). Preparar la carpeta del plugin completo para Claude y validarla en el portal. En OpenAI falta confirmar elegibilidad para MCP local. Sin evidencia de envío ni aprobación. Conservar la descarga directa.
+
 ## Después
 
-6. Simplificar los README conservando los ejemplos, la comparación económica y los GIF.
-7. Evaluar primero el directorio de Claude y la elegibilidad de OpenAI. Guardar evidencia de cada envío y distinguirlo de la aprobación. Mantener la descarga directa.
 8. Preparar instalador unificado para Mac. Hoy existe la [ventana independiente para Apple Silicon](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/review-ui-v0.1.0).
 9. Dejar la miniweb y la arquitectura empresarial para otra etapa.
 
