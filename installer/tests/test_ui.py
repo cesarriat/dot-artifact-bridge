@@ -75,7 +75,7 @@ class Window(unittest.TestCase):
 
     def test_projects_and_previous_texts(self):
         texts = [w.cget("text") for w in self.window.rows["projects"]["detail"].winfo_children()]
-        self.assertEqual(texts, ["Todavía no hay proyectos. Pedile a tu asistente que cree uno; después aparecen acá."])
+        self.assertEqual(texts, ["Todavía no hay proyectos locales. Podés conservar tu Dot y tu Artifact si ya existen."])
         prev = [w.cget("text") for w in self.window.rows["previous"]["detail"].winfo_children()]
         self.assertEqual(prev, ["No hay instalaciones anteriores."])
 
