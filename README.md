@@ -30,6 +30,8 @@ Version 0.1.5 includes the Skill, a local MCP server and the **Review proposals*
 
 ![Animated diagram of the exchange](assets/bridge-flow-en.gif)
 
+**Why Bridge?** [Costs, integration time and consulting opportunities](#economics).
+
 ## Quick start
 
 Optional local example. Skip it if you already have a project.
@@ -51,13 +53,15 @@ In the private v0.7 pilot with synthetic data, the operator reported that approv
 
 ## Use cases — existing applications and potential integrations
 
-### 1. Arandu Legal · synthetic pilot
+### 1. Arandu Legal · source monitoring
+
+The inbox received an alert. Review confirmed that the Artifact needed no change. The operator reports daily transfer is configured.
 
 When a Paraguayan agency moves a legal document, the Dot can propose a new source. A reviewer checks the document, date and legal status before the Artifact uses it in a cited explanation. The pilot used a fictional document. A news story is only a lead.
 
 ### 2. Outfit IA · assisted delivery observed
 
-A second project reused Bridge. A test proposal reached human review. Scheduling was reported. Unattended delivery and an approved update at the destination remain to be observed.
+**Delivery test passed.** The Dot produced a fictitious A second project reused Bridge offer and Claude delivered it to the correct inbox for human review. The operator also reported a successful scheduled run. An approved real offer has yet to be observed in the Artifact.
 
 The [wardrobe assistant](https://github.com/All-Aideas/outfit) identifies a missing garment. With permission it shares the category, budget and market. The Dot proposes offers with price, currency, timestamp and link. The user chooses which options to preview in the Artifact without uploading wardrobe photos or buying anything automatically.
 
@@ -87,9 +91,65 @@ A learner finishes a lesson in Claude. How can a Dot use those exact mistakes in
 | API and custom automation | Usage-based | Control execution, measure work and process volume. |
 | Script + Artifact | 20 + operations | Predictable updates from stable sources. |
 
-If you already subscribe to both plans, incremental subscription spending may be zero. Adding Plus to Pro costs another USD 20 in this example. Compared with USD 100 the nominal gap is USD 60 before tax, infrastructure, maintenance and review. Capabilities differ.
+<a id="economics"></a>
+### The economics of reusing existing subscriptions
 
-**USD 20 is a subscription price.** It does not represent API credit or reveal internal cost per token. A subsidy cannot be inferred from that price. Compare cost per approved task and the share of tasks completed within quota. [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Pro and Duet](https://claude.com/pricing) · [Cost model](docs/ARCHITECTURE.md#economic-rationale).
+If you keep both plans for other reasons, adding one, two or three projects can cost **$0 in additional subscriptions** while capacity lasts. API charges scale with billable usage. Subscription spending can stay flat until you reach a limit.
+
+**Illustrative monthly USD scenario.** The baseline is an estimated $106 in API usage for two projects and $20 per plan. The difference is API spending minus both plans.
+
+| Monthly workload | Estimated API | Two plans with Bridge | Potential difference |
+| --- | ---: | ---: | ---: |
+| 25% | 26.50 | 40 | −13.50 |
+| 50% | 53 | 40 | 13 |
+| Baseline (100%) | 106 | 40 | 66 |
+| 2× | 212 | 40 | 172 |
+| 3× | 318 | 40 | 278 |
+| 5× | 530 | 40 | 490 |
+
+Under these assumptions, the costs intersect at about 38% of baseline volume. The projection holds rates and work per unit constant. Capacity at 2× or 5× is unknown. Taxes, infrastructure, maintenance and review are excluded. [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Claude limits](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Measurement guide](docs/COST-CHECK.md).
+
+### How much integration work could you save?
+
+For a small business keeping an app like Arandu Legal up to date, **avoided development hours may be worth more than token savings**.
+
+| Component | From scratch | With Bridge |
+| --- | --- | --- |
+| Interface | Design and build | Existing Artifact |
+| Research | Integrate an agent | Existing Dot |
+| Recurring runs | Configure a service | Scheduled tasks |
+| Storage | Implement persistence | Local SQLite |
+| Human review | Build a UI | Review proposals app |
+| Exchange | Custom integration | Bridge inbox |
+| Maintenance | Technical team | Operator with technical support |
+| Infrastructure | Computer or server | Existing laptop |
+
+At $30 per hour, a hypothetical 40-hour integration costs $1,200. A four-hour setup costs $120. That leaves a potential difference of **36 hours and $1,080** for equivalent scope.
+
+In the [author’s experience](docs/EVIDENCE.md#projects-2026-12-20), connecting Arandu Legal took 77 minutes and 15 messages. Outfit IA reused the installation and took about 22 minutes and 3 messages, **80% fewer messages**. These observations cover connecting existing apps. Building them from scratch remains unmeasured.
+
+### Where is Bridge most useful?
+
+The author’s ratings reflect frequency, reuse and the value of human review. They include proposed applications.
+
+| Use case | Rating | Reason |
+| --- | ---: | --- |
+| Legislative monitoring | 10/10 | Review changes before applying them |
+| Competitive intelligence | 10/10 | Track changes across competitors |
+| Public tenders | 10/10 | Classify opportunities and deadlines |
+| Local retail news | 10/10 | Match events to nearby stores |
+| Fuel prices | 9/10 | Compare regions and flag changes |
+| English tutor | 9/10 | Adapt exercises to mistakes |
+| Outfit IA | 8/10 | Match offers to recommended garments |
+| Sports tracking | 8/10 | Adjust plans to results |
+| Occasional questions | 2/10 | One conversation is enough |
+| Millions of transactions | 2/10 | Requires dedicated infrastructure |
+
+### A consulting opportunity for fuel retailers
+
+A Dot could research events, weather, municipal news and competitor activity. Bridge would store proposals by area. A commercial manager would review opportunities and a recurring task would update a map in the Artifact with approved information.
+
+The code remains [MIT licensed](LICENSE). Consultants can charge for customization, integration and maintenance within each service’s permissions, usage limits and commercial terms.
 
 ## When to use it — and when not to
 

@@ -11,12 +11,14 @@ El punto de entrada es [START-HERE.md](../START-HERE.md). La persona llega con s
 | 1 | Descarga pública | [Revisar propuestas 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/review-ui-v0.1.0). Windows y Mac Apple Silicon descargados sin sesión y comparados con los originales en [Actions](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50204337988). Sin firma digital. |
 | 2 | Entrada desde cualquier chat | Guía única con rutas según cliente, instalación previa y objetivo. |
 | 3 | Skill | Instrucciones de detección incluidas en la Skill, el plugin y la extensión. El comportamiento conversacional depende del cliente. |
-| 4 | Instalación conjunta | [Windows x64 0.1.0](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/bridge-projects-v0.1.0) · [33 pruebas por sistema y ciclo de instalación en Windows](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50214390895). Clientes simulados. Pendientes firma digital, instalador conjunto para Mac y conexión en clientes reales desde este paquete. |
-| 5 | Conectores | En curso. Cola local en código fuente. Falta la vinculación remota desde el instalador. |
+| 4 | Instalación conjunta | [Windows x64 0.1.5](https://github.com/cesarriat/dot-artifact-bridge/releases/tag/bridge-projects-v0.1.5) · [Pruebas](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50660042348). Firma e instalador conjunto para Mac pendientes. |
+| 5 | Conectores | [Entrega al buzón comprobada](EVIDENCE.md#projects-2026-12-20). Dos tareas configuradas según el operador. La ruta asistida depende del navegador y del equipo activo. |
 | 6 | Portada | Completada en ambos idiomas. Descarga directa, alcance, casos, economía y enlaces técnicos. |
 | 7 | Directorios | Requisitos revisados. Sin envío ni aprobación documentados. |
 
 ## 5. Automatizar conectores para proyectos propios
+
+**Decisión pendiente.** Evaluar con el titular, en privado, si la operación sin navegador ni notebook encendida será parte del proyecto o una implementación de consultoría. No iniciar el despliegue ni contratar infraestructura antes de esa decisión.
 
 **Punto de partida.** El [piloto privado v0.7](PUBLICATION-PILOT.md) ya completó propuesta del Dot, aprobación local, lectura y respuesta del Artifact, aprobación del resumen y aviso autónomo al Dot. Conservar esa evidencia sintética. No repetir los pilotos de Sheets, eco ni evento manual. Bridge Projects guarda sus propios esquemas en una base diferente. La ventana actual publica localmente sin emitir eventos v0.7.
 

@@ -1,14 +1,16 @@
 # Dot Artifact Bridge · Estado para retomar
 
-**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/f2b6aee03db14506029f52fca936045f1815431a) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
+**Actualizado el 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/66343a5e63c1ad8cca8f82108d77c78bc24a9994) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
 
 **Prioridad actual · punto 5.** Conectar un Dot de ChatGPT y un Artifact de Claude con un proyecto elegido por el usuario. La distribución local para Windows está publicada. La conexión automática de ambos servicios desde ese instalador sigue pendiente.
 
-## Segundo proyecto · 20 de diciembre de 2026
+## Dos proyectos · 20 de diciembre de 2026
 
-- [x] Según el operador, se reconocieron la instalación y el Artifact existente. Se agregó un segundo buzón sin reinstalar. Una propuesta sintética llegó a la confirmación de revisión local. La captura muestra una decisión pendiente.
-- [x] El operador informó la creación de una tarea de traslado por navegador para el segundo proyecto. El primer proyecto continúa en modo asistido según el último informe.
-- [ ] En la siguiente ejecución ordinaria, consultar el historial antes de pedir otra prueba. Distinguir entrada por horario, decisión humana y lectura efectiva del cambio en destino. No aprobar datos sintéticos para demostrar el flujo.
+- [x] **Outfit IA · recepción exitosa.** La oferta ficticia de $1 enviada por el Dot llegó al buzón correcto para revisión humana. Prueba cerrada. El operador informó una ejecución programada posterior sin errores y sin interferencia con Arandu.
+- [x] **Arandu Legal · tarea creada.** Un aviso aprobado, cero pendientes y ningún cambio necesario en destino según el operador. Primera ejecución diaria prevista para el 21 de diciembre a las 18:40 de Buenos Aires. Los cambios en el Artifact requieren autorización.
+- [x] [Registro de ambos casos](docs/EVIDENCE.md#projects-2026-12-20) y comparación económica publicada en ambos README. El operador informó que configuró el registro del 21 al 27 de diciembre. Las estimaciones de tiempo humano y el consumo no observable deben quedar identificados.
+- [ ] Observar las próximas novedades normales sin repetir ensayos. Distinguir traslado por horario, revisión y aplicación del cambio aprobado.
+- [ ] **Decisión del titular.** Consultar en privado antes de incorporar una modalidad independiente del navegador y de la notebook. Mantener la versión local actual.
 - [x] [Cuentas y permisos](docs/ASSISTED.md#cuentas) compartidos por los tres asistentes. [Comparación económica](docs/COST-CHECK.md). La guía no modifica el instalador ni otorga permisos.
 - [ ] Firma pendiente de decisión del titular. [Referencia visual de Windows](docs/ASSISTED.md#firma-de-windows-pendiente-de-autorización-del-titular). No desactivar protecciones.
 
@@ -16,7 +18,7 @@ El [fallo de comparación del paquete](https://github.com/cesarriat/dot-artifact
 
 ## Resultado de uso asistido · 20 de diciembre de 2026
 
-Historial aportado por el operador. Actualización 0.1.0 → 0.1.5 en Windows con datos conservados. Smart App Control bloqueó el instalador sin firma. El usuario desactivó esa protección en su equipo. **No reproducir esa acción**. La configuración del cliente no bastó. Un complemento local permitió consultar Bridge en Claude. Buzón de ocho campos, una publicación real aprobada y cero pendientes al cierre. Claude leyó el aviso del Dot desde el navegador y lo propuso. El Artifact no se modificó. Para este primer buzón quedan pendientes la tarea de traslado programada y la conexión directa entre ambos servicios.
+Historial aportado por el operador. Actualización 0.1.0 → 0.1.5 en Windows con datos conservados. Smart App Control bloqueó el instalador sin firma. El usuario desactivó esa protección en su equipo. **No reproducir esa acción**. La configuración del cliente no bastó. Un complemento local permitió consultar Bridge en Claude. Buzón de ocho campos, una publicación real aprobada y cero pendientes al cierre. Claude leyó el aviso del Dot desde el navegador y lo propuso. El Artifact no se modificó. La tarea programada se configuró después de esta sesión. Sigue pendiente la conexión directa entre ambos servicios.
 
 **Reanudar sin reinstalar.** [Instalación asistida](docs/ASSISTED.md), [plantilla](templates/arandu-vigia.json) y complemento reconstruido según el historial. La [prueba en Windows Server](https://github.com/cesarriat/dot-artifact-bridge/actions/runs/50681067314) instaló la 0.1.5 pública, verificó reutilización y comprobó el ejecutable del complemento y sus seis herramientas. Probó decisiones simuladas ante protección activa o desconocida. Falta la firma digital, Windows 11 con protección activa y la importación del paquete reconstruido en una sesión de Claude. El ejecutable publicado no cambió. El asistente usa la versión fijada en el manifiesto estable, que se debe actualizar con cada release.
 
@@ -64,7 +66,7 @@ Al volver a la ventana de Bridge Projects se releen las conexiones y los proyect
 - [ ] **Punto 5 · siguiente entrega.** Conectar el inventario a cada cliente real. Vincular una copia del Artifact con un proyecto elegido. Integrar la suscripción autorizada, el envío con destino verificado, la deduplicación al recibir y el recibo de aplicación. Agregar desconexión y renovación al instalador. Mantener la aprobación humana fuera del MCP.
 - [ ] **Seguridad.** Antes de reconectar, confirmar la revocación de credenciales de administración usadas para pruebas. Usar solo una clave restringida. Si el túnel y el complemento privado de v0.7 no se reutilizan, retirarlos de la cuenta con autorización del titular.
 - [ ] **Cierre del punto 5.** Registrar desde la instalación nueva una propuesta del Dot, la aprobación humana, el recibo del Artifact y la respuesta pendiente. Tras aprobar la respuesta, comprobar que el Dot recibe un solo aviso y lee el registro correcto. Documentar cliente, versión, proyecto ficticio, secuencia y tiempos sin secretos. Si falta un tramo, indicar cuál. No inferir acceso remoto del estado «Conectada» del escritorio.
-- [ ] **Experiencia y economía.** Elegir dos o tres casos entre English Journey, Outfit IA y Radar de eventos. Comparar la misma tarea con Dot solo, Claude solo, ambos manualmente, Bridge y API. Medir tiempo, operaciones, cuotas, infraestructura y costo mensual adicional con y sin suscripciones previas. Separar mediciones de estimaciones.
+- [ ] **Experiencia y economía.** Usar Arandu Legal y Outfit IA. Comparar la misma tarea con Dot solo, Claude solo, ambos manualmente, Bridge y API. Medir tiempo, operaciones, cuotas, infraestructura y costo mensual adicional con y sin suscripciones previas. Separar mediciones de estimaciones.
 - [ ] **Firma en paralelo.** Evaluar elegibilidad para SignPath y preparar la solicitud con el titular. La solicitud y la firma siguen pendientes. Informar que el instalador actual carece de firma y respetar las políticas de cada equipo.
 - [ ] **Presentación.** Grabar 60–90 segundos de uso real. Identificar por separado el piloto privado, el instalador público y lo que siga pendiente. Preparar el texto de difusión.
 

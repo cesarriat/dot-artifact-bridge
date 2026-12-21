@@ -1,5 +1,20 @@
 # Evidence and QA / Evidencia y pruebas
 
+<a id="projects-2026-12-20"></a>
+
+## 2026-12-20 · Bridge Projects 0.1.5
+
+Resultados informados por el operador. Dos proyectos en una instalación. El primer caso incluyó configuración inicial. El segundo reutilizó la instalación. Los tiempos son de conexión y las tareas tenían alcances distintos.
+
+| Proyecto | Tiempo y mensajes | Resultado |
+|---|---|---|
+| Arandu Legal | 77 minutos, 15 mensajes | Un aviso aprobado, sin cambio necesario en el Artifact. Traslado diario configurado. |
+| Outfit IA | Unos 22 minutos, 3 mensajes | Recepción exitosa. La captura muestra la propuesta ficticia de $1 en el buzón correcto, lista para revisión. El operador informó además una corrida programada sin errores. |
+
+La prueba de $1 fue solicitada y terminó al llegar a revisión. No repetirla ni aprobarla para medir el sistema. Verificar en actividad ordinaria qué ejecución importa una novedad y cuándo el destino refleja una decisión humana. Una corrida sin novedades puede ser correcta.
+
+**English summary.** The operator connected two projects to one installation. The requested synthetic $1 delivery test passed at the inbox. A separate scheduled run completed without reported errors. This evidence covers delivery for review. A scheduled transfer of a new item and its approved use at the destination remain separate observations.
+
 ## 2026-12-16 · [v0.7](PUBLICATION-PILOT.md)
 
 The operator reported a private synthetic run. Approving the summary triggered one event. The Dot reported the matching event ID, record ID and sequence 2 without another prompt.

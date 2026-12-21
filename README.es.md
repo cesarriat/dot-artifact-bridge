@@ -30,6 +30,8 @@ La versión 0.1.5 incluye la Skill, el servidor MCP local y la ventana **Revisar
 
 ![Diagrama animado del intercambio](assets/bridge-flow-es.gif)
 
+**¿Por qué Bridge?** [Costos, horas de integración y oportunidades de consultoría](#economics).
+
 ## Inicio rápido
 
 Ejemplo local opcional. Si ya tenés proyecto, seguí con el tuyo.
@@ -51,13 +53,15 @@ En el piloto privado v0.7 con datos sintéticos, el operador informó que al apr
 
 ## Casos de uso — de lo implementado a lo potencial
 
-### 1. Arandu Legal · piloto sintético
+### 1. Arandu Legal · seguimiento de fuentes
+
+El buzón recibió un aviso que se aprobó sin necesidad de modificar el Artifact. El operador informó que ya configuró el traslado diario.
 
 Si un organismo cambia la página donde publica una norma paraguaya, el Dot puede proponer una nueva fuente. Un revisor comprueba el documento, la fecha y su vigencia antes de que el Artifact lo use en una explicación con citas. El ensayo empleó un documento ficticio. Una noticia solo sirve como pista.
 
 ### 2. Outfit IA · recepción asistida comprobada
 
-El segundo proyecto reutilizó Bridge. Una propuesta de prueba llegó a revisión. La tarea programada fue reportada como creada. Falta observar una ejecución desatendida y una actualización aprobada en destino.
+**Prueba de recepción exitosa.** El Dot generó una oferta ficticia de El segundo proyecto reutilizó Bridge y Claude la llevó al buzón correcto para revisión humana. El operador también informó una ejecución programada sin errores. Falta observar la aplicación de una oferta real aprobada en el Artifact.
 
 Al [asistente de vestuario](https://github.com/All-Aideas/outfit) le falta una prenda para completar un conjunto. Con permiso, comparte categoría, presupuesto y mercado. El Dot propone ofertas con precio, moneda, fecha y enlace. El usuario elige cuáles simular en el Artifact sin enviar fotos del placard ni comprar automáticamente.
 
@@ -87,9 +91,65 @@ El alumno termina una práctica en Claude. ¿Cómo recibe el Dot los errores exa
 | API y automatización propia | Según consumo | Procesar volumen, medir por operación y controlar la ejecución. |
 | Script + Artifact | 20 + operación | Actualizar datos de una fuente estable con reglas predecibles. |
 
-Si ya pagás ambos planes, el costo adicional de suscripción puede ser cero. Si solo tenés Claude Pro, sumar Plus agrega USD 20 al mes en este ejemplo. Frente a USD 100, la diferencia nominal es USD 60 antes de impuestos, infraestructura, mantenimiento y revisión. Las opciones ofrecen capacidades distintas.
+<a id="economics"></a>
+### La ventaja económica de reutilizar lo que ya pagás
 
-**USD 20 es el precio del abono.** No representa un saldo de API ni revela el costo interno por token. Sin datos de costos del proveedor no podemos afirmar que el plan esté subsidiado. Compará costo por tarea aprobada y porcentaje de tareas completadas dentro de cuota. [Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Pro y Duet](https://claude.com/pricing) · [Modelo económico](docs/ARCHITECTURE.md#economic-rationale).
+Si ya mantenés ambas suscripciones por otros motivos, sumar uno, dos o tres proyectos puede costar **US$0 adicionales en licencias** mientras quede capacidad. Con una API pagás por el consumo. Con los planes, la factura puede mantenerse aunque aumente el trabajo, hasta alcanzar los límites.
+
+**Escenario ilustrativo en USD por mes.** Usamos US$106 como estimación de referencia para dos proyectos y US$20 por plan. La diferencia es el costo de API menos los dos abonos.
+
+| Trabajo mensual | API estimada | Dos planes con Bridge | Diferencia potencial |
+| --- | ---: | ---: | ---: |
+| 25 % | 26,50 | 40 | −13,50 |
+| 50 % | 53 | 40 | 13 |
+| Base (100 %) | 106 | 40 | 66 |
+| Doble | 212 | 40 | 172 |
+| Triple | 318 | 40 | 278 |
+| Quíntuple | 530 | 40 | 490 |
+
+Con estos supuestos, los costos se igualan cerca del 38 % del volumen base. La proyección mantiene tarifas y trabajo por unidad constantes. Desconocemos si los planes cubrirían el doble o el quíntuple. Faltan impuestos, infraestructura, mantenimiento y revisión. [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Límites de Claude](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Cómo medirlo](docs/COST-CHECK.md).
+
+### ¿Cuánto trabajo de integración se puede ahorrar?
+
+Para una pyme que quiere mantener actualizada una aplicación como Arandu Legal, **las horas de desarrollo evitadas pueden valer más que el ahorro en tokens**.
+
+| Componente | Desde cero | Con Bridge |
+| --- | --- | --- |
+| Interfaz | Diseñar y desarrollar | Artifact existente |
+| Investigación | Integrar un agente | Dot existente |
+| Ejecución periódica | Configurar un servicio | Tareas programadas |
+| Almacenamiento | Implementar persistencia | SQLite local |
+| Revisión humana | Construir una interfaz | Revisar propuestas |
+| Intercambio | Integración a medida | Buzón de Bridge |
+| Mantenimiento | Equipo técnico | Operador con asistencia técnica |
+| Infraestructura | Equipo o servidor | Notebook existente |
+
+A US$30 por hora, desarrollar una integración en 40 horas costaría US$1.200. Configurarla en 4 horas costaría US$120. La diferencia hipotética es de **36 horas y US$1.080** para un alcance equivalente.
+
+En la [experiencia del autor](docs/EVIDENCE.md#projects-2026-12-20), conectar Arandu Legal llevó 77 minutos y 15 mensajes. Outfit IA reutilizó la instalación y llevó unos 22 minutos y 3 mensajes, un **80 % menos de mensajes**. Estos tiempos miden la conexión de aplicaciones existentes. El esfuerzo de construirlas desde cero queda por medir.
+
+### ¿Dónde aporta más valor?
+
+Valoración del autor según recurrencia, reutilización y utilidad de la revisión humana. Incluye aplicaciones propuestas.
+
+| Caso | Valoración | Motivo |
+| --- | ---: | --- |
+| Vigilancia legislativa | 10/10 | Revisar cambios antes de aplicarlos |
+| Inteligencia competitiva | 10/10 | Seguir cambios de competidores |
+| Licitaciones | 10/10 | Clasificar oportunidades y plazos |
+| Noticias geolocalizadas para retail | 10/10 | Relacionar eventos con sucursales |
+| Precios de combustibles | 9/10 | Comparar zonas y detectar variaciones |
+| Profesor de inglés | 9/10 | Adaptar ejercicios a los errores |
+| Outfit IA | 8/10 | Vincular ofertas con prendas recomendadas |
+| Seguimiento deportivo | 8/10 | Ajustar planes según resultados |
+| Consultas ocasionales | 2/10 | Una conversación alcanza |
+| Millones de transacciones | 2/10 | Requieren infraestructura especializada |
+
+### Una oportunidad de consultoría para estaciones de servicio
+
+Un Dot podría investigar eventos, clima, noticias municipales y movimientos de competidores. Bridge guardaría las propuestas por zona. Un responsable comercial revisaría las oportunidades y una tarea actualizaría un mapa en el Artifact con los datos aprobados.
+
+El código sigue bajo [licencia MIT](LICENSE). Una consultora puede cobrar por adaptar el flujo al cliente, integrar sus fuentes y mantener la solución, respetando los permisos, cupos y condiciones comerciales de cada servicio.
 
 ## Cuándo conviene — y cuándo no
 
