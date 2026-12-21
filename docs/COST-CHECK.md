@@ -19,7 +19,7 @@ El precio de lista de una API no revela el costo interno del proveedor ni permit
 
 ## Cómo reproducir el ejemplo del README
 
-El escenario redondea a USD 106 una estimación mensual de USD 105,26 para dos proyectos. Los supuestos asignan USD 68,40 y 33,30 al monitoreo, USD 0,36 al traslado y USD 3,20 a la actualización. Son supuestos del ejercicio, sin facturación API observada.
+La tabla conserva la base ilustrativa de USD 106 para dos proyectos. Las partidas detalladas suman USD 105,26, una diferencia de USD 0,74 respecto de la base elegida. Los supuestos asignan USD 68,40 y 33,30 al monitoreo, USD 0,36 al traslado y USD 3,20 a la actualización. Son supuestos del ejercicio, sin facturación API observada.
 
 - Multiplicá USD 106 por el volumen relativo. Restá USD 40 para obtener la diferencia potencial. El cruce teórico ocurre en 40 / 106 ≈ 37,7 %. Al cambiar modelo, caché, frecuencia o límites, recalculá.
 - Si conservarías los dos abonos en cualquier alternativa, sumalos en ambas o excluilos de ambas. Compará entonces el gasto incremental incluyendo extras.
