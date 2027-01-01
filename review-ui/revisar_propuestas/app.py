@@ -88,6 +88,7 @@ class DetailPanel(tk.Frame):
 
     def _resize(self, event):
         self.canvas.itemconfigure(self.window, width=event.width)
+        self.note.configure(wraplength=max(event.width - self.app.px(60), 120))
         for label in self.labels:
             label.configure(wraplength=max(event.width - 48, 120))
 
@@ -265,6 +266,7 @@ class App:
         self.confirm = self._confirm_dialog
         self._status_after = None
         self._sidebar_signature = None
+        self._sync_after = None
         self._pending_for = None
         # Windows con escala 125-200 %: las medidas en píxeles crecen igual que el texto.
         self.scale = max(1.0, self.root.winfo_fpixels("1i") / 96.0)
@@ -277,7 +279,6 @@ class App:
         self._build()
         self.refresh()
         self._tick_after = self.root.after(REFRESH_MS, self._tick)
-        self._sync_after = None
         self.root.bind("<FocusIn>", self._on_focus, add="+")
         self.root.bind("<Destroy>", self._on_destroy, add="+")
         for sequence in ("<F5>", "<Control-r>", "<Command-r>"):
@@ -432,7 +433,8 @@ class App:
                         stretch=False)
         tree.heading("received", text=self.t("decided_at" if decisions else "col_received"), anchor="w")
         tree.heading("summary", text=self.t("col_summary"), anchor="w")
-        tree.column("received", width=self.fonts["base"].measure("00 sep 0000, 00:00") + self.px(22), stretch=False)
+        stamp = "0000-00-00" if decisions else "00 sep 0000, 00:00"
+        tree.column("received", width=self.fonts["base"].measure(stamp) + self.px(18), stretch=False)
         tree.column("summary", width=self.px(200), stretch=True)
         scroll = ttk.Scrollbar(card, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=_autohide(scroll))
@@ -560,6 +562,8 @@ class App:
             self.syncing = True
             self.side_tree.selection_set(self.project_id)
             self.side_tree.see(self.project_id)
+            if self._sync_after:
+                self.root.after_cancel(self._sync_after)
             self._sync_after = self.root.after_idle(self._end_sync)
         self.load_project(select=select, force=force)
 
@@ -666,8 +670,8 @@ class App:
             for row in rows:
                 status = row["status"]
                 tree.insert("", "end", iid=row["id"], tags=(status,), values=(
-                    self.t("state_" + status), fmt.format_timestamp(row["reviewed"], self.lang),
-                    fmt.summary(self.project["fields"], row["values"], self.lang)))
+                    self.t("state_" + status), fmt.format_timestamp(row["reviewed"], self.lang, compact=True),
+                    fmt.decision_summary(self.project["fields"], row["values"], self.lang)))
             if rows:
                 view["empty"].grid_remove()
                 tree.grid()
