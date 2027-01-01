@@ -76,7 +76,11 @@ class EndToEnd(unittest.TestCase):
                 finally:
                     root.destroy()
 
-            approved = run(("list_approved", dict(project_id=pid)))[0]["result"]
+            receipt, feed = run(("get_record_status", dict(project_id=pid, record_id=proposal["id"])),
+                                ("list_approved", dict(project_id=pid)))
+            self.assertEqual((receipt["status"], receipt["publication_seq"]), ("approved", 1))
+            self.assertNotIn("values", receipt)
+            approved = feed["result"]
             self.assertEqual([(r["id"], r["publication_seq"], r["values"]) for r in approved],
                              [(proposal["id"], 1, ROW)])
 

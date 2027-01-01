@@ -19,7 +19,8 @@ class Server(unittest.TestCase):
         self.addCleanup(m.cleanup)
         health = server_health(m.env(install=False))
         self.assertTrue(health["ok"], health)
-        self.assertEqual(health["tools"], ["bridge_status", "create_project", "get_project", "list_approved", "list_projects",
+        self.assertEqual(health["tools"], ["bridge_status", "create_project", "get_project", "get_record_status",
+                                           "list_approved", "list_projects",
                                            "propose_record"])
         store = (m.local if os.name == "nt" else m.home) / "DotArtifactBridge" / "projects-v1" / "projects.sqlite3"
         self.assertTrue(store.is_file())

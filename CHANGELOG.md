@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bridge Projects adds a project-scoped, read-only `get_record_status` receipt, exact totals, and bilingual local decision history. Rejections stay out of the published feed. No schema migration or change to the stable Windows installer.
+
 - Bridge Local 0.2.0 installer, per-machine stdio MCP plugin, isolated runtime check and assisted setup instructions. The standalone onboarding downloads remain available for existing connections.
 
 - Added opt-in `approve-notify` to the SQLite publication pilot. Guard the human review transaction against missing or multiple active subscriptions.
