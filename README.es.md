@@ -8,6 +8,21 @@
 
 Una IA propone un cambio, vos lo revisás y otra aplicación puede usar lo aprobado. En English Journey, un Dot preparó ejercicios y un Artifact de Claude devolvió los errores del alumno para adaptar la siguiente práctica.
 
+## Probá la revisión de un presupuesto en un minuto
+
+El asistente agregó un cero de más. En **Historial**, compará los **USD 12.500 rechazados** con los **USD 1.250 aprobados**. Abrí **Publicadas** para ver qué importe puede leer otra aplicación. En **Pendientes**, elegí los USD 850 y probá **Cancelar**. La propuesta queda pendiente.
+
+Desde una copia del repositorio con Python 3.12 y Tk, ejecutá estos comandos. En Windows también podés abrir [demo-presupuesto.cmd](review-ui/demo-presupuesto.cmd) con doble clic. La demo usa una base temporal sin cuentas ni conexión. La descarga estable de Windows 0.1.5 es anterior a esta demo.
+
+```sh
+cd review-ui
+python -m revisar_propuestas --demo-budget --lang es
+```
+
+El emisor puede consultar `get_record_status(project_id, record_id)` sin reenviar datos ni recuperar los valores. La aprobación local habilita la lectura. La aplicación de destino confirma si los importó.
+
+[Mapa interactivo de Archify](docs/bridge.html) · [Matriz de pruebas](MATRIZ.md) · [Guía de QA](docs/DECISIONS.md). Descargá el HTML, abrilo en el navegador y presioná **R** para trazar una ruta.
+
 ## ¿Qué proyecto querés conectar y qué te gustaría que hiciera por vos?
 
 Compartí el enlace de este repositorio en Claude, ChatGPT o Codex. Si ya tenés un Dot o un Artifact, podés conservarlo. Bridge reúne las propuestas en un buzón para que decidas cuáles usar.

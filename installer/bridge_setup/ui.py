@@ -125,10 +125,15 @@ class CenterWindow:
         self.shell.pack(fill="both", expand=True)
         head = tk.Frame(self.shell, bg=p["header"], padx=self.px(20), pady=self.px(12))
         head.pack(fill="x")
-        original = tk.PhotoImage(file=str(ASSETS / "icon.png"))
-        self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
-        logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
-        logo.pack(side="left")
+        try:
+            original = tk.PhotoImage(master=self.root, file=str(ASSETS / "icon.png"))
+            self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
+        except tk.TclError:
+            # A decorative image must not prevent local review or setup.
+            self.header_logo = None
+        else:
+            logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
+            logo.pack(side="left")
         titles = tk.Frame(head, bg=p["header"])
         titles.pack(side="left", padx=(self.px(12), 0))
         tk.Label(titles, text=self.t("title"), font=self.fonts["h2"], bg=p["header"],

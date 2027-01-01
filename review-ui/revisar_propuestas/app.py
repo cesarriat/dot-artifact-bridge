@@ -296,7 +296,7 @@ class App:
 
     def _set_icon(self):
         try:
-            self._icon = tk.PhotoImage(file=str(ASSETS / "icon.png"))
+            self._icon = tk.PhotoImage(master=self.root, file=str(ASSETS / "icon.png"))
             self.root.iconphoto(True, self._icon)
         except tk.TclError:
             pass
@@ -327,10 +327,15 @@ class App:
         head = tk.Frame(self.shell, bg=p["header"], padx=20, pady=12)
         head.pack(fill="x")
         q = self.px
-        original = tk.PhotoImage(file=str(ASSETS / "icon.png"))
-        self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
-        logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
-        logo.pack(side="left")
+        try:
+            original = tk.PhotoImage(master=self.root, file=str(ASSETS / "icon.png"))
+            self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
+        except tk.TclError:
+            # A decorative image must not prevent local review or setup.
+            self.header_logo = None
+        else:
+            logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
+            logo.pack(side="left")
         titles = tk.Frame(head, bg=p["header"])
         titles.pack(side="left", padx=(12, 0))
         tk.Label(titles, text=self.t("app_title"), font=f["h2"], bg=p["header"], fg=p["header_text"]).pack(anchor="w")

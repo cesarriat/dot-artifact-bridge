@@ -33,6 +33,14 @@ class Window(unittest.TestCase):
     def chip(self, key):
         return self.window.apps[key]["chip"].cget("text")
 
+    def test_missing_header_image_keeps_controls_available(self):
+        from unittest.mock import patch
+        with patch("bridge_setup.ui.tk.PhotoImage", side_effect=tk.TclError("unavailable")):
+            self.window.set_language("en")
+        self.assertIsNone(self.window.header_logo)
+        self.assertTrue(self.window.refresh_button.winfo_manager())
+        self.assertTrue(self.window.connect_all.winfo_manager())
+
     def test_initial_state_and_server_check(self):
         self.assertEqual(self.chip("claude_desktop"), "Lista para conectar")
         self.assertEqual(self.chip("claude_code"), "No encontrada")

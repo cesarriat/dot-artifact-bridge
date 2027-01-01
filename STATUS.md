@@ -2,7 +2,7 @@
 
 ## 1 de enero de 2027 · Recibos de revisión
 
-El código y los paquetes de proyectos incluyen consulta por ID, historial local y totales. La ventana conserva la confirmación humana y el MCP solo publica lo aprobado. Se probaron los tres estados en almacenamiento temporal, errores de integridad, separación de proyectos, más de 50 filas e interfaz en dos idiomas. [Criterios y reproducción](docs/DECISIONS.md). La descarga estable 0.1.5 sigue sin cambios. No se probó una transferencia remota nueva.
+El código y los paquetes de proyectos incluyen consulta por ID, historial local y totales. La ventana conserva la confirmación humana y el MCP solo publica lo aprobado. Se probaron los tres estados en almacenamiento temporal, errores de integridad, separación de proyectos, más de 50 filas e interfaz en dos idiomas. [Criterios y reproducción](docs/DECISIONS.md). Se agregaron la [demo temporal](README.es.md), la [matriz de QA](MATRIZ.md) y el [mapa de Archify](docs/bridge.html). La descarga estable 0.1.5 sigue sin cambios. No se probó una transferencia remota nueva.
 
 **Base del 20 de diciembre de 2026** · [Base revisada](https://github.com/cesarriat/dot-artifact-bridge/commit/66343a5e63c1ad8cca8f82108d77c78bc24a9994) · [Inicio para usuarios](START-HERE.md) · [Plan técnico](docs/DISTRIBUTION.md) · [Evidencias](docs/EVIDENCE.md)
 

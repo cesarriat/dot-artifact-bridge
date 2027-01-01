@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a temporary budget demo, a decision QA matrix, optional diagnostics and an interactive Archify walkthrough. A missing decorative header image no longer blocks setup or review.
+
 - Bridge Projects adds a project-scoped, read-only `get_record_status` receipt, exact totals, and bilingual local decision history. Rejections stay out of the published feed. No schema migration or change to the stable Windows installer.
 
 - Bridge Local 0.2.0 installer, per-machine stdio MCP plugin, isolated runtime check and assisted setup instructions. The standalone onboarding downloads remain available for existing connections.

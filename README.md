@@ -8,6 +8,21 @@
 
 One AI proposes a change, you review it, and another application can use what you approve. In English Journey, a Dot prepared exercises and a Claude Artifact returned the learner’s mistakes to shape the next lesson.
 
+## Try a budget review in one minute
+
+An assistant adds an extra zero. In **History**, compare the rejected **USD 12,500** with the approved **USD 1,250**. Open **Published** to see which amount another app can read. Try **Cancel** on the pending USD 850 proposal. It stays pending.
+
+Run from a source checkout with Python 3.12 and Tk. The demo uses a temporary local database and needs no account. The stable Windows 0.1.5 download predates this demo.
+
+```sh
+cd review-ui
+python -m revisar_propuestas --demo-budget --lang en
+```
+
+The sender can check `get_record_status(project_id, record_id)` without resubmitting or retrieving the values. A local approval makes a record available. Only the receiving app can confirm import.
+
+[Interactive Archify map in Spanish](docs/bridge.html) · [Decision tests](MATRIZ.md) · [QA instructions](docs/DECISIONS.md). Download the HTML and open it in a browser. Press **R** to trace a route.
+
 ## What project do you want to connect, and what should it do for you?
 
 Share this repository link with Claude, ChatGPT or Codex. Keep your existing Dot or Artifact. Bridge collects proposals in an inbox for your review. [Español](README.es.md).

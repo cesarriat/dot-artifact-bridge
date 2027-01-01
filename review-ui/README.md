@@ -22,8 +22,9 @@ Mientras el instalador no tenga firma digital, el sistema puede advertir que el 
 1. Abrí **Revisar propuestas**.
 2. A la izquierda elegí el proyecto. El número indica cuántas propuestas esperan.
 3. En **Pendientes** tocá una propuesta: a la derecha aparecen todos sus valores.
-4. **Aprobar** publica la propuesta. **Rechazar** la descarta. Las dos piden confirmación. **Cancelar** no cambia nada.
-5. **Publicadas** muestra el historial, de la más nueva a la más vieja.
+4. **Aprobar** publica la propuesta. **Rechazar** la deja en el historial sin publicarla. Las dos piden confirmación. **Cancelar** no cambia nada.
+5. **Publicadas** muestra solo las aprobadas, de la más nueva a la más vieja.
+6. En el código actual, **Historial** reúne aprobaciones y rechazos de solo lectura. Los contadores incluyen todo el proyecto. La app receptora confirma la importación por separado.
 
 El idioma se cambia arriba (ES / EN) y queda guardado. La lista se actualiza sola cada 15 segundos y al volver a la ventana. También con **Actualizar** o F5.
 
@@ -42,6 +43,7 @@ Requiere Python 3.12 con Tk, desde una copia del repositorio.
 
 ```sh
 cd review-ui
+python -m revisar_propuestas --demo-budget --lang es  # base temporal con tres estados
 python -m revisar_propuestas --demo           # datos ficticios temporales
 python -m pytest -q tests                     # en Linux sin escritorio: xvfb-run -a python -m pytest -q tests
 python packaging/build.py                     # app + instalador del sistema actual (PyInstaller 6.22.3; Windows: Inno Setup 6)
@@ -65,6 +67,6 @@ El código de Bridge Projects no se duplica: en el repositorio se importa desde 
 A native window to approve or reject what your assistant proposes in **Bridge Projects**. It runs on your computer, with no browser, no internet and no commands.
 
 - **Install.** Windows: run `RevisarPropuestas-…-Windows.exe`. It installs per user without admin rights and creates the **Revisar propuestas** shortcut on the desktop and Start menu. macOS (Apple Silicon): open the `.dmg` and drag the app to Applications. Until the installers are signed, use **More info → Run anyway** on Windows, or right-click → **Open** on a Mac.
-- **Use.** Pick a project, select a pending proposal to see every value, then **Approve** or **Reject** (both ask for confirmation) or **Cancel** (no change). **Published** lists the history, newest first. Switch ES/EN in the header.
+- **Use.** Pick a project, select a pending proposal to see every value, then **Approve** or **Reject** (both ask for confirmation) or **Cancel** (no change). **Published** lists approvals, newest first. The current source adds read-only **History** with both approvals and rejections. Switch ES/EN in the header.
 - **Scope.** It uses only `open_projects()` and `Projects` on the local store. Values are shown as literal text. Only a person can decide; the MCP has no approval tool. A conflicting decision refreshes the list without retrying. Local review emits no v0.7 events. Uninstalling keeps your data.
-- **Development.** `python -m revisar_propuestas --demo`, `python -m pytest -q tests` and `python packaging/build.py` from this folder with Python 3.12 and Tk.
+- **Development.** `python -m revisar_propuestas --demo-budget --lang en` opens a disposable three-state budget demo. Run `python -m revisar_propuestas --demo`, `python -m pytest -q tests` and `python packaging/build.py` from this folder with Python 3.12 and Tk.
