@@ -71,8 +71,11 @@ def selftest(out=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="revisar-propuestas", description="Revisar propuestas · Bridge Projects")
-    parser.add_argument("--demo", action="store_true", help="datos ficticios temporales / temporary demo data")
-    parser.add_argument("--data", type=Path, help=argparse.SUPPRESS)  # solo desarrollo y pruebas
+    demos = parser.add_mutually_exclusive_group()
+    demos.add_argument("--demo-budget", action="store_true",
+                       help="historial ficticio de presupuestos / temporary budget history")
+    demos.add_argument("--demo", action="store_true", help="datos ficticios temporales / temporary demo data")
+    demos.add_argument("--data", type=Path, help=argparse.SUPPRESS)  # solo desarrollo y pruebas
     parser.add_argument("--lang", choices=("es", "en"))
     parser.add_argument("--selftest", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--selftest-out", help=argparse.SUPPRESS)
@@ -88,15 +91,19 @@ def main(argv=None):
     from .backend import ReviewService, demo_service
     from .settings import MemorySettings, Settings
 
-    if args.demo:
-        service, settings = demo_service(), MemorySettings(args.lang)
+    is_demo = args.demo or args.demo_budget
+    if is_demo:
+        settings = MemorySettings(args.lang)
+        service = demo_service(budget=args.demo_budget, lang=args.lang or settings.language() or i18n.detect_language())
     elif args.data:
         service, settings = ReviewService.from_directory(args.data), MemorySettings(args.lang)
     else:
         service, settings = ReviewService.default(), Settings()
     lang = args.lang or settings.language() or i18n.detect_language()
     root = tk.Tk(className="RevisarPropuestas")
-    App(root, service, lang=lang, settings=settings, demo=args.demo)
+    app = App(root, service, lang=lang, settings=settings, demo=is_demo)
+    if args.demo_budget:
+        app.show_view("decisions")
     root.mainloop()
     folder = getattr(service, "demo_folder", None)
     if folder:

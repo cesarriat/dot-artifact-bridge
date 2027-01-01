@@ -110,7 +110,8 @@ class ReviewService:
         result = []
         for item in self._call(self.store.projects):
             try:
-                count = len(self.store.pending(item["id"]))
+                self.store.pending(item["id"])  # Keep the integrity check for the first page.
+                count = self.store.counts(item["id"])["pending"]
             except ValueError:
                 count = None
             except Exception as error:  # noqa: BLE001
@@ -126,6 +127,12 @@ class ReviewService:
 
     def approved(self, project_id, after=0):
         return self._call(self.store.approved, project_id, after)
+
+    def counts(self, project_id):
+        return self._call(self.store.counts, project_id)
+
+    def decisions(self, project_id):
+        return self._call(self.store.decisions, project_id)
 
     def decide(self, project_id, record_id, decision):
         """Solo se llama tras una confirmación humana explícita en la ventana."""
@@ -176,9 +183,24 @@ def seed_demo(store):
     return store
 
 
-def demo_service():
+def demo_service(*, budget=False, lang="es"):
     folder = tempfile.TemporaryDirectory(prefix="revisar-propuestas-demo-")
     service = ReviewService.from_directory(folder.name)
-    seed_demo(service.store)
+    if budget:
+        # These decisions are fixtures, created only in this disposable store.
+        store = service.store
+        en = lang == "en"
+        project = store.create("Budget review" if en else "Control de presupuesto",
+                               "Check amounts before publishing" if en else "Revisar importes antes de publicar",
+                               {"usd": "number", "item": "text"},
+                               "Purchasing" if en else "Compras")
+        pid = project["id"]
+        item = "Design" if en else "Diseño"
+        for amount, decision in [(12500, "reject"), (1250, "approve")]:
+            row = store.propose(pid, {"item": item, "usd": amount})
+            store.review(pid, row["id"], decision)
+        store.propose(pid, {"item": "Hosting", "usd": 850})
+    else:
+        seed_demo(service.store)
     service.demo_folder = folder  # se borra al cerrar
     return service

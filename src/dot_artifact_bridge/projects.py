@@ -1,12 +1,44 @@
 """Single-user projects. Only the local operator interface may call review()."""
 from contextlib import closing
 from datetime import date
+from functools import wraps
+import os
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import sqlite3
+
+
+def _trace(name, step, error=None):
+    """Opt-in diagnostics. No arguments, IDs, payloads or exception messages."""
+    folder = os.environ.get("BRIDGE_QA_DIR")
+    if not folder:
+        return
+    entry = {"function": name, "step": step}
+    if error:
+        entry["error"] = type(error).__name__
+    try:
+        with (Path(folder) / "recorrido.log").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(entry) + "\n")
+    except (OSError, ValueError):
+        # A diagnostic failure must never cause a user to retry a committed decision.
+        return
+
+
+def paso(fn):
+    @wraps(fn)
+    def traced(*args, **kwargs):
+        _trace(fn.__qualname__, "start")
+        try:
+            result = fn(*args, **kwargs)
+        except Exception as exc:
+            _trace(fn.__qualname__, "error", exc)
+            raise
+        _trace(fn.__qualname__, "ok")
+        return result
+    return traced
 
 
 def encode(value):
@@ -69,6 +101,7 @@ class Projects:
         db.execute("PRAGMA foreign_keys=ON")
         return db
 
+    @paso
     def create(self, name, goal, fields, destination, cadence="manual"):
         if not isinstance(fields, dict) or not 1 <= len(fields) <= 24:
             raise ValueError("Choose 1–24 fields")
@@ -86,11 +119,13 @@ class Projects:
                 raise ValueError("Project name in use. Existing settings preserved.")
         return dict(id=pid, **config)
 
+    @paso
     def projects(self):
         with closing(self.connect()) as db:
             return [dict(id=r["id"], name=json.loads(r["config"])["name"])
                     for r in db.execute("SELECT * FROM projects ORDER BY name_key")]
 
+    @paso
     def get(self, project_id):
         with closing(self.connect()) as db:
             row = db.execute("SELECT config FROM projects WHERE id=?", (project_id,)).fetchone()
@@ -98,6 +133,7 @@ class Projects:
                 raise ValueError("Unknown or altered project")
             return dict(id=project_id, **json.loads(row[0]))
 
+    @paso
     def propose(self, project_id, values):
         validate(self.get(project_id)["fields"], values)
         rid = identity([project_id, values])
@@ -107,29 +143,83 @@ class Projects:
             return dict(db.execute("SELECT id,status,publication_seq FROM proposals WHERE id=? AND project=?",
                                    (rid, project_id)).fetchone())
 
+    @paso
+    def _checked_record(self, project_id, row):
+        values = json.loads(row["body"])
+        status, seq = row["status"], row["publication_seq"]
+        if (identity([project_id, values]) != row["id"]
+                or (status == "pending") != (row["reviewed"] is None)
+                or (status == "approved") != (seq is not None)
+                or (seq is not None and (type(seq) is not int or seq < 1))):
+            raise ValueError("Record integrity mismatch")
+        return values
+
+    @paso
+    def record_status(self, project_id, record_id):
+        """Read a single local receipt. Never return proposal values or infer delivery."""
+        self.get(project_id)
+        with closing(self.connect()) as db:
+            row = db.execute(
+                "SELECT id,body,status,created,reviewed,publication_seq FROM proposals "
+                "WHERE project=? AND id=?", (project_id, record_id)).fetchone()
+        if row is None:
+            raise ValueError("Unknown proposal")
+        self._checked_record(project_id, row)
+        return {key: row[key] for key in ("id", "status", "created", "reviewed", "publication_seq")}
+
+    @paso
+    def counts(self, project_id):
+        """Count the entire project, independent of the pending and publication page sizes."""
+        self.get(project_id)
+        totals = dict(pending=0, approved=0, rejected=0)
+        with closing(self.connect()) as db:
+            totals.update(db.execute(
+                "SELECT status,COUNT(*) FROM proposals WHERE project=? GROUP BY status",
+                (project_id,)).fetchall())
+        return totals
+
+    @paso
+    def decisions(self, project_id):
+        """Local review UI only. The MCP publication feed stays approved-only."""
+        self.get(project_id)
+        with closing(self.connect()) as db:
+            rows = db.execute(
+                "SELECT id,body,status,created,reviewed,publication_seq FROM proposals "
+                "WHERE project=? AND status IN ('approved','rejected') "
+                "ORDER BY reviewed DESC, rowid DESC", (project_id,)).fetchall()
+        results = []
+        for row in rows:
+            record = dict(row)
+            record["values"] = self._checked_record(project_id, row)
+            del record["body"]
+            results.append(record)
+        return results
+
+    @paso
     def _rows(self, project_id, status, after=0):
         self.get(project_id)
         if type(after) is not int or not 0 <= after < 2**63:
             raise ValueError("Invalid cursor")
         with closing(self.connect()) as db:
-            rows = db.execute("""SELECT id,body,created,publication_seq FROM proposals
+            rows = db.execute("""SELECT id,body,status,created,reviewed,publication_seq FROM proposals
                 WHERE project=? AND status=? AND (publication_seq IS NULL OR publication_seq>?)
                 ORDER BY publication_seq,rowid LIMIT 50""", (project_id, status, after))
             result = []
             for row in rows:
-                value = dict(row)
-                value["values"] = json.loads(value.pop("body"))
-                if identity([project_id, value["values"]]) != value["id"]:
-                    raise ValueError("Record integrity mismatch")
+                value = {key: row[key] for key in ("id", "created", "publication_seq")}
+                value["values"] = self._checked_record(project_id, row)
                 result.append(value)
             return result
 
+    @paso
     def approved(self, project_id, after=0):
         return self._rows(project_id, "approved", after)
 
+    @paso
     def pending(self, project_id):
         return self._rows(project_id, "pending")
 
+    @paso
     def review(self, project_id, record_id, decision):
         if decision not in ("approve", "reject"):
             raise ValueError("Choose approve or reject")

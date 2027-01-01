@@ -53,6 +53,11 @@ def make_server(store):
         return store.propose(project_id, values)
 
     @server.tool(annotations=read)
+    def get_record_status(project_id: str, record_id: str) -> dict[str, object]:
+        """Check a known proposal by project and ID. UTC timestamps. Local approval is not delivery."""
+        return store.record_status(project_id, record_id)
+
+    @server.tool(annotations=read)
     def list_approved(project_id: str, after: int=0) -> list[dict[str, object]]:
         """Read up to 50 approved records in sequence order, excluding pending and rejected."""
         return store.approved(project_id, after)

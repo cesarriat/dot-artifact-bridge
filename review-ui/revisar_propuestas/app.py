@@ -88,6 +88,7 @@ class DetailPanel(tk.Frame):
 
     def _resize(self, event):
         self.canvas.itemconfigure(self.window, width=event.width)
+        self.note.configure(wraplength=max(event.width - self.app.px(60), 120))
         for label in self.labels:
             label.configure(wraplength=max(event.width - 48, 120))
 
@@ -127,7 +128,10 @@ class DetailPanel(tk.Frame):
     def show(self, project, record, published):
         app, p = self.app, theme.PALETTE
         self.clear("")
-        if published:
+        if "reviewed" in record:
+            key = "blocked" if record["status"] == "rejected" else "available"
+            self.title.configure(text=app.t(key, seq=record["publication_seq"]))
+        elif published:
             self.title.configure(text=app.t("publication", seq=record.get("publication_seq")))
         else:
             self.title.configure(text=app.t("proposal"))
@@ -154,7 +158,11 @@ class DetailPanel(tk.Frame):
             value.pack(fill="x", anchor="w", pady=(4, 0))
             self.labels.append(value)
             tk.Frame(row, height=1, bg=p["border"]).pack(fill="x", pady=(12, 0))
-        self.note.configure(text=app.t("literal_note"))
+        if record.get("reviewed"):
+            when = fmt.format_timestamp(record["reviewed"], app.lang)
+            self.note.configure(text=f"{app.t('decided_at')}: {when}  ·  {app.t('receipt_note')}")
+        else:
+            self.note.configure(text=app.t("literal_note"))
         self._set_buttons(True)
         self.canvas.yview_moveto(0)
 
@@ -212,9 +220,16 @@ class ConfirmDialog(tk.Toplevel):
         self.deiconify()
         self.grab_set()
         self.cancel_button.focus_set()
+        self._focus_after = None
         if self.tk.call("tk", "windowingsystem") == "win32":
             # Windows can move focus back to the dialog during activation.
-            self.after_idle(self.cancel_button.focus_force)
+            self._focus_after = self.after_idle(self.cancel_button.focus_force)
+
+    def destroy(self):
+        if getattr(self, "_focus_after", None):
+            self.after_cancel(self._focus_after)
+            self._focus_after = None
+        super().destroy()
 
     def accept(self):
         self.result = True
@@ -242,6 +257,7 @@ class App:
         self.view = "pending"
         self.pending_rows = {}
         self.history_rows = {}
+        self.decision_rows = {}
         self.history_for = None
         self.location = ""
         self.busy = False
@@ -250,6 +266,7 @@ class App:
         self.confirm = self._confirm_dialog
         self._status_after = None
         self._sidebar_signature = None
+        self._sync_after = None
         self._pending_for = None
         # Windows con escala 125-200 %: las medidas en píxeles crecen igual que el texto.
         self.scale = max(1.0, self.root.winfo_fpixels("1i") / 96.0)
@@ -262,7 +279,6 @@ class App:
         self._build()
         self.refresh()
         self._tick_after = self.root.after(REFRESH_MS, self._tick)
-        self._sync_after = None
         self.root.bind("<FocusIn>", self._on_focus, add="+")
         self.root.bind("<Destroy>", self._on_destroy, add="+")
         for sequence in ("<F5>", "<Control-r>", "<Command-r>"):
@@ -280,7 +296,7 @@ class App:
 
     def _set_icon(self):
         try:
-            self._icon = tk.PhotoImage(file=str(ASSETS / "icon.png"))
+            self._icon = tk.PhotoImage(master=self.root, file=str(ASSETS / "icon.png"))
             self.root.iconphoto(True, self._icon)
         except tk.TclError:
             pass
@@ -311,10 +327,15 @@ class App:
         head = tk.Frame(self.shell, bg=p["header"], padx=20, pady=12)
         head.pack(fill="x")
         q = self.px
-        original = tk.PhotoImage(file=str(ASSETS / "icon.png"))
-        self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
-        logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
-        logo.pack(side="left")
+        try:
+            original = tk.PhotoImage(master=self.root, file=str(ASSETS / "icon.png"))
+            self.header_logo = original.subsample(max(1, round(original.width() / self.px(44))))
+        except tk.TclError:
+            # A decorative image must not prevent local review or setup.
+            self.header_logo = None
+        else:
+            logo = tk.Label(head, image=self.header_logo, bg=p["header"], borderwidth=0)
+            logo.pack(side="left")
         titles = tk.Frame(head, bg=p["header"])
         titles.pack(side="left", padx=(12, 0))
         tk.Label(titles, text=self.t("app_title"), font=f["h2"], bg=p["header"], fg=p["header_text"]).pack(anchor="w")
@@ -371,11 +392,17 @@ class App:
         tabs.grid(row=2, column=0, sticky="w", pady=(0, 10))
         self.tab_buttons = {
             "pending": ttk.Button(tabs, style="TabOn.TButton", command=lambda: self.show_view("pending")),
-            "history": ttk.Button(tabs, text=self.t("tab_history"), style="Tab.TButton",
+            "decisions": ttk.Button(tabs, text=self.t("tab_decisions"), style="Tab.TButton",
+                                    command=lambda: self.show_view("decisions")),
+            "history": ttk.Button(tabs, style="Tab.TButton",
                                   command=lambda: self.show_view("history")),
         }
         self.tab_buttons["pending"].pack(side="left")
         self.tab_buttons["history"].pack(side="left", padx=(6, 0))
+        self.tab_buttons["decisions"].pack(side="left", padx=(6, 0))
+        self.rejected_count = tk.Label(tabs, font=self.fonts["bold"], bg=theme.PALETTE["danger_soft"],
+                                       fg=theme.PALETTE["danger_dark"], padx=10, pady=5)
+        self.rejected_count.pack(side="left", padx=(12, 0))
         self.tabs = tabs
         stack = ttk.Frame(main)
         stack.grid(row=3, column=0, sticky="nsew")
@@ -383,9 +410,11 @@ class App:
         stack.rowconfigure(0, weight=1)
         self.pending_view = self._build_records(stack, published=False)
         self.history_view = self._build_records(stack, published=True)
+        self.decision_view = self._build_records(stack, published=True, decisions=True)
+        self.decision_rows = {}
         self.message_view = self._build_message(stack)
 
-    def _build_records(self, parent, published):
+    def _build_records(self, parent, published, decisions=False):
         frame = ttk.Frame(parent)
         frame.grid(row=0, column=0, sticky="nsew")
         frame.columnconfigure(0, weight=1, minsize=self.px(300), uniform="records")
@@ -397,13 +426,20 @@ class App:
         card.rowconfigure(0, weight=1)
         columns = ("seq", "received", "summary") if published else ("received", "summary")
         tree = ttk.Treeview(card, columns=columns, show="headings", selectmode="browse")
-        if published:
+        if decisions:
+            tree.heading("seq", text=self.t("decision_col"), anchor="w")
+            tree.column("seq", width=self.fonts["bold"].measure("Rechazada") + self.px(20), stretch=False)
+            tree.tag_configure("rejected", foreground=theme.PALETTE["danger_dark"],
+                               background=theme.PALETTE["danger_soft"])
+            tree.tag_configure("approved", foreground=theme.PALETTE["ok_dark"])
+        elif published:
             tree.heading("seq", text=self.t("col_seq"))
             tree.column("seq", width=self.fonts["caps"].measure("N.º 0000") + self.px(12), anchor="center",
                         stretch=False)
-        tree.heading("received", text=self.t("col_received"), anchor="w")
+        tree.heading("received", text=self.t("decided_at" if decisions else "col_received"), anchor="w")
         tree.heading("summary", text=self.t("col_summary"), anchor="w")
-        tree.column("received", width=self.fonts["base"].measure("00 sep 0000, 00:00") + self.px(22), stretch=False)
+        stamp = "0000-00-00" if decisions else "00 sep 0000, 00:00"
+        tree.column("received", width=self.fonts["base"].measure(stamp) + self.px(18), stretch=False)
         tree.column("summary", width=self.px(200), stretch=True)
         scroll = ttk.Scrollbar(card, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=_autohide(scroll))
@@ -412,7 +448,10 @@ class App:
         empty = ttk.Label(card, style="SurfaceMuted.TLabel", wraplength=self.px(300), justify="left", padding=20)
         detail = DetailPanel(frame, self, actions=not published)
         detail.grid(row=0, column=1, sticky="nsew")
-        tree.bind("<<TreeviewSelect>>", lambda _e: self._on_record_select(published))
+        if decisions:
+            tree.bind("<<TreeviewSelect>>", self._show_decision)
+        else:
+            tree.bind("<<TreeviewSelect>>", lambda _e: self._on_record_select(published))
         return {"frame": frame, "tree": tree, "scroll": scroll, "empty": empty, "detail": detail}
 
     def _build_message(self, parent):
@@ -528,6 +567,8 @@ class App:
             self.syncing = True
             self.side_tree.selection_set(self.project_id)
             self.side_tree.see(self.project_id)
+            if self._sync_after:
+                self.root.after_cancel(self._sync_after)
             self._sync_after = self.root.after_idle(self._end_sync)
         self.load_project(select=select, force=force)
 
@@ -553,8 +594,6 @@ class App:
             count = item.get("pending")
             if count is None:
                 text, tags = "!", ("broken",)
-            elif count >= 50:
-                text, tags = self.t("more"), ("pending",)
             else:
                 text, tags = (str(count) if count else ""), (("pending",) if count else ())
             tree.insert("", "end", iid=item["id"], text="  " + fmt.safe_text(item["name"], 60),
@@ -566,6 +605,7 @@ class App:
         try:
             project = self.service.project(pid)
             pending = self.service.pending(pid)
+            counts = self.service.counts(pid)
         except BackendError as error:
             self.project = None
             self.project_title.configure(text=name)
@@ -578,8 +618,9 @@ class App:
             f"{self.t('goal')}: {fmt.safe_text(project.get('goal', ''))}",
             f"{self.t('destination')}: {fmt.safe_text(project.get('destination', ''))}",
             f"{self.t('cadence')}: {fmt.safe_text(project.get('cadence', ''))}"]))
-        count = self.t("more") if len(pending) >= 50 else len(pending)
-        self.tab_buttons["pending"].configure(text=self.t("tab_pending", count=count))
+        self.tab_buttons["pending"].configure(text=self.t("tab_pending", count=counts["pending"]))
+        self.tab_buttons["history"].configure(text=self.t("tab_history", count=counts["approved"]))
+        self.rejected_count.configure(text=self.t("total_rejected", count=counts["rejected"]))
         self.tabs.grid()
         ids = [row["id"] for row in pending]
         if force or pid != self._pending_for or ids != list(self.pending_rows):
@@ -618,6 +659,45 @@ class App:
                            empty_text=self.t("no_history"), pick_text=self.t("pick_history"))
         return True
 
+    def _load_decisions(self):
+        view = self.decision_view
+        tree = view["tree"]
+        try:
+            rows = self.service.decisions(self.project_id)
+        except BackendError as error:
+            self.show_message(self.t("error_title"), self._error_text(error))
+            return False
+        records = {row["id"]: row for row in rows}
+        if records != self.decision_rows or not rows:
+            selection = tree.selection()
+            self.decision_rows = records
+            tree.delete(*tree.get_children())
+            for row in rows:
+                status = row["status"]
+                tree.insert("", "end", iid=row["id"], tags=(status,), values=(
+                    self.t("state_" + status), fmt.format_timestamp(row["reviewed"], self.lang, compact=True),
+                    fmt.decision_summary(self.project["fields"], row["values"], self.lang)))
+            if rows:
+                view["empty"].grid_remove()
+                tree.grid()
+                rid = selection[0] if selection and selection[0] in records else rows[0]["id"]
+                tree.selection_set(rid)
+                tree.see(rid)
+                self._show_decision()
+            else:
+                tree.grid_remove()
+                view["scroll"].grid_remove()
+                view["empty"].configure(text=self.t("decision_empty"))
+                view["empty"].grid(row=0, column=0, sticky="nw")
+                view["detail"].clear("")
+        return True
+
+    def _show_decision(self, _event=None):
+        view = self.decision_view
+        selection = view["tree"].selection()
+        if selection and selection[0] in self.decision_rows and self.project:
+            view["detail"].show(self.project, self.decision_rows[selection[0]], True)
+
     def _fill_records(self, view, rows, published, keep, empty_text, pick_text):
         tree, project = view["tree"], self.project or {}
         fields = project.get("fields") or {}
@@ -654,7 +734,10 @@ class App:
             button.configure(style="TabOn.TButton" if key == name else "Tab.TButton")
         if self.project is None:
             return
-        if name == "history":
+        if name == "decisions":
+            if self._load_decisions():
+                self.decision_view["frame"].tkraise()
+        elif name == "history":
             if self.history_for != self.project_id and not self._load_history():
                 return
             self.history_view["frame"].tkraise()
@@ -717,7 +800,7 @@ class App:
         rid = self._selected("pending")
         record = self.pending_rows.get(rid) if rid else None
         project = self.project
-        if self.busy or not record or not project:
+        if self.busy or self.view != "pending" or not record or not project:
             return None
         self.busy = True
         try:

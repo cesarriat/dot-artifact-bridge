@@ -63,12 +63,16 @@ class ProjectsTest(unittest.TestCase):
                 async with ClientSession(*io) as session:
                     await session.initialize()
                     self.assertEqual({t.name for t in (await session.list_tools()).tools},
-                        {"create_project","get_project","list_projects","propose_record","list_approved"})
+                        {"create_project","get_project","list_projects","propose_record","list_approved","get_record_status"})
                     project = await session.call_tool("create_project",dict(name="Obra",goal="Precios",
                                                       fields=FIELDS,destination="Presupuesto"))
                     args = {"project_id":project.structuredContent["id"]}
                     pending = await session.call_tool("propose_record",dict(**args,values=ROW))
                     self.assertEqual(pending.structuredContent["status"],"pending")
+                    receipt = await session.call_tool("get_record_status", dict(**args,record_id=pending.structuredContent["id"]))
+                    self.assertEqual(receipt.structuredContent["status"], "pending")
+                    self.assertNotIn("values", receipt.structuredContent)
+                    self.assertTrue((await session.call_tool("get_record_status", dict(**args,record_id="0"*64))).isError)
                     result = await session.call_tool("list_approved",args)
                     self.assertEqual(result.structuredContent["result"],[])
                     self.assertTrue((await session.call_tool("approve",args)).isError)

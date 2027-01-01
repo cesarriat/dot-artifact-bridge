@@ -25,3 +25,4 @@ pilot-v07/
 **/respaldo-*/
 eventos-callback-hosts.txt
 profile.local.yaml
+/qa/flags.json

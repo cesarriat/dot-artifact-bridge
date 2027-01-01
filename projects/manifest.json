@@ -13,6 +13,7 @@
     {"name":"get_project","description":"Read a project configuration."},
     {"name":"create_project","description":"Save a new local project."},
     {"name":"propose_record","description":"Propose an item for local review."},
+    {"name":"get_record_status","description":"Read a local receipt by project and proposal ID, without values."},
     {"name":"list_approved","description":"Read publications for a project."}
   ]
 }

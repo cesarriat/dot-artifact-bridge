@@ -17,6 +17,8 @@ def safe_text(value, limit=None):
 
 def humanize(key):
     """precio_unitario -> Precio unitario (el identificador real se muestra aparte)."""
+    if key == "usd":
+        return "USD"
     words = safe_text(key).replace("_", " ").strip()
     return words[:1].upper() + words[1:] if words else "—"
 
@@ -93,12 +95,21 @@ def summary(fields, values, lang, limit=90):
     return safe_text(" · ".join(parts), limit) or "—"
 
 
-def format_timestamp(value, lang):
+def decision_summary(fields, values, lang):
+    """Keep the currency and amount together even in a narrow history column."""
+    if fields.get("usd") == "number" and "usd" in values:
+        return "USD " + short_value("number", values["usd"], lang)
+    return summary(fields, values, lang)
+
+
+def format_timestamp(value, lang, *, compact=False):
     """SQLite guarda CURRENT_TIMESTAMP en UTC; se muestra en la hora local."""
     try:
         moment = datetime.strptime(value, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone()
     except (TypeError, ValueError):
         return safe_text(value or "—")
+    if compact:
+        return moment.strftime("%Y-%m-%d")
     month = MONTHS[lang][moment.month - 1]
     if lang == "es":
         return f"{moment.day} {month} {moment.year}, {moment:%H:%M}"
