@@ -1,5 +1,9 @@
 # Dot Artifact Bridge · Estado para retomar
 
+## Revisión de cierre · 01/01/2027 · 🟢 ChatGPT
+
+Decisiones e historial. Cinco grupos de aceptación. La matriz de decisiones se mantiene generada por su comando original. No se probaron instaladores ni se publicó una versión. El control de cierre comprueba la base documental y ejecuta las pruebas registradas. No certifica la cobertura de todas las funciones. Pendiente integrar esta rama en la copia de trabajo.
+
 ## 1 de enero de 2027 · Recibos de revisión
 
 El código y los paquetes de proyectos incluyen consulta por ID, historial local y totales. La ventana conserva la confirmación humana y el MCP solo publica lo aprobado. Se probaron los tres estados en almacenamiento temporal, errores de integridad, separación de proyectos, más de 50 filas e interfaz en dos idiomas. [Criterios y reproducción](docs/DECISIONS.md). Se agregaron la [demo temporal](README.es.md), la [matriz de QA](MATRIZ.md) y el [mapa de Archify](docs/bridge.html). La descarga estable 0.1.5 sigue sin cambios. No se probó una transferencia remota nueva.
